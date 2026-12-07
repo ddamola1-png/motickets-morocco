@@ -88,7 +88,7 @@ const Carousel = ({ data, loading, title }: Props) => {
                       />
                     </p>
                     <span className="date">
-                      {moment(item.from_date).format("MMM D, YYYY.")}
+                      {moment(item.from_date).format("D MMM YYYY")}
                     </span>
                   </div>
                 </div>

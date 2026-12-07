@@ -13,7 +13,7 @@ const ContactUs = () => {
     e.preventDefault();
 
     if (!isCaptchaVerified) {
-      toast.error("Please verify that you are not a robot.");
+      toast.error("Veuillez confirmer que vous n'êtes pas un robot.");
       return;
     }
 
@@ -28,7 +28,7 @@ const ContactUs = () => {
     // Checking if the entered email matches the email pattern
     if (!emailPattern.test(userEmail)) {
       // Display error toast if email is not valid
-      toast.error("Please enter a valid email address");
+      toast.error("Veuillez saisir une adresse e-mail valide");
       return;
     }
 
@@ -41,13 +41,13 @@ const ContactUs = () => {
       );
 
       // console.log('SUCCESS!', response);
-      toast.success("Message sent successfully");
+      toast.success("Message envoyé avec succès");
 
       // Resetting the form fields after successful sending
       form.current.reset();
     } catch (error) {
       console.error("FAILED...", error);
-      toast.error("Failed to send message");
+      toast.error("Échec de l'envoi du message");
     }
   };
   const handleCaptchaChange = (value: string | null) => {
@@ -419,7 +419,7 @@ const ContactUs = () => {
                     C/O Bloc A4 N 85
                     <br />
                     Cité Alqods <br />
-                    Agadir, Morocco <br />
+                    Agadir, Maroc <br />
                   </p>
                 </div>
               </div>

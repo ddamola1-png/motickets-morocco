@@ -103,7 +103,7 @@ const Register = (props: Props) => {
     }
 
     // if (!isCaptchaVerified) {
-    //   toast.error("Please verify that you are not a robot.");
+    //   toast.error("Veuillez confirmer que vous n'êtes pas un robot.");
     //   return;
     // }
 
@@ -172,7 +172,7 @@ const Register = (props: Props) => {
               </svg>
             </div>
             <h1 className="px-4 py-3 w-5/6 text-center text-gray-600 font-bold">
-              Sign up with Google
+              S'inscrire avec Google
             </h1>
           </a> */}
           <div className="mt-4 flex items-center justify-between">

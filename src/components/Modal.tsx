@@ -37,7 +37,7 @@ const Modal = ({ isOpen, onClose, title, children }: ModalProps) => {
               className="text-gray-400 hover:text-gray-500 focus:outline-none"
               onClick={onClose}
             >
-              <span className="sr-only">Close</span>
+              <span className="sr-only">Fermer</span>
               <svg
                 className="h-6 w-6"
                 xmlns="http://www.w3.org/2000/svg"

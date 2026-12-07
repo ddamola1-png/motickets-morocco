@@ -68,12 +68,12 @@ function AvatarUploadForm() {
   const handleSubmit = async (event: React.FormEvent<HTMLFormElement>) => {
     event.preventDefault();
     if (!selectedFile) {
-      alert("Please select a file before submitting.");
+      alert("Veuillez sélectionner un fichier avant de valider.");
       return;
     }
 
     if (!user || !user.id) {
-      alert("User information is missing. Please log in again.");
+      alert("Les informations de l'utilisateur sont manquantes. Veuillez vous reconnecter.");
       return;
     }
 
@@ -110,16 +110,16 @@ function AvatarUploadForm() {
         setAvatarUrl(imageUrl);
         localStorage.setItem("user", JSON.stringify(updatedUser));
 
-        toast.success(data.message || "Image uploaded successfully!");
+        toast.success(data.message || "Image téléversée avec succès !");
         navigate("/dashboard");
       } else {
         toast.error(
-          data.message || "Upload successful, but no valid image path received."
+          data.message || "Téléversement réussi, mais aucun chemin d'image valide n'a été reçu."
         );
       }
     } catch (error) {
       console.error("Error uploading the image:", error);
-      toast.error("An error occurred during the upload. Please try again.");
+      toast.error("Une erreur est survenue lors du téléversement. Veuillez réessayer.");
     }
   };
 
@@ -131,7 +131,7 @@ function AvatarUploadForm() {
             id="preview_img"
             className="h-16 w-16 object-cover rounded-full"
             src={previewSrc}
-            alt="Current profile photo"
+            alt="Photo de profil actuelle"
           />
         </div>
         <label className="block">

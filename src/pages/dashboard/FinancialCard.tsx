@@ -70,7 +70,7 @@ const FinancialCard: React.FC<FinancialCardProps> = ({ onViewReport }) => {
                     ? `${process.env.REACT_APP_IMAGEURL}/${event.imgs[0]?.img}`
                     : f10
                 }
-                alt="Event"
+                alt="Événement"
                 onError={(e) => {
                   e.currentTarget.src = f10;
                 }}

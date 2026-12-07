@@ -3,7 +3,7 @@ import useFetch from "../../hooks/useFetch";
 import moment from "moment";
 import Img from "../LazyLoadImage";
 import PosterFallback from "../../assets/images/no-poster.png";
-import { PriceSelection, getCurrency } from "../../utils/functions";
+import { PriceSelection, getCurrency, categoryLabel } from "../../utils/functions";
 import { Link } from "react-router-dom";
 
 interface EventItem {
@@ -49,7 +49,7 @@ export default function CardBlogAction() {
     if (eventDate.isBefore(today, "day")) {
       return {
         status: "past",
-        text: "Event Ended",
+        text: "Événement terminé",
         color: "text-white",
         bgColor: "bg-gray-500",
       };
@@ -57,7 +57,7 @@ export default function CardBlogAction() {
     if (eventDate.isSame(today, "day")) {
       return {
         status: "today",
-        text: "Live Today",
+        text: "En direct aujourd'hui",
         color: "text-white",
         bgColor: "bg-[#c10006]",
       };
@@ -65,14 +65,14 @@ export default function CardBlogAction() {
     if (eventDate.diff(today, "days") <= 7) {
       return {
         status: "soon",
-        text: "Coming Soon",
+        text: "Bientôt",
         color: "text-white",
         bgColor: "bg-[#25aae1]",
       };
     }
     return {
       status: "upcoming",
-      text: "Upcoming",
+      text: "À venir",
       color: "text-white",
       bgColor: "bg-[#25aae1]",
     };
@@ -84,7 +84,7 @@ export default function CardBlogAction() {
       day: moment(date).format("DD"),
       month: moment(date).format("MMM"),
       year: moment(date).format("YYYY"),
-      full: moment(date).format("MMM D, YYYY"),
+      full: moment(date).format("D MMM YYYY"),
     };
   };
 
@@ -188,7 +188,7 @@ export default function CardBlogAction() {
                         <Img
                           className="w-full h-full object-cover transform group-hover:scale-110 transition-transform duration-700"
                           src={posterUrl}
-                          alt={item.title || "Event Image"}
+                          alt={item.title || "Image de l'événement"}
                         />
 
                         {/* Gradient Overlay */}
@@ -204,7 +204,7 @@ export default function CardBlogAction() {
                           </div>
                         </div>
 
-                        {/* View Details Button */}
+                        {/* Voir les détails Button */}
                         <div className="absolute bottom-4 right-4 opacity-0 group-hover:opacity-100 transform translate-y-4 group-hover:translate-y-0 transition-all duration-500">
                           <button className="bg-white text-gray-900 px-4 py-2 rounded-xl text-sm font-semibold hover:bg-gray-50 transition-colors duration-300 shadow-lg flex items-center gap-2 border border-gray-200">
                             Voir les détails{" "}
@@ -231,10 +231,10 @@ export default function CardBlogAction() {
                       {/* Category Tag */}
                       <div className="flex items-center gap-2 mb-3">
                         <span className="text-xs font-medium text-[#25aae1] bg-blue-50 dark:bg-blue-900/20 px-2 py-1 rounded-full border border-blue-100 dark:border-blue-800">
-                          {item.event_cat || "Event"}
+                          {categoryLabel(item.event_cat) || "Événement"}
                         </span>
                         <span className="text-xs text-gray-500 dark:text-gray-400">
-                          {item.venue || "Venue TBA"}
+                          {item.venue || "Lieu à confirmer"}
                         </span>
                       </div>
 
@@ -306,7 +306,7 @@ export default function CardBlogAction() {
                             />
                           </svg>
                           {moment(item.from_date + " " + item.from_time).format(
-                            "hh:mm A"
+                            "HH:mm"
                           )}
                         </div>
                         <div className="flex items-center gap-1">
@@ -329,7 +329,7 @@ export default function CardBlogAction() {
                               d="M15 11a3 3 0 11-6 0 3 3 0 016 0z"
                             />
                           </svg>
-                          {item.venue ? item.venue.split(",")[0] : "Online"}
+                          {item.venue ? item.venue.split(",")[0] : "En ligne"}
                         </div>
                       </div>
                     </div>

@@ -30,7 +30,7 @@ const ProfileChange: React.FC = () => {
       toast.error((error as any)?.data?.message);
     }
     if (isSuccess) {
-      toast.success("Password Updated");
+      toast.success("Mot de passe mis à jour");
       navigate("/user-profile");
     }
   }, [error, isSuccess, navigate, user]);
@@ -50,7 +50,7 @@ const ProfileChange: React.FC = () => {
     <div className="min-h-screen bg-gray-50 flex flex-col justify-center py-12 sm:px-6 lg:px-8">
       <div className="sm:mx-auto sm:w-full sm:max-w-md">
         <h2 className="mt-6 text-center text-3xl leading-9 font-extrabold text-gray-900">
-          Update Password
+          Modifier le mot de passe
         </h2>
       </div>
 
@@ -62,7 +62,7 @@ const ProfileChange: React.FC = () => {
                 htmlFor="email"
                 className="block text-sm font-medium leading-5  text-gray-700"
               >
-                Email address
+                Adresse e-mail
               </label>
               <div className="mt-1 relative rounded-md shadow-sm">
                 <input
@@ -95,7 +95,7 @@ const ProfileChange: React.FC = () => {
                 htmlFor="password"
                 className="block text-sm font-medium leading-5 text-gray-700"
               >
-                Old Password
+                Ancien mot de passe
               </label>
               <div className="mt-1 rounded-md shadow-sm">
                 <input
@@ -112,7 +112,7 @@ const ProfileChange: React.FC = () => {
                 htmlFor="password_confirmation"
                 className="block text-sm font-medium leading-5 text-gray-700"
               >
-                Confirm Password
+                Confirmer le mot de passe
               </label>
               <div className="mt-1 rounded-md shadow-sm">
                 <input
@@ -131,7 +131,7 @@ const ProfileChange: React.FC = () => {
                   type="submit"
                   className="w-full flex justify-center py-2 px-4 border border-transparent text-sm font-medium rounded-md text-white bg-blue-600 hover:bg-blue-500 focus:outline-none focus:border-indigo-700 focus:shadow-outline-indigo active:bg-indigo-700 transition duration-150 ease-in-out"
                 >
-                  {isLoading ? "Updating..." : "Update Password"}{" "}
+                  {isLoading ? "Mise à jour en cours..." : "Modifier le mot de passe"}{" "}
                 </button>
               </span>
             </div>

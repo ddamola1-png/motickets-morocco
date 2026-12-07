@@ -23,7 +23,7 @@ const ForgotPassword: React.FC = () => {
       toast.error((error as any)?.data?.message);
     }
     if (isSuccess) {
-      toast.success("Email sent. Please check your inbox");
+      toast.success("E-mail envoyé. Veuillez vérifier votre boîte de réception");
     }
   }, [error, isSuccess, navigate]);
 
@@ -33,7 +33,7 @@ const ForgotPassword: React.FC = () => {
     // Basic email format validation
     const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
     if (!emailRegex.test(email)) {
-      toast.error("Please enter a valid email address.");
+      toast.error("Veuillez saisir une adresse e-mail valide.");
       return;
     }
 
@@ -46,7 +46,7 @@ const ForgotPassword: React.FC = () => {
         <div className="p-4 sm:p-7">
           <div className="text-center">
             <h1 className="block text-2xl font-bold text-gray-800 dark:text-white">
-              Forgot password?
+              Mot de passe oublié ?
             </h1>
           </div>
 
@@ -58,7 +58,7 @@ const ForgotPassword: React.FC = () => {
                     htmlFor="email"
                     className="block text-sm font-bold ml-1 mb-2 dark:text-white"
                   >
-                    Email address
+                    Adresse e-mail
                   </label>
                   <div className="relative">
                     <input
@@ -76,15 +76,14 @@ const ForgotPassword: React.FC = () => {
                     className="hidden text-xs text-red-600 mt-2"
                     id="email-error"
                   >
-                    Please include a valid email address so we can get back to
-                    you
+                    Veuillez saisir une adresse e-mail valide afin que nous puissions vous répondre
                   </p>
                 </div>
                 <button
                   type="submit"
                   className="py-3 px-4 inline-flex justify-center items-center gap-2 rounded-md border border-transparent font-semibold bg-blue-500 text-white hover:bg-blue-600 focus:outline-none focus:ring-2 focus:ring-blue-500 focus:ring-offset-2 transition-all text-sm dark:focus:ring-offset-gray-800"
                 >
-                  {isLoading ? "Sending..." : "Send Email"}
+                  {isLoading ? "Envoi en cours..." : "Envoyer l'e-mail"}
                 </button>
               </div>
             </form>

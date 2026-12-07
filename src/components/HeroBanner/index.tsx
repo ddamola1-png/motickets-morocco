@@ -121,7 +121,7 @@ const HeroBanner = (props: Props) => {
               <div className="absolute top-full left-0 right-0 mt-2 bg-white/95 backdrop-blur-sm rounded-2xl shadow-2xl border border-white/30 overflow-hidden animate-fade-in">
                 <div className="p-6">
                   <div className="text-sm text-gray-500 mb-3 font-medium text-center">
-                    Start typing to discover amazing events...
+                    Commencez à saisir pour découvrir des événements incroyables...
                   </div>
                 </div>
               </div>
@@ -136,7 +136,7 @@ const HeroBanner = (props: Props) => {
                   {/* {data.data.length}+ */}
                   10+
                 </div>
-                <div className="text-base md:text-lg">Live Events</div>
+                <div className="text-base md:text-lg">Événements en direct</div>
               </div>
               <div className="w-1 h-12 bg-white/30 rounded-full"></div>
               <div className="text-center">

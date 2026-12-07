@@ -88,7 +88,7 @@ const CheckoutForm = (props: Props) => {
     const customId = "toastid";
 
     if (query.get("success")) {
-      toast.success("Order placed! You will receive an email confirmation.", {
+      toast.success("Commande passée ! Vous recevrez un e-mail de confirmation.", {
         toastId: customId,
       });
     }
@@ -144,7 +144,7 @@ const CheckoutForm = (props: Props) => {
   // Stripe Payment Handler
   const handleStripePayment = async () => {
     if (!terms) {
-      toast.error("Please accept the terms and conditions");
+      toast.error("Veuillez accepter les termes et conditions");
       return;
     }
 
@@ -182,7 +182,7 @@ const CheckoutForm = (props: Props) => {
       }
     } catch (error) {
       console.error("Stripe payment error:", error);
-      toast.error("Failed to initiate Stripe payment. Please try again.");
+      toast.error("Échec de l'initialisation du paiement Stripe. Veuillez réessayer.");
       setIsProcessing(false);
     }
   };
@@ -219,7 +219,7 @@ const CheckoutForm = (props: Props) => {
             Paiement Sécurisé
           </h1>
           <p className="text-lg text-gray-600 dark:text-gray-300">
-            Complete your purchase with confidence
+            Finalisez votre achat en toute confiance
           </p>
           <div className="w-24 h-1 bg-gradient-to-r from-[#25aae1] to-[#c10006] mx-auto rounded-full mt-4"></div>
         </div>
@@ -251,7 +251,7 @@ const CheckoutForm = (props: Props) => {
             {/* Payment Method Selection */}
             <div className="mb-8">
               <h3 className="text-lg font-semibold text-gray-900 dark:text-white mb-4">
-                Choose Payment Method
+                Choisissez un mode de paiement
               </h3>
               <div className="grid grid-cols-2 gap-4">
                 <button
@@ -280,7 +280,7 @@ const CheckoutForm = (props: Props) => {
                         Stripe
                       </div>
                       <div className="text-sm text-gray-500 dark:text-gray-400">
-                        International Payment
+                        Paiement international
                       </div>
                     </div>
                   </div>
@@ -321,7 +321,7 @@ const CheckoutForm = (props: Props) => {
                     onFocus={onFocus}
                     onBlur={onBlur}
                     className="w-full px-4 py-3 bg-white/80 dark:bg-gray-700/80 border-2 border-gray-200 dark:border-gray-600 rounded-xl focus:border-[#25aae1] focus:ring-2 focus:ring-[#25aae1]/20 transition-all duration-300 text-gray-900 dark:text-white placeholder-gray-500 dark:placeholder-gray-400"
-                    placeholder="Enter your first name"
+                    placeholder="Saisissez votre prénom"
                   />
                   <small className="form-error text-red-500 text-sm">
                     {touched?.firstName && errors?.firstName}
@@ -344,7 +344,7 @@ const CheckoutForm = (props: Props) => {
                     onFocus={onFocus}
                     onBlur={onBlur}
                     className="w-full px-4 py-3 bg-white/80 dark:bg-gray-700/80 border-2 border-gray-200 dark:border-gray-600 rounded-xl focus:border-[#25aae1] focus:ring-2 focus:ring-[#25aae1]/20 transition-all duration-300 text-gray-900 dark:text-white placeholder-gray-500 dark:placeholder-gray-400"
-                    placeholder="Enter your last name"
+                    placeholder="Saisissez votre nom de famille"
                   />
                   <small className="form-error text-red-500 text-sm">
                     {touched?.lastName && errors?.lastName}
@@ -502,7 +502,7 @@ const CheckoutForm = (props: Props) => {
                     {isProcessing ? (
                       <>
                         <div className="w-5 h-5 border-2 border-white border-t-transparent rounded-full animate-spin"></div>
-                        Processing...
+                        Traitement en cours...
                       </>
                     ) : (
                       <>
@@ -513,7 +513,7 @@ const CheckoutForm = (props: Props) => {
                         >
                           <path d="M13.976 9.15c-2.172-.806-3.356-1.426-3.356-2.409 0-.831.683-1.305 1.901-1.305 2.227 0 4.515.858 6.09 1.631l.89-5.494C18.252.622 15.697 0 12.165 0 9.667 0 7.75.654 6.417 1.918 5.2 3.094 4.446 4.733 4.446 6.787c0 4.016 2.73 5.435 6.899 6.546 2.172.806 3.356 1.426 3.356 2.409 0 .748-.558 1.305-1.762 1.305-2.484 0-5.25-.956-7.02-1.8L5 21.828c1.2.515 3.28.956 5.96.956 2.72 0 4.77-.645 6.16-1.8 1.35-1.14 2.022-2.78 2.022-4.765 0-4.237-2.73-5.435-6.899-6.546z" />
                         </svg>
-                        Pay with Stripe -{" "}
+                        Payer avec Stripe -{" "}
                         <NumericFormat
                           value={Number(totalAmount).toFixed(2)}
                           displayType={"text"}
@@ -529,7 +529,7 @@ const CheckoutForm = (props: Props) => {
                 {!selectedPaymentMethod && (
                   <div className="text-center p-4 bg-yellow-50 dark:bg-yellow-900/20 rounded-xl border border-yellow-200 dark:border-yellow-800">
                     <p className="text-yellow-800 dark:text-yellow-200 font-medium">
-                      Please select a payment method to continue
+                      Veuillez sélectionner un mode de paiement pour continuer
                     </p>
                   </div>
                 )}
@@ -668,10 +668,10 @@ const CheckoutForm = (props: Props) => {
                     </div>
                     <div>
                       <div className="font-semibold text-blue-800 dark:text-blue-300">
-                        Stripe Secure Payment
+                        Paiement sécurisé Stripe
                       </div>
                       <div className="text-sm text-blue-600 dark:text-blue-400">
-                        Accepts all major credit and debit cards
+                        Accepte les principales cartes de crédit et de débit
                       </div>
                     </div>
                   </div>
@@ -698,10 +698,10 @@ const CheckoutForm = (props: Props) => {
                     </div>
                     {/* <div>
                       <div className="font-semibold text-gray-800 dark:text-gray-200">
-                        Select Payment Method
+                        Sélectionnez un mode de paiement
                       </div>
                       <div className="text-sm text-gray-600 dark:text-gray-400">
-                        Select a payment method to proceed
+                        Sélectionnez un mode de paiement pour continuer
                       </div>
                     </div> */}
                   </div>

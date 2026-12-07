@@ -331,7 +331,7 @@ const EditEventForm: React.FC = () => {
         selectedFiles.length + selectedImages.length + existingImages.length;
 
       if (totalImages > 5) {
-        toast.error(`You can't select more than five images total`);
+        toast.error(`Vous ne pouvez pas sélectionner plus de cinq images au total`);
         return;
       }
 
@@ -384,7 +384,7 @@ const EditEventForm: React.FC = () => {
           try {
             const errorData = JSON.parse(errorText);
             throw new Error(
-              errorData.message || "Failed to update event images"
+              errorData.message || "Échec de la mise à jour des images de l'événement"
             );
           } catch {
             throw new Error(
@@ -446,7 +446,7 @@ const EditEventForm: React.FC = () => {
       }
 
       if (!response.ok) {
-        throw new Error(data.message || "Failed to update event");
+        throw new Error(data.message || "Échec de la mise à jour de l'événement");
       }
 
       if (data.error === false) {
@@ -454,12 +454,12 @@ const EditEventForm: React.FC = () => {
         dispatch(setUpdateStatus(true));
         setSelectedImages([]);
       } else {
-        throw new Error(data.message || "Unknown error");
+        throw new Error(data.message || "Erreur inconnue");
       }
     } catch (error: any) {
       console.error("Submission error:", error);
-      setSubmissionError(error.message || "Error updating event");
-      toast.error(error.message || "Error updating event");
+      setSubmissionError(error.message || "Erreur lors de la mise à jour de l'événement");
+      toast.error(error.message || "Erreur lors de la mise à jour de l'événement");
     } finally {
       setIsSubmitting(false);
     }
@@ -473,7 +473,7 @@ const EditEventForm: React.FC = () => {
         if (reader.result && typeof reader.result === "string") {
           resolve(reader.result);
         } else {
-          reject(new Error("Failed to read file as data URL."));
+          reject(new Error("Impossible de lire le fichier."));
         }
       };
       reader.onerror = (error) => reject(error);
@@ -505,7 +505,7 @@ const EditEventForm: React.FC = () => {
                   value={eventData.eventTitle}
                   onChange={handleChange}
                   required
-                  placeholder="Da Ministry reunion"
+                  placeholder="Festival de musique de Rabat"
                 />
               </div>
               <div className="mb-4">
@@ -524,7 +524,7 @@ const EditEventForm: React.FC = () => {
               </div>
               <div className="mb-4">
                 <label htmlFor="banner" className="block text-gray-600">
-                  Event Images (up to 5)
+                  Images de l'événement (jusqu'à 5)
                 </label>
                 <div className="border border-dashed p-12 rounded-md">
                   <div className="flex items-center">
@@ -532,7 +532,7 @@ const EditEventForm: React.FC = () => {
                       htmlFor="banner"
                       className="cursor-pointer bg-[#25aae1] text-white px-4 py-2 rounded-md mr-2 focus:outline-none"
                     >
-                      Add Event Image
+                      Ajouter une image d'événement
                     </label>
                     <input
                       type="file"
@@ -963,7 +963,7 @@ const EditEventForm: React.FC = () => {
                 className="text-white bg-[#25aae1] px-6 py-2 rounded-md disabled:opacity-70 disabled:cursor-not-allowed"
                 onClick={handleNextStep}
               >
-                Next
+                Suivant
               </button>
             ) : (
               <button

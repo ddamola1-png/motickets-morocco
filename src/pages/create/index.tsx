@@ -558,7 +558,7 @@ const CreateEventForm: React.FC = () => {
         toast.success(responseData.message);
         navigate("/dashboard");
       } else {
-        throw new Error(responseData.message || "Unknown error");
+        throw new Error(responseData.message || "Erreur inconnue");
       }
     } catch (error: any) {
       console.error("[ERROR] Submission failed:", error);
@@ -581,7 +581,7 @@ const CreateEventForm: React.FC = () => {
         if (reader.result && typeof reader.result === "string") {
           resolve(reader.result);
         } else {
-          reject(new Error("Failed to read file as data URL."));
+          reject(new Error("Impossible de lire le fichier."));
         }
       };
       reader.onerror = (error) => reject(error);
@@ -613,7 +613,7 @@ const CreateEventForm: React.FC = () => {
   return (
     <div className="flex items-center justify-center">
       <div className="bg-gray-300/10 p-8 rounded shadow-lg w-4/5 lg:w-3/5 mt-24">
-        <h2 className="text-2xl font-semibold mb-4 text-white">Create Event</h2>
+        <h2 className="text-2xl font-semibold mb-4 text-white">Créer un événement</h2>
         <form onSubmit={handleSubmit}>
           {step === 1 && (
             <>
@@ -629,7 +629,7 @@ const CreateEventForm: React.FC = () => {
                   value={eventData.eventTitle}
                   onChange={handleChange}
                   required
-                  placeholder="Da Ministry reunion"
+                  placeholder="Festival de musique de Rabat"
                 />
               </div>
 
@@ -645,7 +645,7 @@ const CreateEventForm: React.FC = () => {
                   value={eventData.venue}
                   onChange={handleChange}
                   required
-                  placeholder="Rabbat, Morocco"
+                  placeholder="Rabat, Maroc"
                 />
               </div>
 

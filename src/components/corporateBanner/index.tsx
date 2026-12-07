@@ -6,16 +6,16 @@ const CorporateBanner = () => {
       <div className="my-10 mx-auto max-w-7xl px-4 sm:mt-12 sm:px-6 md:mt-16 lg:mt-20 lg:px-8 xl:mt-28 flex gap-3 lg:flex-justify lg:flex flex-col lg:flex-row">
         <div className="sm:text-center lg:text-left">
           <h1 className="text-4xl tracking-tight font-extrabold text-[#25aae1] sm:text-5xl md:text-6xl">
-            Corporate Philosophy:
+            Philosophie d'entreprise :
           </h1>
           <p className="mt-3 text-base text-white sm:mt-5 sm:text-lg sm:max-w-xl sm:mx-auto md:mt-5 md:text-xl lg:mx-0">
-            At MoTickets, we believe in the transformative power of shared
-            experiences. Our philosophy revolves around creating a seamless
-            connection between event organizers and attendees, fostering a sense
-            of unity, excitement, and lasting memories. We envision a world
-            where every event, big or small, becomes an opportunity for
-            individuals to come together, celebrate, and create unforgettable
-            moments.
+            Chez MoTickets, nous croyons au pouvoir transformateur des
+            expériences partagées. Notre philosophie consiste à créer un lien
+            fluide entre les organisateurs d'événements et les participants, en
+            favorisant un sentiment d'unité, d'enthousiasme et de souvenirs
+            durables. Nous imaginons un monde où chaque événement, grand ou
+            petit, devient l'occasion de se rassembler, de célébrer et de créer
+            des moments inoubliables.
           </p>
           <div className="mt-5 sm:mt-8 sm:flex sm:justify-center lg:justify-start">
             <div className="rounded-md shadow">
@@ -23,7 +23,7 @@ const CorporateBanner = () => {
                 to="#"
                 className="w-full flex items-center justify-center px-8 py-3 border border-transparent text-base font-medium rounded-md text-white bg-gray-800 hover:bg-gray-600 md:py-4 md:text-lg md:px-10"
               >
-                Get started
+                Commencer
               </Link>
             </div>
             <div className="mt-3 sm:mt-0 sm:ml-3">
@@ -31,7 +31,7 @@ const CorporateBanner = () => {
                 to="#"
                 className="w-full flex items-center justify-center px-8 py-3 border border-transparent text-base font-medium rounded-md text-gray-800 bg-indigo-100 hover:bg-indigo-200 md:py-4 md:text-lg md:px-10"
               >
-                Live demo
+                Voir la démo
               </Link>
             </div>
           </div>

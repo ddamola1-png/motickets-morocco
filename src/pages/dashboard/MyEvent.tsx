@@ -99,11 +99,11 @@ const MyEvent: React.FC = () => {
         );
       }
 
-      toast.success("Event Deleted");
+      toast.success("Événement supprimé");
       dispatch(setUpdateStatus((prev: boolean) => !prev));
     } catch (error) {
       console.error("Delete event error:", error);
-      toast.error("Failed to delete event. Please try again.");
+      toast.error("Échec de la suppression de l'événement. Veuillez réessayer.");
     }
   };
 
@@ -112,7 +112,7 @@ const MyEvent: React.FC = () => {
     setIsEmailModalOpen(true);
     setEmailData({
       subject: `Regarding your event: ${event.title}`,
-      message: `<p>Hello,</p><p><br></p><p>This is regarding your event <strong>"${event.title}"</strong> scheduled for ${event.date}.</p>`,
+      message: `<p>Bonjour,</p><p><br></p><p>Ceci concerne votre événement <strong>"${event.title}"</strong> prévu le ${event.date}.</p>`,
     });
   };
 
@@ -124,7 +124,7 @@ const MyEvent: React.FC = () => {
 
   const handleAddImages = async (eventid: string) => {
     if (files.length === 0) {
-      toast.error("Please select at least one image to upload");
+      toast.error("Veuillez sélectionner au moins une image à téléverser");
       return;
     }
 
@@ -165,21 +165,21 @@ const MyEvent: React.FC = () => {
       }
 
       if (!response.ok) {
-        throw new Error(result.message || "Failed to upload images");
+        throw new Error(result.message || "Échec du téléversement des images");
       }
 
       if (result.status || response.ok) {
-        toast.success(result.message || "Images uploaded successfully!");
+        toast.success(result.message || "Images téléversées avec succès !");
         setIsImageModalOpen(false);
         setFiles([]);
         dispatch(setUpdateStatus((prev: boolean) => !prev));
       } else {
-        throw new Error(result.message || "Failed to upload images");
+        throw new Error(result.message || "Échec du téléversement des images");
       }
     } catch (error) {
       console.error("Image upload error:", error);
       toast.error(
-        error instanceof Error ? error.message : "Failed to upload images"
+        error instanceof Error ? error.message : "Échec du téléversement des images"
       );
     } finally {
       setUploadingImages(false);
@@ -190,12 +190,12 @@ const MyEvent: React.FC = () => {
     if (!selectedEvent) return;
 
     if (!emailData.subject.trim()) {
-      toast.error("Please enter a subject for the email");
+      toast.error("Veuillez saisir un objet pour l'e-mail");
       return;
     }
 
     if (!emailData.message.trim() || emailData.message === "<p><br></p>") {
-      toast.error("Please enter a message for the email");
+      toast.error("Veuillez saisir un message pour l'e-mail");
       return;
     }
 
@@ -232,7 +232,7 @@ const MyEvent: React.FC = () => {
         data = {};
       }
 
-      toast.success("Email sent successfully!");
+      toast.success("E-mail envoyé avec succès !");
       setIsEmailModalOpen(false);
       setEmailData({
         subject: "",
@@ -289,7 +289,7 @@ const MyEvent: React.FC = () => {
             {/* Modal Header */}
             <div className="flex items-center justify-between p-4 border-b">
               <h2 className="text-xl font-semibold text-gray-800">
-                Send Email to Attendees
+                Envoyer un e-mail aux participants
               </h2>
               <button
                 onClick={() => setIsEmailModalOpen(false)}
@@ -316,7 +316,7 @@ const MyEvent: React.FC = () => {
             <div className="overflow-y-auto scrollbar p-6 flex-1">
               <div className="mb-6">
                 <label className="block text-sm font-medium text-gray-700 mb-1">
-                  Event
+                  Événement
                 </label>
                 <div className="p-3 bg-gray-50 rounded-md">
                   <p className="font-medium">{selectedEvent.title}</p>
@@ -336,7 +336,7 @@ const MyEvent: React.FC = () => {
 
               <div className="mb-6">
                 <label className="block text-sm font-medium text-gray-700 mb-1">
-                  Subject
+                  Objet
                 </label>
                 <input
                   type="text"
@@ -345,7 +345,7 @@ const MyEvent: React.FC = () => {
                   onChange={(e) =>
                     setEmailData({ ...emailData, subject: e.target.value })
                   }
-                  placeholder="Enter email subject"
+                  placeholder="Saisissez l'objet de l'e-mail"
                 />
               </div>
 
@@ -363,7 +363,7 @@ const MyEvent: React.FC = () => {
                     modules={quillModules}
                     formats={quillFormats}
                     className="[&>.ql-container]:border-none [&>.ql-toolbar]:border-none"
-                    placeholder="Write your email content here..."
+                    placeholder="Rédigez le contenu de votre e-mail ici..."
                   />
                 </div>
               </div>
@@ -376,7 +376,7 @@ const MyEvent: React.FC = () => {
                 onClick={() => setIsEmailModalOpen(false)}
                 className="mr-3 px-4 py-2 text-sm font-medium text-gray-700 bg-white border border-gray-300 rounded-md shadow-sm hover:bg-gray-50 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-blue-500"
               >
-                Cancel
+                Annuler
               </button>
               <button
                 type="button"
@@ -406,10 +406,10 @@ const MyEvent: React.FC = () => {
                         d="M4 12a8 8 0 018-8V0C5.373 0 0 5.373 0 12h4zm2 5.291A7.962 7.962 0 014 12H0c0 3.042 1.135 5.824 3 7.938l3-2.647z"
                       ></path>
                     </svg>
-                    Sending...
+                    Envoi en cours...
                   </>
                 ) : (
-                  "Send Email"
+                  "Envoyer l'e-mail"
                 )}
               </button>
             </div>
@@ -423,7 +423,7 @@ const MyEvent: React.FC = () => {
           <div className="bg-white rounded-lg shadow-xl w-full max-w-2xl max-h-[90vh] flex flex-col">
             <div className="flex items-center justify-between p-4 border-b">
               <h2 className="text-xl font-semibold text-gray-800">
-                Upload Event Images
+                Téléverser les images de l'événement
               </h2>
               <button
                 onClick={() => {
@@ -475,10 +475,10 @@ const MyEvent: React.FC = () => {
                 </svg>
                 <p className="mt-2 text-sm text-gray-600">
                   {isDragActive ? (
-                    <span className="text-blue-500">Drop the files here</span>
+                    <span className="text-blue-500">Déposez les fichiers ici</span>
                   ) : (
                     <>
-                      Drag & drop images here, or click to select files
+                      Glissez-déposez des images ici, ou cliquez pour sélectionner des fichiers
                       <br />
                       <span className="text-xs text-gray-500">
                         (Supports JPEG, PNG, GIF. Max 10 files)
@@ -564,7 +564,7 @@ const MyEvent: React.FC = () => {
                 }}
                 className="mr-3 px-4 py-2 text-sm font-medium text-gray-700 bg-white border border-gray-300 rounded-md shadow-sm hover:bg-gray-50 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-blue-500"
               >
-                Cancel
+                Annuler
               </button>
               <button
                 type="button"
@@ -594,10 +594,10 @@ const MyEvent: React.FC = () => {
                         d="M4 12a8 8 0 018-8V0C5.373 0 0 5.373 0 12h4zm2 5.291A7.962 7.962 0 014 12H0c0 3.042 1.135 5.824 3 7.938l3-2.647z"
                       ></path>
                     </svg>
-                    Uploading...
+                    Téléversement en cours...
                   </>
                 ) : (
-                  "Upload Images"
+                  "Téléverser les images"
                 )}
               </button>
             </div>
@@ -622,7 +622,7 @@ const MyEvent: React.FC = () => {
                       ? `${process.env.REACT_APP_IMAGEURL}/${event.imgs[0]?.img}`
                       : f10
                   }
-                  alt="Event Image"
+                  alt="Image de l'événement"
                   onError={(e) => {
                     e.currentTarget.src = f10;
                   }}
@@ -650,13 +650,13 @@ const MyEvent: React.FC = () => {
                           onClick={() => navigate(`/details/${event.slug}`)}
                           className="bg-[#25aae1] text-white px-2 py-2 rounded hover:bg-[#1a8abf] text-sm font-medium transition-colors duration-200"
                         >
-                          View
+                          Voir
                         </button>
                         <button
                           onClick={() => navigate(`/update-event/${event.sn}`)}
                           className="bg-[#0A0D36] text-white px-2 py-2 rounded hover:bg-[#070920] text-sm font-medium transition-colors duration-200"
                         >
-                          Edit Event
+                          Modifier l'événement
                         </button>
                       </div>
                       <div className="grid grid-cols-2 gap-2">
@@ -680,7 +680,7 @@ const MyEvent: React.FC = () => {
                         onClick={() => deleteEventHandler(event.sn)}
                         className="bg-red-500 text-white px-2 py-2 rounded hover:bg-red-600 text-sm font-medium transition-colors duration-200 w-full"
                       >
-                        Delete
+                        Supprimer
                       </button>
                     </div>
 
@@ -691,13 +691,13 @@ const MyEvent: React.FC = () => {
                           onClick={() => navigate(`/details/${event.slug}`)}
                           className="bg-[#25aae1] text-white px-2 py-2 rounded hover:bg-[#1a8abf] text-xs font-medium transition-colors duration-200"
                         >
-                          View
+                          Voir
                         </button>
                         <button
                           onClick={() => navigate(`/update-event/${event.sn}`)}
                           className="bg-[#0A0D36] text-white px-2 py-2 rounded hover:bg-[#070920] text-xs font-medium transition-colors duration-200"
                         >
-                          Edit
+                          Modifier
                         </button>
                         <button
                           onClick={() => {
@@ -720,7 +720,7 @@ const MyEvent: React.FC = () => {
                           onClick={() => deleteEventHandler(event.sn)}
                           className="bg-red-500 text-white px-3 py-2 rounded hover:bg-red-600 text-xs font-medium transition-colors duration-200 flex-1 max-w-[100px]"
                         >
-                          Delete
+                          Supprimer
                         </button>
                       </div>
                     </div>
@@ -730,16 +730,16 @@ const MyEvent: React.FC = () => {
                       <button
                         onClick={() => navigate(`/details/${event.slug}`)}
                         className="bg-[#25aae1] text-white px-3 py-2 rounded hover:bg-[#1a8abf] text-sm font-medium transition-colors duration-200 flex items-center justify-center min-w-[60px]"
-                        title="View Event"
+                        title="Voir l'événement"
                       >
-                        View
+                        Voir
                       </button>
                       <button
                         onClick={() => navigate(`/update-event/${event.sn}`)}
                         className="bg-[#0A0D36] text-white px-3 py-2 rounded hover:bg-[#070920] text-sm font-medium transition-colors duration-200 flex items-center justify-center min-w-[60px]"
-                        title="Edit Event"
+                        title="Modifier l'événement"
                       >
-                        Edit Event
+                        Modifier l'événement
                       </button>
                       <button
                         onClick={() => {
@@ -747,23 +747,23 @@ const MyEvent: React.FC = () => {
                           setIsImageModalOpen(true);
                         }}
                         className="bg-purple-500 text-white px-3 py-2 rounded hover:bg-purple-600 text-sm font-medium transition-colors duration-200 flex items-center justify-center min-w-[70px]"
-                        title="Add Images"
+                        title="Ajouter des images"
                       >
-                        Add Images
+                        Ajouter des images
                       </button>
                       <button
                         onClick={() => handleEmailButtonClick(event)}
                         className="bg-green-500 text-white px-3 py-2 rounded hover:bg-green-600 text-sm font-medium transition-colors duration-200 flex items-center justify-center min-w-[60px]"
-                        title="Email Attendees"
+                        title="Envoyer un e-mail aux participants"
                       >
                         Email
                       </button>
                       <button
                         onClick={() => deleteEventHandler(event.sn)}
                         className="bg-red-500 text-white px-3 py-2 rounded hover:bg-red-600 text-sm font-medium transition-colors duration-200 flex items-center justify-center min-w-[70px]"
-                        title="Delete Event"
+                        title="Supprimer l'événement"
                       >
-                        Delete
+                        Supprimer
                       </button>
                     </div>
                   </div>

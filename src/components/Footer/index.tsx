@@ -27,7 +27,7 @@ const Footer = (props: Props) => {
         });
     
     } catch (error) {
-      toast("email not saved, please try again later");
+      toast("E-mail non enregistré, veuillez réessayer plus tard");
     }
   };
   return (

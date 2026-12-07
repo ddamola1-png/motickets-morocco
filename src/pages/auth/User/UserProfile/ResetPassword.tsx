@@ -16,11 +16,11 @@ const ResetPassword: React.FC = () => {
   const submitHandler = (e: FormEvent) => {
     e.preventDefault();
     if (password !== confirmPassword) {
-      toast.error("Passwords do not match");
+      toast.error("Les mots de passe ne correspondent pas");
       return;
     }
     if (!email) {
-      toast.error("Please provide your email address.");
+      toast.error("Veuillez saisir votre adresse e-mail.");
       return;
     }
     resetPassword({ email, newpassword: password });
@@ -28,13 +28,13 @@ const ResetPassword: React.FC = () => {
 
   useEffect(() => {
     if (isSuccess) {
-      toast.success("Your password reset is successful");
+      toast.success("Votre mot de passe a été réinitialisé avec succès");
       navigate("/login");
     }
 
     if (error) {
       toast.error(
-        (error as any)?.data?.message || "An error occurred. Please try again."
+        (error as any)?.data?.message || "Une erreur est survenue. Veuillez réessayer."
       );
     }
   }, [isSuccess, error, navigate]);
@@ -45,7 +45,7 @@ const ResetPassword: React.FC = () => {
         <div className="p-4 sm:p-7">
           <div className="text-center">
             <h1 className="block text-2xl font-bold text-gray-800 dark:text-white">
-              Reset your password
+              Réinitialisez votre mot de passe
             </h1>
           </div>
           <div className="mt-5">
@@ -56,7 +56,7 @@ const ResetPassword: React.FC = () => {
                     htmlFor="email"
                     className="block text-sm font-bold ml-1 mb-2 dark:text-white"
                   >
-                    Email Address
+                    Adresse e-mail
                   </label>
                   <input
                     type="email"
@@ -73,7 +73,7 @@ const ResetPassword: React.FC = () => {
                     htmlFor="password"
                     className="block text-sm font-bold ml-1 mb-2 dark:text-white"
                   >
-                    New Password
+                    Nouveau mot de passe
                   </label>
                   <input
                     type="password"
@@ -90,7 +90,7 @@ const ResetPassword: React.FC = () => {
                     htmlFor="confirmPassword"
                     className="block text-sm font-bold ml-1 mb-2 dark:text-white"
                   >
-                    Confirm Password
+                    Confirmer le mot de passe
                   </label>
                   <input
                     type="password"
@@ -107,7 +107,7 @@ const ResetPassword: React.FC = () => {
                   className="py-3 px-4 inline-flex justify-center items-center gap-2 rounded-md border border-transparent font-semibold bg-blue-500 text-white hover:bg-blue-600 focus:outline-none focus:ring-2 focus:ring-blue-500 focus:ring-offset-2 transition-all text-sm dark:focus:ring-offset-gray-800"
                   disabled={isLoading}
                 >
-                  {isLoading ? "Resetting..." : "Reset Password"}
+                  {isLoading ? "Réinitialisation..." : "Réinitialiser le mot de passe"}
                 </button>
               </div>
             </form>

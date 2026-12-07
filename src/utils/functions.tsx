@@ -55,3 +55,34 @@ export const PriceSelection = ({ ticketCategories, currency }: Props) => {
     </span>
   );
 };
+
+// Display-only French labels for event categories. The stored value stays unchanged.
+const CATEGORY_LABELS_FR: { [key: string]: string } = {
+  festival: "Festival",
+  conference: "Conférence",
+  seminar: "Séminaire",
+  "executive meeting": "Réunion exécutive",
+  webinar: "Webinaire",
+  "comedy and standup": "Comédie et stand-up",
+  "musical show": "Spectacle musical",
+  "trade fair": "Foire commerciale",
+  "charity events/fundraisers": "Événements caritatifs / Collectes de fonds",
+  "club nights and bars": "Soirées en club et bars",
+  "club and bars": "Soirées en club et bars",
+  concerts: "Concerts",
+  concert: "Concert",
+  "cultural events": "Événements culturels",
+  "trade show": "Salon professionnel",
+  "film screenings": "Projections de films",
+  "galas/dinners": "Galas / Dîners",
+  gigs: "Concerts (ou petits spectacles)",
+  "sports events": "Événements sportifs",
+  "theatre/performing arts": "Théâtre / Arts du spectacle",
+  workshops: "Ateliers",
+  others: "Autres",
+};
+
+export const categoryLabel = (category?: string | null) => {
+  if (!category) return "";
+  return CATEGORY_LABELS_FR[category.trim().toLowerCase()] || category;
+};

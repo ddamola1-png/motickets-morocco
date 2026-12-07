@@ -13,8 +13,7 @@ import {
   convertHTMLCode,
   getCurrency,
   getCurrencyName,
-  getTags,
-} from "../../utils/functions";
+  getTags, categoryLabel } from "../../utils/functions";
 import { toast } from "react-toastify";
 import "react-toastify/dist/ReactToastify.css";
 import Modal from "../Modal";
@@ -99,18 +98,18 @@ const DetailsBanner = ({ id, data, loading, error }: Props) => {
   const eventInfo = (newData: any) => {
     const options = [
       {
-        name: "Venue",
+        name: "Lieu",
         value: newData?.venue,
         icon: "📍",
       },
       {
-        name: "Category",
-        value: newData?.event_cat,
+        name: "Catégorie",
+        value: categoryLabel(newData?.event_cat),
         icon: "🎯",
       },
       {
-        name: "Duration",
-        value: differenceInDays(newData) + " days",
+        name: "Durée",
+        value: differenceInDays(newData) + " jours",
         icon: "📅",
       },
     ];
@@ -120,21 +119,21 @@ const DetailsBanner = ({ id, data, loading, error }: Props) => {
   const dateInfo = (newData: any) => {
     const options = [
       {
-        name: "Starts",
-        value: moment(newData?.from_date).format("MMM D, YYYY"),
+        name: "Début",
+        value: moment(newData?.from_date).format("D MMM YYYY"),
         icon: "🚀",
       },
       {
-        name: "Ends",
+        name: "Fin",
         value: newData?.to_date
-          ? moment(newData?.to_date).format("MMM D, YYYY")
-          : "One day event",
+          ? moment(newData?.to_date).format("D MMM YYYY")
+          : "Événement d'une journée",
         icon: "🎉",
       },
       {
-        name: "Time",
+        name: "Heure",
         value: moment(newData?.from_date + " " + newData?.from_time).format(
-          "hh:mm A"
+          "HH:mm"
         ),
         icon: "⏰",
       },
@@ -167,11 +166,11 @@ const DetailsBanner = ({ id, data, loading, error }: Props) => {
 
     if (updatedPrice[index].pric == 0.0 && updatedCategories[index].qty >= 1) {
       updatedCategories[index].qty = 0;
-      toast("🎟️ You can only get 1 free ticket per order");
+      toast("🎟️ Vous ne pouvez obtenir qu'un seul billet gratuit par commande");
     }
     if (updatedCategories[index].qty >= updatedQty[index].qty) {
       toast(
-        `⚠️ Only ${updatedQty[index].qty} tickets remaining for ${updatedCategories[index].name}`
+        `⚠️ Plus que ${updatedQty[index].qty} billets disponibles pour ${updatedCategories[index].name}`
       );
     } else {
       updatedCategories[index].qty += 1;
@@ -275,7 +274,7 @@ const DetailsBanner = ({ id, data, loading, error }: Props) => {
                       {/* Event Status Badge */}
                       {isEventPast() && (
                         <div className="event-status-badge past">
-                          <span>Event Ended</span>
+                          <span>Événement terminé</span>
                         </div>
                       )}
                       {newData?.youtubeurl && !isEventPast() && (
@@ -284,7 +283,7 @@ const DetailsBanner = ({ id, data, loading, error }: Props) => {
                             onClick={() => setShowVideoModal(true)}
                             className="video-preview-btn"
                           >
-                            🎬 Watch Trailer
+                            🎬 Voir la bande-annonce
                           </button>
                         </div>
                       )}
@@ -292,7 +291,7 @@ const DetailsBanner = ({ id, data, loading, error }: Props) => {
 
                     {/* Enhanced Gallery Section */}
                     <div className="gallery-section">
-                      <h3 className="gallery-title">Event Gallery</h3>
+                      <h3 className="gallery-title">Galerie de l'événement</h3>
                       <div className="gallery-grid">
                         {newData?.imgs
                           ?.slice(0, 4)
@@ -350,7 +349,7 @@ const DetailsBanner = ({ id, data, loading, error }: Props) => {
                     <div className="description-section">
                       <h3 className="section-title">
                         <span className="title-icon">📖</span>
-                        About This Event
+                        À propos de cet événement
                       </h3>
                       <div className="description-content">
                         {convertHTMLCode(newData?.des)}
@@ -362,7 +361,7 @@ const DetailsBanner = ({ id, data, loading, error }: Props) => {
                       <div className="info-card">
                         <h4 className="card-title">
                           <span className="card-icon">ℹ️</span>
-                          Event Details
+                          Détails de l'événement
                         </h4>
                         <div className="card-content">
                           {eventInfo(newData).map(
@@ -387,7 +386,7 @@ const DetailsBanner = ({ id, data, loading, error }: Props) => {
                       <div className="info-card">
                         <h4 className="card-title">
                           <span className="card-icon">📅</span>
-                          Date & Time
+                          Date et heure
                         </h4>
                         <div className="card-content">
                           {dateInfo(newData).map(
@@ -413,7 +412,7 @@ const DetailsBanner = ({ id, data, loading, error }: Props) => {
                     {/* Social Sharing */}
                     {!isEventPast() && (
                       <div className="social-section">
-                        <h4 className="section-title">Share This Event</h4>
+                        <h4 className="section-title">Partager cet événement</h4>
                         <SocialShareButtons eventData={newData} />
                       </div>
                     )}
@@ -421,10 +420,10 @@ const DetailsBanner = ({ id, data, loading, error }: Props) => {
                     {/* Tickets Section */}
                     <div className="tickets-section">
                       <div className="tickets-header">
-                        <h2 className="tickets-title">🎟️ Get Your Tickets</h2>
+                        <h2 className="tickets-title">🎟️ Obtenez vos billets</h2>
                         {!isEventPast() && (
                           <div className="booking-fee-note">
-                            * All prices include booking fees
+                            * Tous les prix incluent les frais de réservation
                           </div>
                         )}
                       </div>
@@ -433,17 +432,17 @@ const DetailsBanner = ({ id, data, loading, error }: Props) => {
                         <div className="event-ended-message">
                           <div className="ended-icon">❌</div>
                           <div className="ended-text">
-                            <h3>This event has ended</h3>
-                            <p>Thank you for your interest!</p>
+                            <h3>Cet événement est terminé</h3>
+                            <p>Merci de votre intérêt !</p>
                           </div>
                         </div>
                       ) : enableSeat === 0 ? (
                         <div className="event-unavailable-message">
                           <div className="unavailable-icon">🚫</div>
                           <div className="unavailable-text">
-                            <h3>Event Unavailable</h3>
+                            <h3>Événement indisponible</h3>
                             <p>
-                              This event is no longer available for booking.
+                              Cet événement n'est plus disponible à la réservation.
                             </p>
                           </div>
                         </div>
@@ -460,7 +459,7 @@ const DetailsBanner = ({ id, data, loading, error }: Props) => {
                                 <h4 className="ticket-name">{item.name}</h4>
                                 <div className="ticket-price">
                                   {item.price == 0 ? (
-                                    <span className="free-badge">FREE</span>
+                                    <span className="free-badge">GRATUIT</span>
                                   ) : (
                                     <NumericFormat
                                       value={item.price}
@@ -473,18 +472,18 @@ const DetailsBanner = ({ id, data, loading, error }: Props) => {
                                   )}
                                   {item.booking_fee > 0 && (
                                     <span className="fee-note">
-                                      + {Number(item.booking_fee).toFixed(2)} {currency} fee
+                                      + {Number(item.booking_fee).toFixed(2)} {currency} de frais
                                     </span>
                                   )}
                                 </div>
                                 <div className="ticket-availability">
                                   {item.issued_qty <= 0 ? (
                                     <span className="sold-out-badge">
-                                      Sold Out
+                                      Complet
                                     </span>
                                   ) : (
                                     <span className="available-text">
-                                      {item.issued_qty} tickets left
+                                      {item.issued_qty} billets restants
                                     </span>
                                   )}
                                 </div>
@@ -553,8 +552,8 @@ const DetailsBanner = ({ id, data, loading, error }: Props) => {
                           >
                             <span className="btn-text">
                               {isButtonEnabled
-                                ? "Continue to Checkout"
-                                : "Select Tickets"}
+                                ? "Continuer vers le paiement"
+                                : "Sélectionner des billets"}
                             </span>
                             <span className="btn-icon">→</span>
                           </button>
@@ -583,7 +582,7 @@ const DetailsBanner = ({ id, data, loading, error }: Props) => {
       <Modal
         isOpen={showVideoModal}
         onClose={() => setShowVideoModal(false)}
-        title="Event Trailer"
+        title="Bande-annonce de l'événement"
       >
         <div className="video-container">
           <iframe

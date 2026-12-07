@@ -91,7 +91,7 @@ const SocialShareButtons = ({ eventData }: { eventData: any }) => {
     navigator.clipboard
       .writeText(shareText)
       .then(() => {
-        toast.success("Event link copied to clipboard!");
+        toast.success("Lien de l'événement copié dans le presse-papiers !");
       })
       .catch((err) => {
         console.error("Failed to copy: ", err);
@@ -102,61 +102,61 @@ const SocialShareButtons = ({ eventData }: { eventData: any }) => {
         textArea.select();
         document.execCommand("copy");
         document.body.removeChild(textArea);
-        toast.success("Event link copied to clipboard!");
+        toast.success("Lien de l'événement copié dans le presse-papiers !");
       });
   };
 
   // Return JSX for the component
   return (
     <div className="social-share-buttons mt-4">
-      <h3 className="text-white text-lg font-medium mb-2">Share this event:</h3>
+      <h3 className="text-white text-lg font-medium mb-2">Partager cet événement :</h3>
       <div className="flex flex-wrap gap-2">
         <button
           onClick={shareOnFacebook}
           className="bg-blue-600 hover:bg-blue-700 text-white p-2 rounded"
-          title="Share on Facebook"
+          title="Partager sur Facebook"
         >
           <FaFacebook size={20} />
         </button>
         <button
           onClick={shareOnTwitter}
           className="bg-black hover:bg-gray-900 text-white p-2 rounded"
-          title="Share on Twitter"
+          title="Partager sur Twitter"
         >
           <FaXTwitter size={20} />
         </button>
         <button
           onClick={shareOnLinkedIn}
           className="bg-blue-800 hover:bg-blue-900 text-white p-2 rounded"
-          title="Share on LinkedIn"
+          title="Partager sur LinkedIn"
         >
           <FaLinkedin size={20} />
         </button>
         {/* <button
           onClick={shareOnWhatsApp}
           className="bg-green-600 hover:bg-green-700 text-white p-2 rounded"
-          title="Share on WhatsApp"
+          title="Partager sur WhatsApp"
         >
           <FaWhatsapp size={20} />
         </button> */}
         <button
           onClick={shareOnInstagram}
           className="bg-pink-600 hover:bg-pink-700 text-white p-2 rounded"
-          title="Share on Instagram"
+          title="Partager sur Instagram"
         >
           <FaInstagram size={20} />
         </button>
         <button
           onClick={shareOnTikTok}
           className="bg-black hover:bg-gray-800 text-white p-2 rounded"
-          title="Share on TikTok"
+          title="Partager sur TikTok"
         >
           <FaTiktok size={20} />
         </button>
         <button
           onClick={copyToClipboard}
           className="bg-gray-600 hover:bg-gray-700 text-white p-2 rounded"
-          title="Copy link"
+          title="Copier le lien"
         >
           <FaCopy size={20} />
         </button>

@@ -483,7 +483,7 @@ function Organisers() {
                           d="M4.5 12.75l6 6 9-13.5"
                         />
                       </svg>
-                      Des frais de 0,39 £ par billet gratuit après 100 billets.{" "}
+                      Des frais de 5 MAD par billet gratuit après 100 billets.{" "}
                     </li>
                     <li className="mb-4 flex">
                       <svg

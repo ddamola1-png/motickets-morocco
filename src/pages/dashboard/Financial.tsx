@@ -56,7 +56,7 @@ const FinancialTable: React.FC<FinancialTableProps> = ({ eventid, onBack }) => {
         setTicketData(data);
       } catch (error) {
         setError(
-          error instanceof Error ? error.message : "An unknown error occurred"
+          error instanceof Error ? error.message : "Une erreur inconnue est survenue"
         );
       } finally {
         setLoading(false);
@@ -73,18 +73,18 @@ const FinancialTable: React.FC<FinancialTableProps> = ({ eventid, onBack }) => {
     const worksheet = XLSX.utils.json_to_sheet(
       ticketData.map((ticket) => ({
         "Nom complet": `${ticket.fname} ${ticket.lname}`,
-        "PRéférence de paiement": ticket.pay_reference,
-        Category: ticket.ticket_class,
-        Amount: `DH${parseFloat(ticket.amount).toFixed(2)}`,
-        Status: ticket.used === "1" ? "Utilisé" : "Non utilisé",
+        "Référence de paiement": ticket.pay_reference,
+        Catégorie: ticket.ticket_class,
+        Montant: `${parseFloat(ticket.amount).toFixed(2)} MAD`,
+        Statut: ticket.used === "1" ? "Utilisé" : "Non utilisé",
         "Date d'achat": ticket.buy_date_time.split(" ")[0],
-        Email: ticket.email,
-        Phone: ticket.user_id,
+        "E-mail": ticket.email,
+        Téléphone: ticket.user_id,
       }))
     );
     const workbook = XLSX.utils.book_new();
-    XLSX.utils.book_append_sheet(workbook, worksheet, "Tickets");
-    XLSX.writeFile(workbook, "ticket_data.xlsx");
+    XLSX.utils.book_append_sheet(workbook, worksheet, "Billets");
+    XLSX.writeFile(workbook, "donnees_billets.xlsx");
   };
 
   // Export to PDF
@@ -95,7 +95,7 @@ const FinancialTable: React.FC<FinancialTableProps> = ({ eventid, onBack }) => {
       "Nom complet",
       "Référence de paiement",
       "Catégorie",
-      "Montant (DH)",
+      "Montant (MAD)",
       "Statut",
       "Date",
     ];
@@ -139,8 +139,8 @@ const FinancialTable: React.FC<FinancialTableProps> = ({ eventid, onBack }) => {
     });
 
     doc.setFontSize(14);
-    doc.text("Ticket Sales Report", 14, 20);
-    doc.save("ticket_data.pdf");
+    doc.text("Rapport des ventes de billets", 14, 20);
+    doc.save("donnees_billets.pdf");
   };
 
   // View single ticket
@@ -405,7 +405,7 @@ const FinancialTable: React.FC<FinancialTableProps> = ({ eventid, onBack }) => {
                       <button
                         onClick={() => handleViewTicket(ticket)}
                         className="text-blue-600 hover:text-blue-900"
-                        title="View Details"
+                        title="Voir les détails"
                       >
                         <FaEye className="text-lg" />
                       </button>

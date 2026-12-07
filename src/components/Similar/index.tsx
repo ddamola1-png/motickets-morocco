@@ -9,7 +9,7 @@ type Props = {
 const Similar = ({ mediaType, id }: Props) => {
   const currency = process.env.REACT_APP_CURRENCY;
   const { data, loading } = useFetch(`/eventspercurrency/${currency}`);
-  const title = "Similar Events";
+  const title = "Événements similaires";
 
   return <Carousel title={title} data={data?.data} loading={loading} />;
 };

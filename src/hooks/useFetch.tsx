@@ -19,7 +19,7 @@ const useFetch = (url: string) => {
       })
       .catch((err: any) => {
         setLoading(false);
-        setError("Something went wrong!");
+        setError("Une erreur est survenue !");
       });
   }, [url]);
 

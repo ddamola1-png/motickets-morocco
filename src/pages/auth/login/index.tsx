@@ -55,7 +55,7 @@ const Login: React.FC = () => {
   useEffect(() => {
     if (error) {
       const customError = error as CustomError;
-      console.log(customError?.data?.message || "An error occurred");
+      console.log(customError?.data?.message || "Une erreur est survenue");
     }
   }, [error]);
 

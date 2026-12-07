@@ -114,8 +114,8 @@ const EditProfile = () => {
     try {
       await updateProfile(updatedUser).unwrap();
     } catch (err) {
-      console.error("Failed to update the user: ", err);
-      toast.error("Failed to update the user");
+      console.error("Échec de la mise à jour de l'utilisateur: ", err);
+      toast.error("Échec de la mise à jour de l'utilisateur");
     }
   };
 
@@ -127,14 +127,14 @@ const EditProfile = () => {
             htmlFor="hostname"
             className="mb-3 block text-base font-medium text-[#07074D]"
           >
-            Full Name
+            Nom complet
           </label>
           <input
             type="text"
             id="hostname"
             name="hostname"
             className="w-full rounded-md border border-[#121212] bg-white py-3 px-6 text-base font-medium text-[#6B7280] outline-none focus:border-[#6A64F1] focus:shadow-md"
-            placeholder="Full Name"
+            placeholder="Nom complet"
             value={hostname}
             onChange={(e) => setHostName(e.target.value)}
           />
@@ -144,13 +144,13 @@ const EditProfile = () => {
             htmlFor="email"
             className="mb-3 block text-base font-medium text-[#07074D]"
           >
-            Email Address
+            Adresse e-mail
           </label>
           <input
             type="email"
             name="email"
             id="email"
-            placeholder="Enter your email"
+            placeholder="Saisissez votre e-mail"
             className="w-full rounded-md border border-[#e0e0e0] bg-white py-3 px-6 text-base font-medium text-[#6B7280] outline-none focus:border-[#6A64F1] focus:shadow-md"
             value={email}
             onChange={(e) => setEmail(e.target.value)}
@@ -161,13 +161,13 @@ const EditProfile = () => {
             htmlFor="accountNo"
             className="mb-3 block text-base font-medium text-[#07074D]"
           >
-            Account Number
+            Numéro de compte
           </label>
           <input
             type="text"
             name="accountNo"
             id="accountNo"
-            placeholder="Account Number"
+            placeholder="Numéro de compte"
             className="w-full rounded-md border border-[#e0e0e0] bg-white py-3 px-6 text-base font-medium text-[#6B7280] outline-none focus:border-[#6A64F1] focus:shadow-md"
             value={accountNo}
             onChange={(e) => setAccountNo(e.target.value)}
@@ -178,13 +178,13 @@ const EditProfile = () => {
             htmlFor="accountName"
             className="mb-3 block text-base font-medium text-[#07074D]"
           >
-            Account Name
+            Nom du compte
           </label>
           <input
             type="text"
             name="accountName"
             id="accountName"
-            placeholder="Account Name"
+            placeholder="Nom du compte"
             className="w-full rounded-md border border-[#e0e0e0] bg-white py-3 px-6 text-base font-medium text-[#6B7280] outline-none focus:border-[#6A64F1] focus:shadow-md"
             value={accountName}
             onChange={(e) => setAccountName(e.target.value)}
@@ -195,13 +195,13 @@ const EditProfile = () => {
             htmlFor="bank"
             className="mb-3 block text-base font-medium text-[#07074D]"
           >
-            Bank
+            Banque
           </label>
           <input
             type="text"
             name="bank"
             id="bank"
-            placeholder="Bank Name"
+            placeholder="Nom de la banque"
             className="w-full rounded-md border border-[#e0e0e0] bg-white py-3 px-6 text-base font-medium text-[#6B7280] outline-none focus:border-[#6A64F1] focus:shadow-md"
             value={bank}
             onChange={(e) => setBank(e.target.value)}
@@ -263,7 +263,7 @@ const EditProfile = () => {
             htmlFor="website"
             className="mb-3 block text-base font-medium text-[#07074D]"
           >
-            Website
+            Site web
           </label>
           <input
             type="text"
@@ -282,7 +282,7 @@ const EditProfile = () => {
             className="hover:shadow-form w-full rounded-md bg-[#25aae1] py-3 px-8 text-center text-base font-semibold text-white outline-none"
             disabled={isLoading}
           >
-            {isLoading ? "Updating..." : "Update Profile"}
+            {isLoading ? "Mise à jour en cours..." : "Mettre à jour le profil"}
           </button>
         </div>
       </form>

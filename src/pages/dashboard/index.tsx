@@ -135,7 +135,7 @@ const Dashboard: React.FC = () => {
         return (
           <div className="card--container">
             <div className="card--container">
-              <h3 className="main--title">Event Dashboard Overview</h3>
+              <h3 className="main--title">Aperçu du tableau de bord des événements</h3>
               {/* The key re-creates the cards when the stats load, so a page that has
                   been translated by the language widget still shows the new numbers. */}
               <div
@@ -146,11 +146,11 @@ const Dashboard: React.FC = () => {
                 <div className="payment--card light-red">
                   <div className="card--header">
                     <div className="amount">
-                      <span className="title">Total Revenue</span>
+                      <span className="title">Revenu total</span>
                       <span className="amount--value">
                         {formatMAD(dashboardStats.totalRevenue)}
                       </span>
-                      <span className="amount-subtitle">All Events</span>
+                      <span className="amount-subtitle">Tous les événements</span>
                     </div>
                   </div>
                   <div className="card-footer">
@@ -169,11 +169,11 @@ const Dashboard: React.FC = () => {
                 <div className="payment--card light-purple">
                   <div className="card--header">
                     <div className="amount">
-                      <span className="title">Total Events</span>
+                      <span className="title">Total des événements</span>
                       <span className="amount--value">
                         {dashboardStats.totalEvents}
                       </span>
-                      <span className="amount-subtitle">Created Events</span>
+                      <span className="amount-subtitle">Événements créés</span>
                     </div>
                     <i className="fas fa-calendar-alt icon"></i>
                   </div>
@@ -188,16 +188,16 @@ const Dashboard: React.FC = () => {
                 <div className="payment--card light-green">
                   <div className="card--header">
                     <div className="amount">
-                      <span className="title">Ticket Sales</span>
+                      <span className="title">Ventes de billets</span>
                       <span className="amount--value">
                         {dashboardStats.totalTickets}
                       </span>
-                      <span className="amount-subtitle">Total Tickets</span>
+                      <span className="amount-subtitle">Total des billets</span>
                     </div>
                     <i className="fas fa-ticket-alt icon dark-blue"></i>
                   </div>
                   <div className="card-footer">
-                    <span className="trend-text">Estimated sales</span>
+                    <span className="trend-text">Ventes estimées</span>
                   </div>
                 </div>
 
@@ -205,9 +205,9 @@ const Dashboard: React.FC = () => {
                 <div className="payment--card light-blue">
                   <div className="card--header">
                     <div className="amount">
-                      <span className="title">Quick Actions</span>
-                      <span className="amount--value">Manage</span>
-                      <span className="amount-subtitle">Event Tools</span>
+                      <span className="title">Actions rapides</span>
+                      <span className="amount--value">Gérer</span>
+                      <span className="amount-subtitle">Outils d'événement</span>
                     </div>
                     <i className="fas fa-cogs icon dark-green"></i>
                   </div>
@@ -219,7 +219,7 @@ const Dashboard: React.FC = () => {
                         setSelectedEventOption("CreateEvent");
                       }}
                     >
-                      Create Event
+                      Créer un événement
                     </button>
                   </div>
                 </div>
@@ -227,7 +227,7 @@ const Dashboard: React.FC = () => {
               {/* Recent Events Section */}
               {events?.data && events.data.length > 0 && (
                 <div className="recent-events-section">
-                  <h4 className="section-title">Your Recent Events</h4>
+                  <h4 className="section-title">Vos événements récents</h4>
                   <div className="events-grid">
                     {events.data.slice(0, 3).map((event: Event) => (
                       <div key={event.sn} className="event-card">
@@ -247,7 +247,7 @@ const Dashboard: React.FC = () => {
                         <div className="event-info">
                           <h5 className="event-title">{event.title}</h5>
                           <p className="event-date">
-                            {new Date(event.date).toLocaleDateString()}
+                            {new Date(event.date).toLocaleDateString("fr-FR")}
                           </p>
                           <p className="event-price">
                             {event.ticketCategories.reduce(
@@ -267,7 +267,7 @@ const Dashboard: React.FC = () => {
                             className="view-event-btn"
                             onClick={() => navigate(`/details/${event.slug}`)}
                           >
-                            View Event
+                            Voir l'événement
                           </button>
                         </div>
                       </div>
@@ -282,7 +282,7 @@ const Dashboard: React.FC = () => {
                           setSelectedEventOption("MyEvent"); // This is the key change
                         }}
                       >
-                        View All Events ({events.data.length})
+                        Voir tous les événements ({events.data.length})
                       </button>
                     </div>
                   )}
@@ -294,7 +294,7 @@ const Dashboard: React.FC = () => {
                   <div className="empty-icon">
                     <i className="fas fa-calendar-plus"></i>
                   </div>
-                  <h4>No Events Yet</h4>
+                  <h4>Aucun événement pour le moment</h4>
                   <p>
                     Start by creating your first event to see analytics and
                     manage tickets.
@@ -306,7 +306,7 @@ const Dashboard: React.FC = () => {
                       setSelectedEventOption("CreateEvent");
                     }}
                   >
-                    Create Your First Event
+                    Créez votre premier événement
                   </button>
                 </div>
               )}
@@ -501,7 +501,7 @@ const Dashboard: React.FC = () => {
           >
             <a href="#">
               <i className="fas fa-tachometer-alt"></i>
-              <span>Dashboard</span>
+              <span>Tableau de bord</span>
             </a>
           </li>
           <li
@@ -512,7 +512,7 @@ const Dashboard: React.FC = () => {
           >
             <a href="#">
               <i className="fas fa-user"></i>
-              <span>Profile</span>
+              <span>Profil</span>
             </a>
             {selectedMenu === "Profile" && (
               <ul className="dropdown-menu">
@@ -522,7 +522,7 @@ const Dashboard: React.FC = () => {
                   }
                   onClick={() => setSelectedProfileOption("ViewProfile")}
                 >
-                  <i className="fas fa-eye"></i> <span>View Profile</span>
+                  <i className="fas fa-eye"></i> <span>Voir le profil</span>
                 </li>
                 <li
                   className={
@@ -530,7 +530,7 @@ const Dashboard: React.FC = () => {
                   }
                   onClick={() => setSelectedProfileOption("EditProfile")}
                 >
-                  <i className="fas fa-edit"></i> <span>Edit Profile</span>
+                  <i className="fas fa-edit"></i> <span>Modifier le profil</span>
                 </li>
               </ul>
             )}
@@ -541,7 +541,7 @@ const Dashboard: React.FC = () => {
           >
             <a href="#">
               <i className="fas fa-chart-bar"></i>
-              <span>Financial</span>
+              <span>Finances</span>
             </a>
           </li>
           <li
@@ -561,7 +561,7 @@ const Dashboard: React.FC = () => {
           >
             <a href="#">
               <i className="fas fa-calendar-alt"></i>
-              <span>Event</span>
+              <span>Événement</span>
             </a>
             {selectedMenu === "Event" && (
               <ul className="dropdown-menu">
@@ -571,13 +571,13 @@ const Dashboard: React.FC = () => {
                   }
                   onClick={() => setSelectedEventOption("CreateEvent")}
                 >
-                  <i className="fas fa-plus"></i> <span>Create Event</span>
+                  <i className="fas fa-plus"></i> <span>Créer un événement</span>
                 </li>
                 <li
                   className={selectedEventOption === "MyEvent" ? "active" : ""}
                   onClick={() => setSelectedEventOption("MyEvent")}
                 >
-                  <i className="fas fa-info-circle"></i> <span>My Events</span>
+                  <i className="fas fa-info-circle"></i> <span>Mes événements</span>
                 </li>
               </ul>
             )}
@@ -590,7 +590,7 @@ const Dashboard: React.FC = () => {
               }}
             >
               <i className="fas fa-sign-out-alt"></i>
-              <span>Logout</span>
+              <span>Déconnexion</span>
             </a>
           </li>
         </ul>
@@ -606,7 +606,7 @@ const Dashboard: React.FC = () => {
           <div className="user--info">
             <div className="search--box">
               <i className="fas fa-search"></i>
-              <input type="text" placeholder="Search" />
+              <input type="text" placeholder="Rechercher" />
             </div>
             <img src={avatarUrl} alt="User Avatar" />
           </div>

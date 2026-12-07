@@ -15,7 +15,7 @@ const OtherOrganizerEvents = ({ info }: Props) => {
       d?.sn !== info?.data[0]?.sn
   );
 
-  const title = "Other Events from Organizer";
+  const title = "Autres événements de l'organisateur";
 
   return <Carousel title={title} data={events} loading={loading} />;
 };

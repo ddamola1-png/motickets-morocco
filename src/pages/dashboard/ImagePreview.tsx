@@ -13,7 +13,7 @@ const ImagePreview: React.FC<ImagePreviewProps> = ({
 }) => {
   return (
     <div>
-      <h4 className="text-white mb-2">Uploaded Images</h4>
+      <h4 className="text-white mb-2">Images téléversées</h4>
       <div className="flex space-x-2">
         {uploadedImages.map((image, index) => (
           <div key={index} className="relative">
@@ -32,7 +32,7 @@ const ImagePreview: React.FC<ImagePreviewProps> = ({
           </div>
         ))}
       </div>
-      <h4 className="text-white mt-4 mb-2">New Images</h4>
+      <h4 className="text-white mt-4 mb-2">Nouvelles images</h4>
       <div className="flex space-x-2">
         {newImages.map((image, index) => (
           <div key={index} className="relative">

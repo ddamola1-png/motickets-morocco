@@ -10,22 +10,22 @@ interface MenuItem {
 const Index: React.FC = () => {
   const menuItems: MenuItem[] = [
     {
-      name: "Profile",
+      name: "Profil",
       url: "/me/profile",
       icon: "fas fa-user",
     },
     {
-      name: "Update profile",
+      name: "Modifier le profil",
       url: "/me/update_profile",
       icon: "fas fa-user",
     },
     {
-      name: "Update Password",
+      name: "Modifier le mot de passe",
       url: "/me/update_password",
       icon: "fas fa-user-circle",
     },
     {
-      name: "Upload Avatar",
+      name: "Téléverser l'avatar",
       url: "/me/upload_avatar",
       icon: "fas fa-lock",
     },

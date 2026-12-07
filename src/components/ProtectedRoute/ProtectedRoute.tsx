@@ -14,7 +14,7 @@ const ProtectedRoute = ({ children }: ProtectedRouteProps) => {
   );
 
   if (loading) {
-    return <div>Loading...</div>; // Replace with a loader component if you have one
+    return <div>Chargement...</div>; // Replace with a loader component if you have one
   }
 
   if (!isAuthenticated) {

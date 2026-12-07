@@ -3,7 +3,7 @@ import useFetch from "../../hooks/useFetch";
 import moment from "moment";
 import Img from "../LazyLoadImage";
 import PosterFallback from "../../assets/images/no-poster.png";
-import { PriceSelection, getCurrency } from "../../utils/functions";
+import { PriceSelection, getCurrency, categoryLabel } from "../../utils/functions";
 import { Link } from "react-router-dom";
 
 interface EventItem {
@@ -42,7 +42,7 @@ export default function PasteEvent() {
       day: moment(date).format("DD"),
       month: moment(date).format("MMM"),
       year: moment(date).format("YYYY"),
-      full: moment(date).format("MMM D, YYYY"),
+      full: moment(date).format("D MMM YYYY"),
     };
   };
 
@@ -127,7 +127,7 @@ export default function PasteEvent() {
                         <Img
                           className="w-full h-full object-cover transform group-hover:scale-105 transition-transform duration-700 grayscale-50 group-hover:grayscale-0"
                           src={posterUrl}
-                          alt={item.title || "Event Image"}
+                          alt={item.title || "Image de l'événement"}
                         />
 
                         {/* Gradient Overlay */}
@@ -176,10 +176,10 @@ export default function PasteEvent() {
                       {/* Category Tag */}
                       <div className="flex items-center gap-2 mb-3">
                         <span className="text-xs font-medium text-[#25aae1] bg-blue-50 dark:bg-blue-900/20 px-2 py-1 rounded-full border border-blue-100 dark:border-blue-800">
-                          {item.event_cat || "Event"}
+                          {categoryLabel(item.event_cat) || "Événement"}
                         </span>
                         <span className="text-xs text-gray-500 dark:text-gray-400">
-                          {item.venue || "Venue TBA"}
+                          {item.venue || "Lieu à confirmer"}
                         </span>
                       </div>
 
@@ -213,7 +213,7 @@ export default function PasteEvent() {
                           )}
                         </div>
 
-                        {/* View Details Button */}
+                        {/* Voir les détails Button */}
                         <Link
                           to={`/details/${item.slug}`}
                           className="bg-gradient-to-r from-gray-500 to-gray-600 text-white px-6 py-3 rounded-xl font-semibold hover:shadow-lg transform hover:scale-105 transition-all duration-300 flex items-center gap-2 hover:from-gray-600 hover:to-gray-500"
@@ -252,7 +252,7 @@ export default function PasteEvent() {
                             />
                           </svg>
                           {moment(item.from_date + " " + item.from_time).format(
-                            "hh:mm A"
+                            "HH:mm"
                           )}
                         </div>
                         <div className="flex items-center gap-1">
@@ -275,7 +275,7 @@ export default function PasteEvent() {
                               d="M15 11a3 3 0 11-6 0 3 3 0 016 0z"
                             />
                           </svg>
-                          {item.venue ? item.venue.split(",")[0] : "Online"}
+                          {item.venue ? item.venue.split(",")[0] : "En ligne"}
                         </div>
                       </div>
 
