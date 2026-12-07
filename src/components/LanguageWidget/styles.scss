@@ -64,3 +64,16 @@ iframe.goog-te-banner-frame,
 iframe.VIpgJd-ZVi9od-ORHb-OEVmcd {
   display: none !important;
 }
+
+// Hide Google's "Original text / Rate this translation" hover popup, which covers page content
+#goog-gt-tt,
+.VIpgJd-suEOdc,
+.VIpgJd-yAWNEb-L7lbkb {
+  display: none !important;
+  visibility: hidden !important;
+}
+// Remove the highlight Google paints on hovered translated text
+.VIpgJd-yAWNEb-VIpgJd-fmcmS-sn54Q {
+  background: transparent !important;
+  box-shadow: none !important;
+}
