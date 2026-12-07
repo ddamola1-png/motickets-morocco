@@ -9,6 +9,7 @@ import {
 } from "react";
 import axios from "axios";
 import PhoneInput from "react-phone-number-input";
+import frLabels from "react-phone-number-input/locale/fr.json";
 import "react-phone-number-input/style.css";
 import { CountryCode, E164Number } from "libphonenumber-js";
 import { useParams } from "react-router-dom";
@@ -413,6 +414,7 @@ const CheckoutForm = (props: Props) => {
                 <div className="relative">
                   <PhoneInput
                     defaultCountry={defaultCountryCode as CountryCode}
+                    labels={frLabels}
                     name="phoneNo"
                     autoComplete="off"
                     id="phoneNo"

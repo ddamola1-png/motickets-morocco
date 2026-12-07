@@ -71,7 +71,7 @@ const Philosophy = () => {
                       className="inline-flex rounded-lg bg-[#25aae1] px-4 py-1.5 text-base font-semibold leading-7 text-white shadow-sm ring-1 ring-[#25aae1] hover:bg-blue-400 hover:ring-blue-400"
                       to="/login"
                     >
-                      Learn More
+                      En savoir plus
                     </Link>
                   </div>
                 </div>

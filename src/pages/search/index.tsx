@@ -21,7 +21,7 @@ const Search = (props: Props) => {
  
   return (
     <Card
-      title={`Search Results for ${query}`}
+      title={`Résultats de recherche pour ${query}`}
       data={data?.data}
       loading={loading}
     />

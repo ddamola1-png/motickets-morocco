@@ -29,7 +29,7 @@ const LanguageWidget: React.FC = () => {
       const script = document.createElement("script");
       script.id = SCRIPT_ID;
       script.src =
-        "https://translate.google.com/translate_a/element.js?cb=googleTranslateElementInit";
+        "https://translate.google.com/translate_a/element.js?cb=googleTranslateElementInit&hl=fr";
       script.async = true;
       document.body.appendChild(script);
     } else if (window.google?.translate) {

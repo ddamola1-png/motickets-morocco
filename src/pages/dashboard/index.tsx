@@ -28,6 +28,14 @@ interface User {
   id: string;
 }
 
+const menuTitles: { [key: string]: string } = {
+  Dashboard: "Tableau de bord",
+  Profile: "Profil",
+  Financial: "Finances",
+  FAQ: "FAQ",
+  Event: "Événement",
+};
+
 const Dashboard: React.FC = () => {
   const [selectedMenu, setSelectedMenu] = useState<string>("Dashboard");
   const [selectedEventOption, setSelectedEventOption] =
@@ -156,11 +164,11 @@ const Dashboard: React.FC = () => {
                   <div className="card-footer">
                     <span className="trend-text">
                       {dashboardStats.totalEvents > 0
-                        ? `Avg: ${formatMAD(
+                        ? `Moy. : ${formatMAD(
                             dashboardStats.totalRevenue /
                               dashboardStats.totalEvents
-                          )} per event`
-                        : "No events yet"}
+                          )} par événement`
+                        : "Aucun événement pour le moment"}
                     </span>
                   </div>
                 </div>
@@ -179,7 +187,7 @@ const Dashboard: React.FC = () => {
                   </div>
                   <div className="card-footer">
                     <span className="trend-text">
-                      {dashboardStats.upcomingEvents} upcoming
+                      {dashboardStats.upcomingEvents} à venir
                     </span>
                   </div>
                 </div>
@@ -296,8 +304,8 @@ const Dashboard: React.FC = () => {
                   </div>
                   <h4>Aucun événement pour le moment</h4>
                   <p>
-                    Start by creating your first event to see analytics and
-                    manage tickets.
+                    Commencez par créer votre premier événement pour consulter
+                    les statistiques et gérer les billets.
                   </p>
                   <button
                     className="create-first-event-btn"
@@ -601,7 +609,7 @@ const Dashboard: React.FC = () => {
       <div className="main--content">
         <div className="header--wrapper">
           <div className="header--title">
-            <h2>{selectedMenu}</h2>
+            <h2>{menuTitles[selectedMenu] || selectedMenu}</h2>
           </div>
           <div className="user--info">
             <div className="search--box">

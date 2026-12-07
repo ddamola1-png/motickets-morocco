@@ -1,6 +1,7 @@
 // components/HostLayer.js
 import React, { useState, ChangeEvent, useEffect } from "react";
 import PhoneInput from "react-phone-number-input";
+import frLabels from "react-phone-number-input/locale/fr.json";
 import "react-phone-number-input/style.css";
 import { useDispatch, useSelector } from "react-redux";
 import { useNavigate } from "react-router-dom";
@@ -217,6 +218,7 @@ const HostLayer: React.FC = () => {
                   </label>
                   <PhoneInput
                     international
+                    labels={frLabels}
                     defaultCountry="MA"
                     value={formData.phone}
                     onChange={handlePhoneChange}
