@@ -3,31 +3,64 @@
   align-items: center;
   min-width: 120px;
 
+  .goog-te-gadget {
+    font-size: 0;
+  }
+
   .goog-te-gadget-simple {
-    display: flex;
+    display: inline-flex !important;
     align-items: center;
     white-space: nowrap;
-    background: transparent;
-    border: 1px solid rgba(255, 255, 255, 0.5);
+    background: transparent !important;
+    border: 1px solid rgba(255, 255, 255, 0.5) !important;
     border-radius: 6px;
-    padding: 4px 8px;
+    padding: 0 8px !important;
     font-size: 12px;
-    line-height: 1.2;
+    line-height: 1;
     height: 32px;
     box-sizing: border-box;
-  }
-  .goog-te-gadget-simple a,
-  .goog-te-gadget-simple span {
-    color: #fff !important;
-    white-space: nowrap;
+
+    > span {
+      display: inline-flex;
+      align-items: center;
+      vertical-align: middle;
+    }
+
+    a {
+      display: inline-flex !important;
+      align-items: center;
+      gap: 6px;
+      white-space: nowrap;
+      text-decoration: none;
+      color: #fff !important;
+    }
+
+    a span {
+      color: #fff !important;
+      white-space: nowrap;
+    }
+
+    // Google's zero-width separator span
+    a > span:nth-child(3) {
+      display: none;
+    }
+
+    a > span[aria-hidden] {
+      font-size: 9px;
+    }
+
+    .goog-te-gadget-icon {
+      margin: 0 6px 0 0;
+    }
   }
 }
 
-// Hide the Google Translate top banner and keep the page from shifting down
+// Hide only Google's top banner and keep the page from shifting down.
+// The language menu iframe also has the "skiptranslate" class, so it must not be hidden.
 body {
   top: 0 !important;
 }
-.skiptranslate iframe.goog-te-banner-frame,
-iframe.skiptranslate {
+iframe.goog-te-banner-frame,
+iframe.VIpgJd-ZVi9od-ORHb-OEVmcd {
   display: none !important;
 }
