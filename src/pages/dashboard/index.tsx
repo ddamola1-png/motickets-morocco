@@ -160,6 +160,7 @@ const Dashboard: React.FC = () => {
                       </span>
                       <span className="amount-subtitle">Tous les événements</span>
                     </div>
+                    <i className="fas fa-money-bill-wave icon"></i>
                   </div>
                   <div className="card-footer">
                     <span className="trend-text">
