@@ -1,7 +1,5 @@
 import { currencies } from "../constant";
 
-const defaultCurrency = process.env.REACT_APP_CURRENCY;
-const defaultCurrencyCode = process.env.REACT_APP_CURRENCYCODE;
 
 
 export const formatMAD = (amount: number | string, decimals = 2) => {

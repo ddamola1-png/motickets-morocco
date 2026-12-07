@@ -44,7 +44,7 @@ const Dashboard: React.FC = () => {
   });
 
   const navigate = useNavigate();
-  const { avatarUrl, setAvatarUrl } = useAvatar();
+  const { avatarUrl } = useAvatar();
   const dispatch = useDispatch();
 
   const user = useSelector(
