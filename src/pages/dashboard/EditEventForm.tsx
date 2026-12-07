@@ -44,6 +44,7 @@ type CurrencySymbolMap = {
   USD: "$";
   NGN: "₦";
   EUR: "€";
+  MAD: "MAD";
   // Add more currencies if needed
 };
 
@@ -52,6 +53,7 @@ const currencySymbolMap: CurrencySymbolMap = {
   USD: "$",
   NGN: "₦",
   EUR: "€",
+  MAD: "MAD",
   // Add more currencies if needed
 };
 

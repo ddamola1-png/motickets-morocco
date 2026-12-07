@@ -5,11 +5,13 @@ import CreateEventForm from "../create";
 import TermsAndConditions from "../terms";
 import MyEvent from "./MyEvent";
 import { useNavigate } from "react-router-dom";
+import { formatMAD } from "../../utils/functions";
+import { logout } from "../../features/userSlice";
 import FinancialCard from "./FinancialCard";
 import FinancialTable from "./Financial";
 import EditProfile from "./EditProfile";
 import { useAvatar } from "../../context/AvatarContext";
-import { useSelector } from "react-redux";
+import { useSelector, useDispatch } from "react-redux";
 import { RootState } from "../../redux/store";
 import { useGetHostEventByIdQuery } from "../../redux/api/eventApi";
 
@@ -42,7 +44,8 @@ const Dashboard: React.FC = () => {
   });
 
   const navigate = useNavigate();
-  const { avatarUrl } = useAvatar();
+  const { avatarUrl, setAvatarUrl } = useAvatar();
+  const dispatch = useDispatch();
 
   const user = useSelector(
     (state: RootState) => state.auth.user
@@ -91,6 +94,12 @@ const Dashboard: React.FC = () => {
     setIsSidebarOpen(!isSidebarOpen);
   };
 
+  const handleLogout = () => {
+    localStorage.removeItem("avatarUrl");
+    dispatch(logout());
+    navigate("/login");
+  };
+
   const handleMenuClick = (menu: string) => {
     setSelectedMenu(menu);
     setSelectedEventId(null);
@@ -134,19 +143,18 @@ const Dashboard: React.FC = () => {
                     <div className="amount">
                       <span className="title">Total Revenue</span>
                       <span className="amount--value">
-                        ₦{dashboardStats.totalRevenue.toFixed(2)}
+                        {formatMAD(dashboardStats.totalRevenue)}
                       </span>
                       <span className="amount-subtitle">All Events</span>
                     </div>
-                    <i className="fas fa-pound-sign icon"></i>
                   </div>
                   <div className="card-footer">
                     <span className="trend-text">
                       {dashboardStats.totalEvents > 0
-                        ? `Avg: ₦${(
+                        ? `Avg: ${formatMAD(
                             dashboardStats.totalRevenue /
-                            dashboardStats.totalEvents
-                          ).toFixed(2)} per event`
+                              dashboardStats.totalEvents
+                          )} per event`
                         : "No events yet"}
                     </span>
                   </div>
@@ -237,18 +245,18 @@ const Dashboard: React.FC = () => {
                             {new Date(event.date).toLocaleDateString()}
                           </p>
                           <p className="event-price">
-                            £
                             {event.ticketCategories.reduce(
                               (min, cat) =>
                                 Math.min(min, parseFloat(cat.price) || 0),
                               parseFloat(event.ticketCategories[0]?.price) || 0
                             )}{" "}
-                            - £
+                            -{" "}
                             {event.ticketCategories.reduce(
                               (max, cat) =>
                                 Math.max(max, parseFloat(cat.price) || 0),
                               0
-                            )}
+                            )}{" "}
+                            MAD
                           </p>
                           <button
                             className="view-event-btn"
@@ -569,8 +577,13 @@ const Dashboard: React.FC = () => {
               </ul>
             )}
           </li>
-          <li className="logout">
-            <a href="#">
+          <li className="logout" onClick={handleLogout}>
+            <a
+              href="#"
+              onClick={(e) => {
+                e.preventDefault();
+              }}
+            >
               <i className="fas fa-sign-out-alt"></i>
               <span>Logout</span>
             </a>

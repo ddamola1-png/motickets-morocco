@@ -210,7 +210,7 @@ const FinancialTable: React.FC<FinancialTableProps> = ({ eventid, onBack }) => {
                 Montant du billet
               </h3>
               <p className="text-xl font-bold">
-                £{parseFloat(selectedTicket.amount).toFixed(2)}
+                {parseFloat(selectedTicket.amount).toFixed(2)} MAD
               </p>
             </div>
             <div className="border p-4 rounded-lg">
@@ -267,7 +267,7 @@ const FinancialTable: React.FC<FinancialTableProps> = ({ eventid, onBack }) => {
                       {selectedTicket.ticket_class}
                     </td>
                     <td className="px-6 py-4 whitespace-nowrap">
-                      £{parseFloat(selectedTicket.amount).toFixed(2)}
+                      {parseFloat(selectedTicket.amount).toFixed(2)} MAD
                     </td>
                   </tr>
                 </tbody>
@@ -385,7 +385,7 @@ const FinancialTable: React.FC<FinancialTableProps> = ({ eventid, onBack }) => {
                       {ticket.ticket_class}
                     </td>
                     <td className="px-6 py-4 whitespace-nowrap">
-                      £{parseFloat(ticket.amount).toFixed(2)}
+                      {parseFloat(ticket.amount).toFixed(2)} MAD
                     </td>
                     <td className="px-6 py-4 whitespace-nowrap">
                       <span

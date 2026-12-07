@@ -4,6 +4,11 @@ const defaultCurrency = process.env.REACT_APP_CURRENCY;
 const defaultCurrencyCode = process.env.REACT_APP_CURRENCYCODE;
 
 
+export const formatMAD = (amount: number | string, decimals = 2) => {
+  const n = typeof amount === "number" ? amount : parseFloat(amount) || 0;
+  return `${n.toFixed(decimals)} MAD`;
+};
+
 export const getTags = (tags: string) => {
   return tags.split(", ");
 };
@@ -15,13 +20,13 @@ export const convertHTMLCode = (description: string) => {
 export const getCurrency = (data: any) => {
   const findCurrency =
     data && currencies.find((item) => item.name === data?.currency)?.value;
-  const currency = findCurrency ? findCurrency : defaultCurrency;
+  const currency = findCurrency ? findCurrency : "MAD";
   return currency;
 };
 export const getCurrencyCode = (data: any) => {
   const findCurrency =
     data && currencies.find((item) => item.name === data?.currency)?.name;
-  const currency = findCurrency ? findCurrency : defaultCurrency;
+  const currency = findCurrency ? findCurrency : "MAD";
   return currency;
 };
 
@@ -29,7 +34,7 @@ export const getCurrencyCode = (data: any) => {
 export const getCurrencyName = (data: any) => {
   const findCurrency =
     data && currencies.find((item) => item.name === data?.currency)?.name;
-  const currency = findCurrency ? findCurrency : defaultCurrencyCode;
+  const currency = findCurrency ? findCurrency : "MAD";
   return currency;
 };
 

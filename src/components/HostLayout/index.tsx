@@ -70,7 +70,7 @@ const HostLayer: React.FC = () => {
     about: "",
     bank: "",
     accountName: "",
-    currency: "",
+    currency: "MAD",
     sortCode: "",
     accountNo: "",
     confirmAccountNumber: "",
@@ -410,7 +410,7 @@ const HostLayer: React.FC = () => {
                       <option value="NGN">NGN</option>
                       <option value="EUR">EUR</option>
                       <option value="USD">USD</option>
-                      <option value="DH">DH</option>
+                      <option value="MAD">MAD</option>
                     </select>
                   </div>
                 </div>

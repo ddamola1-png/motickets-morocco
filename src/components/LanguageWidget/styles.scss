@@ -1,0 +1,28 @@
+.language-widget {
+  display: flex;
+  align-items: center;
+  min-width: 110px;
+
+  .goog-te-gadget {
+    font-size: 0;
+  }
+  .goog-te-gadget-simple {
+    background: transparent;
+    border: 1px solid rgba(255, 255, 255, 0.5);
+    border-radius: 6px;
+    padding: 4px 8px;
+    font-size: 12px;
+  }
+  .goog-te-gadget-simple span {
+    color: #fff !important;
+  }
+}
+
+// Hide the Google Translate top banner and keep the page from shifting down
+body {
+  top: 0 !important;
+}
+.skiptranslate iframe.goog-te-banner-frame,
+iframe.skiptranslate {
+  display: none !important;
+}

@@ -14,8 +14,8 @@ export const currencies = [
   //   value: "€",
   // },
   {
-    name: "NGN",
-    value: "₦",
+    name: "MAD",
+    value: "MAD",
   },
 ];
 

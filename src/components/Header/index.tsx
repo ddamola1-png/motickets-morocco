@@ -6,6 +6,7 @@ import ContentWrapper from "../ContentWrapper";
 import logo from "../../assets/logo/motickets_logo_-.png";
 import default_avatar from "../../assets/images/default_avatar.jpg";
 import DropdownCountry from "../CountryDropdown";
+import LanguageWidget from "../LanguageWidget";
 import "./styles.scss";
 import { Link } from "react-router-dom";
 import { useDispatch, useSelector } from "react-redux";
@@ -138,6 +139,11 @@ const Header: React.FC = () => {
             Créer un événement
           </li>
         </ul>
+
+        {/* Language widget (Google Translate) */}
+        <li className="menuItem">
+          <LanguageWidget />
+        </li>
 
         {/* DropdownCountry Component */}
         <li className="menuItem">

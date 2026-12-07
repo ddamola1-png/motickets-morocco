@@ -125,7 +125,7 @@ const CreateEventForm: React.FC = () => {
       },
     ],
     chargesBearer: "client",
-    currency: "",
+    currency: "MAD",
     eventType: "",
     banner: [],
     start: [
