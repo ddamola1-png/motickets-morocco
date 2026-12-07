@@ -136,7 +136,12 @@ const Dashboard: React.FC = () => {
           <div className="card--container">
             <div className="card--container">
               <h3 className="main--title">Event Dashboard Overview</h3>
-              <div className="card--wrapper">
+              {/* The key re-creates the cards when the stats load, so a page that has
+                  been translated by the language widget still shows the new numbers. */}
+              <div
+                className="card--wrapper"
+                key={`${dashboardStats.totalEvents}-${dashboardStats.totalRevenue}-${dashboardStats.totalTickets}`}
+              >
                 {/* Total Revenue Card */}
                 <div className="payment--card light-red">
                   <div className="card--header">

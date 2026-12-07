@@ -1,20 +1,25 @@
 .language-widget {
   display: flex;
   align-items: center;
-  min-width: 110px;
+  min-width: 120px;
 
-  .goog-te-gadget {
-    font-size: 0;
-  }
   .goog-te-gadget-simple {
+    display: flex;
+    align-items: center;
+    white-space: nowrap;
     background: transparent;
     border: 1px solid rgba(255, 255, 255, 0.5);
     border-radius: 6px;
     padding: 4px 8px;
     font-size: 12px;
+    line-height: 1.2;
+    height: 32px;
+    box-sizing: border-box;
   }
+  .goog-te-gadget-simple a,
   .goog-te-gadget-simple span {
     color: #fff !important;
+    white-space: nowrap;
   }
 }
 
