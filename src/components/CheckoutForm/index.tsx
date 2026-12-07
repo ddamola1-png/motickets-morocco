@@ -383,7 +383,7 @@ const CheckoutForm = (props: Props) => {
                   onFocus={onFocus}
                   onBlur={onBlur}
                   className="w-full px-4 py-3 bg-white/80 dark:bg-gray-700/80 border-2 border-gray-200 dark:border-gray-600 rounded-xl focus:border-[#25aae1] focus:ring-2 focus:ring-[#25aae1]/20 transition-all duration-300 text-gray-900 dark:text-white placeholder-gray-500 dark:placeholder-gray-400"
-                  placeholder="your.email@example.com"
+                  placeholder="votre.email@exemple.com"
                 />
                 <small className="form-error text-red-500 text-sm">
                   {touched?.email && errors?.email}
