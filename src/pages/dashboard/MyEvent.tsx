@@ -147,10 +147,6 @@ const MyEvent: React.FC = () => {
         formData.append("banner[]", banner);
       }
 
-     
-      for (let [key, value] of formData.entries()) {
-        console.log(key, value instanceof File ? value.name : value);
-      }
 
       const response = await fetch(
         `${process.env.REACT_APP_BASEURL}/eventhost/addpics`,
