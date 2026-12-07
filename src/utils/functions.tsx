@@ -50,8 +50,8 @@ export const PriceSelection = ({ ticketCategories, currency }: Props) => {
       {" "}
       {}
       {lowestPrice === highestPrice
-        ? currency + lowestPrice
-        : currency + lowestPrice + " - " + currency + highestPrice}
+        ? `${lowestPrice} ${currency}`
+        : `${lowestPrice} - ${highestPrice} ${currency}`}
     </span>
   );
 };

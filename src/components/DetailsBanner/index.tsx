@@ -466,15 +466,14 @@ const DetailsBanner = ({ id, data, loading, error }: Props) => {
                                       value={item.price}
                                       displayType={"text"}
                                       thousandSeparator={true}
-                                      prefix={`${currency} `}
+                                      suffix={` ${currency}`}
                                       decimalScale={2}
                                       fixedDecimalScale={true}
                                     />
                                   )}
                                   {item.booking_fee > 0 && (
                                     <span className="fee-note">
-                                      + {currency}
-                                      {Number(item.booking_fee).toFixed(2)} fee
+                                      + {Number(item.booking_fee).toFixed(2)} {currency} fee
                                     </span>
                                   )}
                                 </div>
@@ -529,7 +528,7 @@ const DetailsBanner = ({ id, data, loading, error }: Props) => {
                                         value={calculateTotalPrice(item, index)}
                                         displayType={"text"}
                                         thousandSeparator={true}
-                                        prefix={`${currency} `}
+                                        suffix={` ${currency}`}
                                         decimalScale={2}
                                         fixedDecimalScale={true}
                                       />

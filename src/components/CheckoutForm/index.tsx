@@ -595,7 +595,7 @@ const CheckoutForm = (props: Props) => {
                           value={Number(totalAmount).toFixed(2)}
                           displayType={"text"}
                           thousandSeparator={true}
-                          prefix={`${currency}`}
+                          suffix={` ${currency}`}
                         />
                       </>
                     )}
@@ -634,7 +634,7 @@ const CheckoutForm = (props: Props) => {
                         value={Number(totalAmount).toFixed(2)}
                         displayType={"text"}
                         thousandSeparator={true}
-                        prefix={`${currency}`}
+                        suffix={` ${currency}`}
                       />
                     </button>
                   </form>
@@ -692,7 +692,7 @@ const CheckoutForm = (props: Props) => {
                         value={Number(item.price).toFixed(2)}
                         displayType={"text"}
                         thousandSeparator={true}
-                        prefix={`${currency}`}
+                        suffix={` ${currency}`}
                       />
                     </div>
                   </div>
@@ -701,7 +701,7 @@ const CheckoutForm = (props: Props) => {
                       value={Number(item.price * item.qty).toFixed(2)}
                       displayType={"text"}
                       thousandSeparator={true}
-                      prefix={`${currency}`}
+                      suffix={` ${currency}`}
                     />
                   </div>
                 </div>
@@ -717,7 +717,7 @@ const CheckoutForm = (props: Props) => {
                     value={Number(subTotal).toFixed(2)}
                     displayType={"text"}
                     thousandSeparator={true}
-                    prefix={`${currency}`}
+                    suffix={` ${currency}`}
                   />
                 </span>
               </div>
@@ -729,7 +729,7 @@ const CheckoutForm = (props: Props) => {
                     value={Number(totalbookingFee).toFixed(2)}
                     displayType={"text"}
                     thousandSeparator={true}
-                    prefix={`${currency}`}
+                    suffix={` ${currency}`}
                   />
                 </span>
               </div>
@@ -746,7 +746,7 @@ const CheckoutForm = (props: Props) => {
                     value={Number(vat).toFixed(2)}
                     displayType={"text"}
                     thousandSeparator={true}
-                    prefix={`${currency}`}
+                    suffix={` ${currency}`}
                   />
                 </span>
               </div>
@@ -761,7 +761,7 @@ const CheckoutForm = (props: Props) => {
                     value={Number(totalAmount).toFixed(2)}
                     displayType={"text"}
                     thousandSeparator={true}
-                    prefix={`${currency}`}
+                    suffix={` ${currency}`}
                   />
                 </span>
               </div>
