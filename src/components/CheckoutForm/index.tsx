@@ -16,7 +16,6 @@ import { validationSchema } from "./validation";
 import { NumericFormat } from "react-number-format";
 import { Link, useNavigate } from "react-router-dom";
 import { getCurrency, getCurrencyName } from "../../utils/functions";
-import { sha256, sha224 } from "js-sha256";
 import usePost from "../../hooks/usePost";
 import { toast } from "react-toastify";
 import "react-toastify/dist/ReactToastify.css";
@@ -50,9 +49,6 @@ const CheckoutForm = (props: Props) => {
   const defaultCountryCode = process.env.REACT_APP_COUNTRYCODE;
   const taxPercent = Number(process.env.REACT_APP_TAXPERCENT);
   const baseUrl = process.env.REACT_APP_BASEURL;
-  const MERCHANTACCOUNT = process.env.REACT_APP_MERCHANTACCOUNT;
-  const PAYWALLSECRETKEY = process.env.REACT_APP_PAYWALLSECRETKEY;
-  const PAYWALLURL = process.env.REACT_APP_PAYWALLURL;
   const NOTIFICATIONKEY = process.env.REACT_APP_NOTIFICATIONKEY;
   const STRIPE_KEY = process.env.REACT_APP_STRIPE_KEY;
 
@@ -77,7 +73,7 @@ const CheckoutForm = (props: Props) => {
   const [disabled, setDisabled] = useState(true);
   const [isProcessing, setIsProcessing] = useState(false);
   const [selectedPaymentMethod, setSelectedPaymentMethod] = useState<
-    "payzone" | "stripe" | null
+    "stripe" | null
   >(null);
   const [discount, setDiscount] = useState("");
   const [ticketDatas, setTicketDatas] = useState("");
@@ -134,10 +130,6 @@ const CheckoutForm = (props: Props) => {
     validate();
   }, [formData]);
 
-  const datee = Date.now();
-  let f = datee.toString();
-  let time = f.substring(0, 10);
-
   const userDatads = {
     firstName,
     lastName,
@@ -148,44 +140,6 @@ const CheckoutForm = (props: Props) => {
   };
 
   const title = data.title;
-
-  // Payzone Payload
-  const payzonePayload = {
-    merchantAccount: MERCHANTACCOUNT,
-    timestamp: time,
-    skin: "vps-1-vue",
-    customerId: time,
-    customerCountry: "MA",
-    customerLocale: "en_US",
-    chargeId: time,
-    price: totalAmount.toString(),
-    currency: "MAD",
-    description: title,
-    customerName: firstName + " " + lastName,
-    customerEmail: email,
-    chargeProperties: {
-      firstName: firstName,
-      title: title,
-      lastName: lastName,
-      email: email,
-      subtotal: subTotal.toString(),
-      vat: vat.toString(),
-      bookfee: totalbookingFee.toString(),
-      currencyName: "MAD",
-    },
-    memo: JSON.stringify(tickets),
-    mode: "DEEP_LINK",
-    paymentMethod: "CREDIT_CARD",
-    showPaymentProfiles: "true",
-    callbackUrl:
-      "https://moloyal.com/mosave-ma/script/api/dispense_ticket/payzone_ma",
-    successUrl: "https://motickets.ma",
-    failureUrl: "https://motickets.ma/failure",
-    cancelUrl: "https://motickets.ma/failure",
-  };
-
-  const json_payload = JSON.stringify(payzonePayload);
-  const signature = sha256(PAYWALLSECRETKEY + json_payload);
 
   // Stripe Payment Handler
   const handleStripePayment = async () => {
@@ -332,37 +286,6 @@ const CheckoutForm = (props: Props) => {
                   </div>
                 </button>
 
-                {/* <button
-                  type="button"
-                  onClick={() => setSelectedPaymentMethod("payzone")}
-                  className={`p-4 rounded-xl border-2 transition-all duration-300 ${
-                    selectedPaymentMethod === "payzone"
-                      ? "border-green-500 bg-green-50 dark:bg-green-900/20"
-                      : "border-gray-200 dark:border-gray-600 hover:border-green-300"
-                  }`}
-                >
-                  <div className="flex items-center gap-3">
-                    <div
-                      className={`w-6 h-6 rounded-full border-2 flex items-center justify-center ${
-                        selectedPaymentMethod === "payzone"
-                          ? "border-green-500 bg-green-500"
-                          : "border-gray-300"
-                      }`}
-                    >
-                      {selectedPaymentMethod === "payzone" && (
-                        <div className="w-2 h-2 bg-white rounded-full"></div>
-                      )}
-                    </div>
-                    <div className="text-left">
-                      <div className="font-semibold text-gray-900 dark:text-white">
-                        Payzone
-                      </div>
-                      <div className="text-sm text-gray-500 dark:text-gray-400">
-                        Local Payment
-                      </div>
-                    </div>
-                  </div>
-                </button> */}
               </div>
             </div>
 
@@ -602,44 +525,6 @@ const CheckoutForm = (props: Props) => {
                   </button>
                 {/* )} */}
 
-                {/* Payzone Payment Form - Only show when Payzone is selected */}
-                {selectedPaymentMethod === "payzone" && (
-                  <form action={PAYWALLURL} method="POST">
-                    <input type="hidden" name="payload" value={json_payload} />
-                    <input type="hidden" name="signature" value={signature} />
-                    <button
-                      type="submit"
-                      disabled={disabled || isProcessing}
-                      className={`w-full py-4 px-6 rounded-2xl font-bold text-lg transition-all duration-300 flex items-center justify-center gap-3 ${
-                        disabled || isProcessing
-                          ? "bg-gray-400 cursor-not-allowed text-gray-200"
-                          : "bg-gradient-to-r from-[#25aae1] to-[#c10006] hover:from-[#1e8fc5] hover:to-[#a80005] hover:shadow-2xl hover:scale-105 text-white shadow-lg"
-                      }`}
-                    >
-                      <svg
-                        className="w-6 h-6"
-                        fill="none"
-                        stroke="currentColor"
-                        viewBox="0 0 24 24"
-                      >
-                        <path
-                          strokeLinecap="round"
-                          strokeLinejoin="round"
-                          strokeWidth={2}
-                          d="M12 15v2m-6 4h12a2 2 0 002-2v-6a2 2 0 00-2-2H6a2 2 0 00-2 2v6a2 2 0 002 2zm10-10V7a4 4 0 00-8 0v4h8z"
-                        />
-                      </svg>
-                      Pay with Payzone -{" "}
-                      <NumericFormat
-                        value={Number(totalAmount).toFixed(2)}
-                        displayType={"text"}
-                        thousandSeparator={true}
-                        suffix={` ${currency}`}
-                      />
-                    </button>
-                  </form>
-                )}
-
                 {/* Show message when no payment method is selected */}
                 {!selectedPaymentMethod && (
                   <div className="text-center p-4 bg-yellow-50 dark:bg-yellow-900/20 rounded-xl border border-yellow-200 dark:border-yellow-800">
@@ -793,36 +678,6 @@ const CheckoutForm = (props: Props) => {
                 </div>
               )}
 
-              {selectedPaymentMethod === "payzone" && (
-                <div className="p-4 bg-green-50 dark:bg-green-900/20 rounded-xl border border-green-200 dark:border-green-800">
-                  <div className="flex items-center gap-3">
-                    <div className="w-8 h-8 bg-green-500 rounded-full flex items-center justify-center">
-                      <svg
-                        className="w-4 h-4 text-white"
-                        fill="none"
-                        stroke="currentColor"
-                        viewBox="0 0 24 24"
-                      >
-                        <path
-                          strokeLinecap="round"
-                          strokeLinejoin="round"
-                          strokeWidth={2}
-                          d="M9 12l2 2 4-4m5.618-4.016A11.955 11.955 0 0112 2.944a11.955 11.955 0 01-8.618 3.04A12.02 12.02 0 003 9c0 5.591 3.824 10.29 9 11.622 5.176-1.332 9-6.03 9-11.622 0-1.042-.133-2.052-.382-3.016z"
-                        />
-                      </svg>
-                    </div>
-                    <div>
-                      <div className="font-semibold text-green-800 dark:text-green-300">
-                        Payzone Secure Payment
-                      </div>
-                      <div className="text-sm text-green-600 dark:text-green-400">
-                        Local payment gateway with enhanced security
-                      </div>
-                    </div>
-                  </div>
-                </div>
-              )}
-
               {!selectedPaymentMethod && (
                 <div className="p-4 bg-gray-50 dark:bg-gray-700/50 rounded-xl border border-gray-200 dark:border-gray-600">
                   <div className="flex items-center gap-3">
@@ -846,7 +701,7 @@ const CheckoutForm = (props: Props) => {
                         Select Payment Method
                       </div>
                       <div className="text-sm text-gray-600 dark:text-gray-400">
-                        Choose between Stripe or Payzone to proceed with payment
+                        Select a payment method to proceed
                       </div>
                     </div> */}
                   </div>
