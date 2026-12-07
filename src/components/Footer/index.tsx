@@ -2,7 +2,6 @@ import moment from "moment";
 import "moment/locale/fr"; // Import French locale
 import { BsInstagram, BsTwitterX } from "react-icons/bs";
 import logo from "./../../assets/logo/motickets_logo_-.png";
-import fleximage1 from "./../../assets/images/fleximage1.jpeg";
 import { company, guests, hosts } from "../../constant";
 import { useState } from "react";
 import { toast } from "react-toastify";
@@ -135,15 +134,6 @@ const Footer = (props: Props) => {
           {/* End Col */}
         </div>
         {/* End Grid */}
-        <div className="flex flex-col mt-5 md:flex-row">
-          <div>
-            <img src={fleximage1} alt="box" />
-          </div>
-          {/* <div>
-            <img src={fleximage} alt="box2" />
-          </div> */}
-        </div>
-
         <div className="mt-5 sm:mt-12 grid gap-y-2 sm:gap-y-0 sm:flex sm:justify-between sm:items-center">
           <div className="flex justify-between items-center">
             <p className="text-sm text-gray-900">
