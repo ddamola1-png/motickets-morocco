@@ -247,19 +247,6 @@ const EditEventForm: React.FC = () => {
     setEventData({ ...eventData, ticketCategories: updatedCategories });
   };
 
-  const ampmOptions = ["AM", "PM"];
-
-  const [startAmPm, setStartAmPm] = useState<string>("AM");
-  const [endAmPm, setEndAmPm] = useState<string>("AM");
-
-  const handleStartAmPmChange = (e: React.ChangeEvent<HTMLSelectElement>) => {
-    setStartAmPm(e.target.value);
-  };
-
-  const handleEndAmPmChange = (e: React.ChangeEvent<HTMLSelectElement>) => {
-    setEndAmPm(e.target.value);
-  };
-
   const handleStartDateChange = (
     e: React.ChangeEvent<HTMLInputElement>,
     index: number
@@ -648,17 +635,6 @@ const EditEventForm: React.FC = () => {
                     onChange={(e) => handleStartTimeChange(e, 0)}
                     required
                   />
-                  <select
-                    value={startAmPm}
-                    onChange={handleStartAmPmChange}
-                    className="ml-2 px-2 py-1 border rounded-md focus:outline-none focus:border-blue-500"
-                  >
-                    {ampmOptions.map((option) => (
-                      <option key={option} value={option}>
-                        {option}
-                      </option>
-                    ))}
-                  </select>
                 </div>
               </div>
 
@@ -676,17 +652,6 @@ const EditEventForm: React.FC = () => {
                     onChange={(e) => handleEndTimeChange(e, 0)}
                     required
                   />
-                  <select
-                    value={endAmPm}
-                    onChange={handleEndAmPmChange}
-                    className="ml-2 px-2 py-1 border rounded-md focus:outline-none focus:border-blue-500"
-                  >
-                    {ampmOptions.map((option) => (
-                      <option key={option} value={option}>
-                        {option}
-                      </option>
-                    ))}
-                  </select>
                 </div>
               </div>
             </>
