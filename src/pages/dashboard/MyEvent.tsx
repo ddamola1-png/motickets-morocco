@@ -16,6 +16,7 @@ interface Event {
   slug: string;
   hostid: string;
   title: string;
+  status?: string;
   currency: string;
   date: string;
   imgs: { img: string }[];
@@ -78,6 +79,37 @@ const MyEvent: React.FC = () => {
   }, [updateStatus, user, dispatch]);
 
   const navigate = useNavigate();
+
+  const [togglingSn, setTogglingSn] = useState<string | null>(null);
+
+  const toggleLiveHandler = async (event: Event) => {
+    const turnOn = event.status !== "Active";
+    setTogglingSn(event.sn);
+    try {
+      const response = await fetch(
+        `${process.env.REACT_APP_BASEURL}/event/makelive`,
+        {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({
+            eventid: parseInt(event.sn, 10),
+            toggle: turnOn ? "on" : "off",
+          }),
+        }
+      );
+      const result = await response.json();
+      if (!response.ok || result.error) {
+        throw new Error(result.message || `HTTP ${response.status}`);
+      }
+      toast.success(turnOn ? "Événement activé" : "Événement désactivé");
+      dispatch(setUpdateStatus((prev: boolean) => !prev));
+    } catch (error) {
+      console.error("Toggle event status error:", error);
+      toast.error("Impossible de modifier le statut de l'événement. Veuillez réessayer.");
+    } finally {
+      setTogglingSn(null);
+    }
+  };
 
   const deleteEventHandler = async (eventid: string) => {
     const url = `${process.env.REACT_APP_BASEURL}/delete/eventticket/${eventid}`;
@@ -640,6 +672,25 @@ const MyEvent: React.FC = () => {
                   <p className="text-xs text-gray-500 dark:text-neutral-500 mb-4 text-center">
                     {event.date}
                   </p>
+
+                  <div className="flex items-center justify-center gap-2 mb-4">
+                    <span
+                      className={`text-xs font-semibold px-2 py-1 rounded-full ${
+                        event.status === "Active"
+                          ? "bg-green-100 text-green-700"
+                          : "bg-gray-200 text-gray-700"
+                      }`}
+                    >
+                      {event.status === "Active" ? "Actif" : "Inactif"}
+                    </span>
+                    <button
+                      onClick={() => toggleLiveHandler(event)}
+                      disabled={togglingSn === event.sn}
+                      className="text-xs font-medium underline text-[#25aae1] hover:text-[#1a8abf] disabled:opacity-50"
+                    >
+                      {event.status === "Active" ? "Désactiver" : "Activer"}
+                    </button>
+                  </div>
 
                   {/* Centered Responsive Button Container */}
                   <div className="mt-auto flex justify-center">
