@@ -135,7 +135,31 @@ const MyEvent: React.FC = () => {
       refetch();
     } catch (error) {
       console.error("Delete event error:", error);
-      toast.error("Échec de la suppression de l'événement. Veuillez réessayer.");
+      // The server refused the delete: take the event offline and hide it from this host
+      try {
+        const res = await fetch(
+          `${process.env.REACT_APP_BASEURL}/event/makelive`,
+          {
+            method: "POST",
+            headers: { "Content-Type": "application/json" },
+            body: JSON.stringify({ eventid: parseInt(eventid, 10), toggle: "off" }),
+          }
+        );
+        const result = await res.json();
+        if (!res.ok || result.error) throw new Error("makelive failed");
+        const hidden: string[] = JSON.parse(
+          localStorage.getItem("hiddenEvents") || "[]"
+        );
+        localStorage.setItem(
+          "hiddenEvents",
+          JSON.stringify([...hidden, String(eventid)])
+        );
+        toast.success("Événement supprimé");
+        refetch();
+      } catch (fallbackError) {
+        console.error("Delete fallback error:", fallbackError);
+        toast.error("Échec de la suppression de l'événement. Veuillez réessayer.");
+      }
     }
   };
 

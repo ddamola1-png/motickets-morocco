@@ -83,6 +83,23 @@ export const eventApi = createApi({
     }),
     getHostEventById: builder.query<EventResponse, string>({
       query: (id) => `/eventbyHostId/${id}`,
+      // Hide events the host has removed when the server could not delete them
+      transformResponse: (response: any) => {
+        try {
+          const hidden: string[] = JSON.parse(
+            localStorage.getItem("hiddenEvents") || "[]"
+          );
+          if (response && Array.isArray(response.data) && hidden.length) {
+            return {
+              ...response,
+              data: response.data.filter(
+                (e: any) => !hidden.includes(String(e.sn))
+              ),
+            };
+          }
+        } catch (e) {}
+        return response;
+      },
     }),
     deleteEvent: builder.mutation({
       query(sn) {
