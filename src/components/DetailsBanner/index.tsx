@@ -13,7 +13,7 @@ import {
   convertHTMLCode,
   getCurrency,
   getCurrencyName,
-  getTags, categoryLabel } from "../../utils/functions";
+  getTags, categoryLabel, bookingFeePerTicket, BOOKING_FEE_PERCENT } from "../../utils/functions";
 import { toast } from "react-toastify";
 import "react-toastify/dist/ReactToastify.css";
 import Modal from "../Modal";
@@ -72,7 +72,7 @@ const DetailsBanner = ({ id, data, loading, error }: Props) => {
           event_id: category.event_id,
           id: category.id,
           name: category.name,
-          booking_fee: category.booking_fee,
+          booking_fee: bookingFeePerTicket(category.price),
           qty: 0,
           issued_qty: category.quantity,
         }))
@@ -89,7 +89,7 @@ const DetailsBanner = ({ id, data, loading, error }: Props) => {
       );
       setbookFees(
         newData.ticketCategories.map((category: any) => ({
-          booking_fee: category.booking_fee,
+          booking_fee: bookingFeePerTicket(category.price),
         }))
       );
     }
@@ -423,7 +423,7 @@ const DetailsBanner = ({ id, data, loading, error }: Props) => {
                         <h2 className="tickets-title">🎟️ Obtenez vos billets</h2>
                         {!isEventPast() && (
                           <div className="booking-fee-note">
-                            * Tous les prix incluent les frais de réservation
+                            * Des frais de réservation de {BOOKING_FEE_PERCENT} % s’ajoutent au prix des billets payants
                           </div>
                         )}
                       </div>
@@ -472,7 +472,7 @@ const DetailsBanner = ({ id, data, loading, error }: Props) => {
                                   )}
                                   {item.booking_fee > 0 && (
                                     <span className="fee-note">
-                                      + {Number(item.booking_fee).toFixed(2)} {currency} de frais
+                                      + {Number(item.booking_fee).toFixed(2)} {currency} de frais de réservation
                                     </span>
                                   )}
                                 </div>

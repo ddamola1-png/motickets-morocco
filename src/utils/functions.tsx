@@ -86,3 +86,17 @@ export const categoryLabel = (category?: string | null) => {
   if (!category) return "";
   return CATEGORY_LABELS_FR[category.trim().toLowerCase()] || category;
 };
+
+
+// Booking fee charged to the buyer on top of the ticket price.
+// Default is 10 %; it can be changed with REACT_APP_BOOKING_FEE_PERCENT in Netlify.
+// Free tickets never carry a fee.
+export const BOOKING_FEE_PERCENT = Number(
+  process.env.REACT_APP_BOOKING_FEE_PERCENT || 10
+);
+
+export const bookingFeePerTicket = (price: number | string): number => {
+  const p = Number(price) || 0;
+  if (p <= 0) return 0;
+  return Math.round(p * BOOKING_FEE_PERCENT) / 100;
+};
