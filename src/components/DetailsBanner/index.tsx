@@ -477,13 +477,9 @@ const DetailsBanner = ({ id, data, loading, error }: Props) => {
                                   )}
                                 </div>
                                 <div className="ticket-availability">
-                                  {item.issued_qty <= 0 ? (
+                                  {item.issued_qty <= 0 && (
                                     <span className="sold-out-badge">
                                       Complet
-                                    </span>
-                                  ) : (
-                                    <span className="available-text">
-                                      {item.issued_qty} billets restants
                                     </span>
                                   )}
                                 </div>
