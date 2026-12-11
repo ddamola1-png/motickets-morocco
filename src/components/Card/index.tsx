@@ -331,7 +331,7 @@ const Card = ({ data, loading, title }: Props) => {
                         )}
 
                         {/* Price and Action Section */}
-                        <div className="flex items-center justify-between gap-3 pt-4 border-t border-gray-100 dark:border-gray-700">
+                        <div className="flex flex-wrap items-center justify-between gap-x-3 gap-y-3 pt-4 border-t border-gray-100 dark:border-gray-700">
                           <div className="flex flex-col">
                             <div className="text-xl font-bold whitespace-nowrap text-gray-900 dark:text-white">
                               {priceInfo}
@@ -343,7 +343,7 @@ const Card = ({ data, loading, title }: Props) => {
                             )}
                           </div>
 
-                          <button className="bg-gradient-to-r from-[#25aae1] to-[#1e8fc5] text-white px-4 py-2.5 text-sm whitespace-nowrap rounded-xl font-semibold hover:shadow-lg transform hover:scale-105 transition-all duration-300 flex items-center gap-2 hover:from-[#1e8fc5] hover:to-[#25aae1]">
+                          <button className="bg-gradient-to-r from-[#25aae1] to-[#1e8fc5] text-white px-4 py-2.5 text-sm whitespace-nowrap shrink-0 rounded-xl font-semibold hover:shadow-lg transform hover:scale-105 transition-all duration-300 flex items-center gap-2 hover:from-[#1e8fc5] hover:to-[#25aae1]">
                             Obtenir des billets
                             <svg
                               className="w-4 h-4"
