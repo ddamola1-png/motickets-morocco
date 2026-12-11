@@ -84,7 +84,7 @@ const HeroBanner = (props: Props) => {
                 onKeyUp={searchQueryHandler}
                 onFocus={handleSearchFocus}
                 onBlur={handleSearchBlur}
-                className="w-full h-16 md:h-20 bg-white/95 backdrop-blur-sm border-2 border-white/30 rounded-2xl pl-8 pr-40 text-lg md:text-xl text-gray-800 placeholder-gray-500 focus:outline-none focus:border-[#25aae1] focus:bg-white/100 transition-all duration-300 shadow-2xl group-hover:bg-white/100 group-hover:border-white/50"
+                className="w-full h-16 md:h-20 bg-white/95 backdrop-blur-sm border-2 border-white/30 rounded-2xl !pl-4 !pr-16 sm:!pl-8 sm:!pr-40 text-base md:text-xl text-gray-800 placeholder-gray-500 focus:outline-none focus:border-[#25aae1] focus:bg-white/100 transition-all duration-300 shadow-2xl group-hover:bg-white/100 group-hover:border-white/50"
               />
 
               {/* Search Icon - Larger and more prominent */}
@@ -92,7 +92,7 @@ const HeroBanner = (props: Props) => {
                 <button
                   onClick={searchQueryHandler}
                   disabled={!query.length}
-                  className={`bg-gradient-to-r from-[#25aae1] to-[#1e8fc5] text-white px-8 py-4 rounded-xl font-semibold transition-all duration-300 flex items-center gap-3 shadow-lg ${
+                  className={`bg-gradient-to-r from-[#25aae1] to-[#1e8fc5] text-white !w-auto !h-auto px-4 py-3 sm:px-8 sm:py-4 rounded-xl font-semibold transition-all duration-300 flex items-center gap-2 sm:gap-3 shadow-lg ${
                     query.length
                       ? "hover:from-[#1e8fc5] hover:to-[#25aae1] hover:scale-105 hover:shadow-xl"
                       : "opacity-50 cursor-not-allowed"
@@ -111,7 +111,7 @@ const HeroBanner = (props: Props) => {
                       d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z"
                     />
                   </svg>
-                  <span className="text-lg font-semibold">Recherche</span>
+                  <span className="hidden sm:inline text-lg font-semibold">Recherche</span>
                 </button>
               </div>
             </div>
@@ -130,27 +130,27 @@ const HeroBanner = (props: Props) => {
 
           {/* Event Stats */}
           {!loading && data?.data && (
-            <div className="mt-16 flex justify-center items-center gap-12 text-white/80">
-              <div className="text-center">
-                <div className="text-3xl md:text-4xl font-bold text-white">
+            <div className="mt-10 md:mt-16 w-full flex justify-center items-center gap-3 sm:gap-6 md:gap-12 text-white/80">
+              <div className="text-center flex-1 min-w-0 md:flex-none">
+                <div className="text-2xl sm:text-3xl md:text-4xl font-bold text-white">
                   {/* {data.data.length}+ */}
                   10+
                 </div>
-                <div className="text-base md:text-lg">Événements en direct</div>
+                <div className="text-xs sm:text-base md:text-lg leading-tight">Événements en direct</div>
               </div>
-              <div className="w-1 h-12 bg-white/30 rounded-full"></div>
-              <div className="text-center">
-                <div className="text-3xl md:text-4xl font-bold text-white">
+              <div className="w-px md:w-1 h-10 md:h-12 shrink-0 bg-white/30 rounded-full"></div>
+              <div className="text-center flex-1 min-w-0 md:flex-none">
+                <div className="text-2xl sm:text-3xl md:text-4xl font-bold text-white">
                   100%
                 </div>
-                <div className="text-base md:text-lg">Vérifié</div>
+                <div className="text-xs sm:text-base md:text-lg leading-tight">Vérifié</div>
               </div>
-              <div className="w-1 h-12 bg-white/30 rounded-full"></div>
-              <div className="text-center">
-                <div className="text-3xl md:text-4xl font-bold text-white">
+              <div className="w-px md:w-1 h-10 md:h-12 shrink-0 bg-white/30 rounded-full"></div>
+              <div className="text-center flex-1 min-w-0 md:flex-none">
+                <div className="text-2xl sm:text-3xl md:text-4xl font-bold text-white">
                   24/7
                 </div>
-                <div className="text-base md:text-lg">Support</div>
+                <div className="text-xs sm:text-base md:text-lg leading-tight">Support</div>
               </div>
             </div>
           )}
