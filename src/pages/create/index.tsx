@@ -620,7 +620,7 @@ const CreateEventForm: React.FC = () => {
 
   return (
     <div className="flex items-center justify-center">
-      <div className="bg-gray-300/10 p-8 rounded shadow-lg w-4/5 lg:w-3/5 mt-24">
+      <div className="bg-[#04152d] p-8 rounded shadow-lg w-4/5 lg:w-3/5 mt-24">
         <h2 className="text-2xl font-semibold mb-4 text-white">Créer un événement</h2>
         <form onSubmit={handleSubmit}>
           {step === 1 && (
