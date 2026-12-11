@@ -60,8 +60,8 @@ const HeroBanner = (props: Props) => {
         <div className="heroBannerContent relative z-10 text-center w-full">
           {/* Main Title with Artistic Typography */}
           <div className="mb-8">
-            <h1 className="title text-6xl md:text-8xl font-black mb-4 bg-gradient-to-r from-white via-[#25aae1] to-[#c10006] bg-clip-text text-transparent leading-tight">
-              Déchaîne le plaisir{" "}
+            <h1 className="title text-5xl sm:text-6xl md:text-8xl font-black mb-4 text-white leading-tight drop-shadow-[0_2px_12px_rgba(0,0,0,0.5)]">
+              Déchaîne le <span className="text-[#25aae1]">plaisir</span>{" "}
             </h1>
             <div className="subTitle text-xl md:text-2xl font-light text-white/90 mb-2">
               Votre billet pour des événements inoubliables{" "}

@@ -5,7 +5,7 @@
 .detailsBanner {
   position: relative;
   min-height: 100vh;
-  background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+  background: linear-gradient(160deg, #0a0d36 0%, #04152d 60%, #072a4a 100%);
   padding-top: 44px;
 
   .backdrop-img {
@@ -212,10 +212,8 @@
         font-weight: 800;
         line-height: 1.1;
         margin-bottom: 0.5rem;
-        background: linear-gradient(135deg, #ff6b6b, #4ecdc4);
-        -webkit-background-clip: text;
-        -webkit-text-fill-color: transparent;
-        background-clip: text;
+        color: #fff;
+        text-shadow: 0 2px 12px rgba(0, 0, 0, 0.4);
 
         @media (max-width: 768px) {
           font-size: 2rem;
