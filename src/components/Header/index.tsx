@@ -157,7 +157,7 @@ const Header: React.FC = () => {
                 {hostid && (
                   <img
                     onClick={toggleVisibility}
-                    className="h-10 w-10 rounded-full cursor-pointer"
+                    className="h-10 w-10 shrink-0 rounded-full object-cover cursor-pointer"
                     src={avatarUrl || default_avatar}
                     alt="User Avatar"
                   />
