@@ -456,8 +456,14 @@ const CreateEventForm: React.FC = () => {
     );
   };
 
+  // Blocks repeat submissions immediately (state updates are asynchronous, so a
+  // fast double click or a slow upload could otherwise create duplicate events).
+  const submittingRef = useRef(false);
+
   const handleSubmit = async (e: React.FormEvent<HTMLFormElement>) => {
     e.preventDefault();
+    if (submittingRef.current) return;
+    submittingRef.current = true;
     setIsSubmitting(true);
 
     try {
@@ -569,6 +575,7 @@ const CreateEventForm: React.FC = () => {
         error.message || "Erreur lors de la création de l’événement."
       );
     } finally {
+      submittingRef.current = false;
       setIsSubmitting(false);
     }
   };
