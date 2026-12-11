@@ -1,4 +1,5 @@
 import React, { useState, useEffect } from "react";
+import noPoster from "../../assets/images/no-poster.png";
 import "./style.css";
 import HostProfile from "./HostProfile";
 import CreateEventForm from "../create";
@@ -245,11 +246,12 @@ const Dashboard: React.FC = () => {
                             src={
                               event.imgs[0]?.img
                                 ? `${process.env.REACT_APP_IMAGEURL}/${event.imgs[0]?.img}`
-                                : "/default-event.jpg"
+                                : noPoster
                             }
                             alt={event.title}
                             onError={(e) => {
-                              e.currentTarget.src = "/default-event.jpg";
+                              e.currentTarget.onerror = null;
+                              e.currentTarget.src = noPoster;
                             }}
                           />
                         </div>
