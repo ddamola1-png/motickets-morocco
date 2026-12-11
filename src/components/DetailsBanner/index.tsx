@@ -430,7 +430,7 @@ const DetailsBanner = ({ id, data, loading, error }: Props) => {
                               href={directionsUrl(newData.venue)}
                               target="_blank"
                               rel="noopener noreferrer"
-                              className="px-4 py-2 rounded-lg border border-[#25aae1] text-[#25aae1] text-sm font-medium hover:bg-[#25aae1]/10 transition-colors"
+                              className="px-4 py-2 rounded-lg border border-white/70 text-white text-sm font-medium hover:bg-white/10 transition-colors"
                             >
                               📍 Itinéraire
                             </a>
@@ -442,7 +442,6 @@ const DetailsBanner = ({ id, data, loading, error }: Props) => {
                     {/* Social Sharing */}
                     {!isEventPast() && (
                       <div className="social-section">
-                        <h4 className="section-title">Partager cet événement</h4>
                         <SocialShareButtons eventData={newData} />
                       </div>
                     )}
@@ -458,7 +457,7 @@ const DetailsBanner = ({ id, data, loading, error }: Props) => {
                         )}
                       </div>
                       {!isEventPast() && (
-                        <div className="booking-fee-note" style={{ marginTop: 8 }}>
+                        <div className="mt-2 text-xs font-normal leading-relaxed text-slate-300">
                           Politique de remboursement : toutes les ventes sont définitives. Un remboursement n’est accordé qu’en cas d’annulation ou de report de l’événement. Les frais de réservation ne sont jamais remboursables. Maximum {MAX_TICKETS_PER_PERSON} billets par personne et par catégorie.
                         </div>
                       )}

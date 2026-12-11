@@ -33,8 +33,12 @@
   }
   .logo {
     cursor: pointer;
+    flex-shrink: 0;
     img {
       height: 50px;
+      @media (max-width: 480px) {
+        height: 40px;
+      }
     }
   }
   .menuItems {
@@ -68,6 +72,7 @@
   .mobileMenuItems {
     display: flex;
     align-items: center;
+    flex-shrink: 0;
     gap: 20px;
     @include md {
       display: none; /* This rule hides .mobileMenuItems on screens larger than 768px */
