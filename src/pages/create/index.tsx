@@ -248,7 +248,8 @@ const CreateEventForm: React.FC = () => {
   };
 
   const handleDescriptionChange = (description: string) => {
-    setEventData({ ...eventData, description });
+    // Functional update so fast typing never works from a stale copy of the form
+    setEventData((prev) => ({ ...prev, description }));
   };
 
   const handleAddCategory = () => {
@@ -888,13 +889,17 @@ const CreateEventForm: React.FC = () => {
                 >
                   Description
                 </label>
-                <ReactQuill
-                  formats={formats}
-                  value={eventData.description}
-                  onChange={handleDescriptionChange}
-                  className="add-new-post__editor mb-1 text-white"
-                  theme="snow"
-                />
+                {/* notranslate: Google Translate rewrites the editor's text and
+                    makes typed text disappear while the language widget is on */}
+                <div translate="no" className="notranslate">
+                  <ReactQuill
+                    formats={formats}
+                    value={eventData.description}
+                    onChange={handleDescriptionChange}
+                    className="add-new-post__editor mb-1 text-white"
+                    theme="snow"
+                  />
+                </div>
                 <p className="text-xs text-gray-400">
                   Fournissez une description complète. Pas plus de 3000
                   caractères.

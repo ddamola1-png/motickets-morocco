@@ -353,12 +353,12 @@ const MyEvent: React.FC = () => {
                 <label className="block text-sm font-medium text-gray-700 mb-1">
                   Message
                 </label>
-                <div className="rounded-md border border-gray-300">
+                <div translate="no" className="notranslate rounded-md border border-gray-300">
                   <ReactQuill
                     theme="snow"
                     value={emailData.message}
                     onChange={(value) =>
-                      setEmailData({ ...emailData, message: value })
+                      setEmailData((prev: any) => ({ ...prev, message: value }))
                     }
                     modules={quillModules}
                     formats={quillFormats}
