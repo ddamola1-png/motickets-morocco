@@ -194,6 +194,12 @@ section {
   border-radius: 10px;
 }
 
+/* The dashboard wraps one card container in another: avoid doubling the padding */
+.card--container .card--container {
+  padding: 0;
+  background: transparent;
+}
+
 .card--wrapper {
   display: flex;
   flex-wrap: wrap;
@@ -241,7 +247,8 @@ section {
 
 .amount--value {
   font-size: 24px;
-  font-family: "Courier New", Courier, monospace;
+  font-family: inherit;
+  font-variant-numeric: tabular-nums;
   font-weight: 600;
 }
 
@@ -457,5 +464,40 @@ tfoot td {
   .payment--card {
     width: 100%;
     margin-bottom: 1rem;
+  }
+}
+
+/* Phones: keep the content clear of the fixed site header and use the full width */
+@media (max-width: 480px) {
+  .main--content {
+    margin-top: 60px;
+    padding: 0.75rem;
+  }
+
+  .header--wrapper {
+    padding: 10px 1rem 10px 3.25rem;
+  }
+
+  .hamburger {
+    top: 80px;
+    left: 24px;
+  }
+
+  .card--container {
+    padding: 1rem;
+  }
+
+  .payment--card {
+    height: auto;
+    min-height: 140px;
+    margin-bottom: 0;
+  }
+
+  .card--header {
+    gap: 0.75rem;
+  }
+
+  .amount--value {
+    font-size: 20px;
   }
 }
