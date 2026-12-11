@@ -156,7 +156,7 @@ const HeroBanner = (props: Props) => {
           )}
 
           {/* Scroll Indicator */}
-          <div className="absolute bottom-8 left-1/2 transform -translate-x-1/2 animate-bounce">
+          <div className="hidden md:block absolute bottom-8 left-1/2 transform -translate-x-1/2 animate-bounce">
             <div className="flex flex-col items-center text-white/60">
               <span className="text-sm mb-2">Explorer plus</span>
               <svg

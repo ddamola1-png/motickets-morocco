@@ -229,11 +229,11 @@ export default function CardBlogAction() {
                     {/* Content Section */}
                     <div className="p-6">
                       {/* Category Tag */}
-                      <div className="flex items-center gap-2 mb-3">
-                        <span className="text-xs font-medium text-[#25aae1] bg-blue-50 dark:bg-blue-900/20 px-2 py-1 rounded-full border border-blue-100 dark:border-blue-800">
+                      <div className="flex items-center gap-2 mb-3 min-w-0">
+                        <span className="shrink-0 max-w-[55%] truncate text-xs font-medium text-[#25aae1] bg-blue-50 dark:bg-blue-900/20 px-2 py-1 rounded-full border border-blue-100 dark:border-blue-800">
                           {categoryLabel(item.event_cat) || "Événement"}
                         </span>
-                        <span className="text-xs text-gray-500 dark:text-gray-400">
+                        <span className="min-w-0 truncate text-xs text-gray-500 dark:text-gray-400">
                           {item.venue || "Lieu à confirmer"}
                         </span>
                       </div>
@@ -256,9 +256,9 @@ export default function CardBlogAction() {
                       )}
 
                       {/* Price and Action Section */}
-                      <div className="flex items-center justify-between pt-4 border-t border-gray-100 dark:border-gray-700">
+                      <div className="flex items-center justify-between gap-3 pt-4 border-t border-gray-100 dark:border-gray-700">
                         <div className="flex flex-col">
-                          <div className="text-2xl font-bold text-gray-900 dark:text-white">
+                          <div className="text-xl font-bold whitespace-nowrap text-gray-900 dark:text-white">
                             {priceInfo}
                           </div>
                           {isFree && (
@@ -270,7 +270,7 @@ export default function CardBlogAction() {
 
                         <Link
                           to={`/details/${item.slug}`}
-                          className="bg-gradient-to-r from-[#25aae1] to-[#1e8fc5] text-white px-6 py-3 rounded-xl font-semibold hover:shadow-lg transform hover:scale-105 transition-all duration-300 flex items-center gap-2 hover:from-[#1e8fc5] hover:to-[#25aae1]"
+                          className="bg-gradient-to-r from-[#25aae1] to-[#1e8fc5] text-white px-4 py-2.5 text-sm whitespace-nowrap rounded-xl font-semibold hover:shadow-lg transform hover:scale-105 transition-all duration-300 flex items-center gap-2 hover:from-[#1e8fc5] hover:to-[#25aae1]"
                         >
                           Obtenir des billets{" "}
                           <svg
