@@ -80,6 +80,19 @@ const CheckoutForm = (props: Props) => {
   const { firstName, lastName, email, phoneNo, userConsent, terms } = formData;
   const navigate = useNavigate();
 
+  // 10 minute window to complete the payment
+  const [secondsLeft, setSecondsLeft] = useState(600);
+  useEffect(() => {
+    const id = setInterval(() => setSecondsLeft((s) => s - 1), 1000);
+    return () => clearInterval(id);
+  }, []);
+  useEffect(() => {
+    if (secondsLeft <= 0) {
+      toast.info("Temps écoulé. Veuillez sélectionner vos billets à nouveau.");
+      navigate(data?.slug ? `/details/${data.slug}` : "/");
+    }
+  }, [secondsLeft]);
+
   const currency = data && getCurrency(data);
   const currencyName = data && getCurrencyName(data);
   const query = new URLSearchParams(window.location.search);
@@ -222,6 +235,13 @@ const CheckoutForm = (props: Props) => {
             Finalisez votre achat en toute confiance
           </p>
           <div className="w-24 h-1 bg-gradient-to-r from-[#25aae1] to-[#c10006] mx-auto rounded-full mt-4"></div>
+        </div>
+
+        <div className="max-w-6xl mx-auto mb-6 flex items-center justify-between rounded-xl border border-gray-200 bg-white/80 px-4 py-3 text-gray-700 dark:bg-gray-800/80 dark:text-gray-200">
+          <span>Finalisez votre paiement dans</span>
+          <span className={`font-bold tabular-nums ${secondsLeft <= 60 ? "text-red-600" : ""}`}>
+            {Math.max(0, Math.floor(secondsLeft / 60))}:{String(Math.max(0, secondsLeft % 60)).padStart(2, "0")}
+          </span>
         </div>
 
         <div className="grid lg:grid-cols-2 gap-12 max-w-6xl mx-auto">
@@ -609,7 +629,7 @@ const CheckoutForm = (props: Props) => {
               </div>
 
               <div className="flex justify-between text-gray-600 dark:text-gray-400">
-                <span>Frais de réservation ({BOOKING_FEE_PERCENT} %)</span>
+                <span>Frais de réservation ({BOOKING_FEE_PERCENT} %, non remboursables)</span>
                 <span>
                   <NumericFormat
                     value={Number(totalbookingFee).toFixed(2)}

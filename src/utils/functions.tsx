@@ -1,3 +1,4 @@
+import moment from "moment";
 import { currencies } from "../constant";
 
 
@@ -100,3 +101,46 @@ export const bookingFeePerTicket = (price: number | string): number => {
   if (p <= 0) return 0;
   return Math.round(p * BOOKING_FEE_PERCENT) / 100;
 };
+
+// Maximum tickets one buyer can take per ticket category
+export const MAX_TICKETS_PER_PERSON = 10;
+
+// Build and download an .ics calendar file for an event
+export const downloadEventCalendar = (event: any) => {
+  const pad = (n: number) => String(n).padStart(2, "0");
+  const fmt = (d: Date) =>
+    `${d.getFullYear()}${pad(d.getMonth() + 1)}${pad(d.getDate())}T${pad(
+      d.getHours()
+    )}${pad(d.getMinutes())}00`;
+  const formats = ["YYYY-MM-DD HH:mm:ss", "YYYY-MM-DD HH:mm", "YYYY-MM-DD hh:mm A"];
+  const start = moment(`${event.from_date} ${event.from_time || "00:00:00"}`, formats).toDate();
+  const endDate = event.to_date || event.from_date;
+  let end = moment(`${endDate} ${event.to_time || event.from_time || "00:00:00"}`, formats).toDate();
+  if (isNaN(end.getTime()) || end <= start) end = new Date(start.getTime() + 3 * 3600 * 1000);
+  const esc = (t: string) => String(t || "").replace(/([,;\\])/g, "\\$1").replace(/\n/g, "\\n");
+  const ics = [
+    "BEGIN:VCALENDAR",
+    "VERSION:2.0",
+    "PRODID:-//MoTickets//FR",
+    "BEGIN:VEVENT",
+    `UID:${event.sn}@motickets`,
+    `DTSTAMP:${fmt(new Date())}`,
+    `DTSTART:${fmt(start)}`,
+    `DTEND:${fmt(end)}`,
+    `SUMMARY:${esc(event.title)}`,
+    `LOCATION:${esc(event.venue)}`,
+    "END:VEVENT",
+    "END:VCALENDAR",
+  ].join("\r\n");
+  const url = URL.createObjectURL(new Blob([ics], { type: "text/calendar;charset=utf-8" }));
+  const a = document.createElement("a");
+  a.href = url;
+  a.download = `${(event.slug || "evenement")}.ics`;
+  document.body.appendChild(a);
+  a.click();
+  document.body.removeChild(a);
+  URL.revokeObjectURL(url);
+};
+
+export const directionsUrl = (venue: string) =>
+  `https://www.google.com/maps/dir/?api=1&destination=${encodeURIComponent(venue || "")}`;

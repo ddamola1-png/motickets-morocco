@@ -13,7 +13,8 @@ import {
   convertHTMLCode,
   getCurrency,
   getCurrencyName,
-  getTags, categoryLabel, bookingFeePerTicket, BOOKING_FEE_PERCENT } from "../../utils/functions";
+  getTags, categoryLabel, bookingFeePerTicket, BOOKING_FEE_PERCENT,
+  MAX_TICKETS_PER_PERSON, downloadEventCalendar, directionsUrl } from "../../utils/functions";
 import { toast } from "react-toastify";
 import "react-toastify/dist/ReactToastify.css";
 import Modal from "../Modal";
@@ -168,6 +169,10 @@ const DetailsBanner = ({ id, data, loading, error }: Props) => {
       updatedCategories[index].qty = 0;
       toast("🎟️ Vous ne pouvez obtenir qu'un seul billet gratuit par commande");
     }
+    if (updatedCategories[index].qty >= MAX_TICKETS_PER_PERSON) {
+      toast(`⚠️ Maximum ${MAX_TICKETS_PER_PERSON} billets par personne`);
+      return;
+    }
     if (updatedCategories[index].qty >= updatedQty[index].qty) {
       toast(
         `⚠️ Plus que ${updatedQty[index].qty} billets disponibles pour ${updatedCategories[index].name}`
@@ -216,7 +221,7 @@ const DetailsBanner = ({ id, data, loading, error }: Props) => {
 
     const { currency, title } = newData;
     navigate("/checkout", {
-      state: { tickets: tickets, data: { currency, title } },
+      state: { tickets: tickets, data: { currency, title, slug: newData.slug } },
     });
   };
 
@@ -409,6 +414,31 @@ const DetailsBanner = ({ id, data, loading, error }: Props) => {
                       </div>
                     </div>
 
+                    {/* Calendar and directions */}
+                    {!isEventPast() && (
+                      <div className="social-section">
+                        <div className="flex flex-wrap gap-3">
+                          <button
+                            type="button"
+                            onClick={() => downloadEventCalendar(newData)}
+                            className="px-4 py-2 rounded-lg bg-[#25aae1] text-white text-sm font-medium hover:bg-[#1a8abf] transition-colors"
+                          >
+                            📅 Ajouter au calendrier
+                          </button>
+                          {newData?.venue && (
+                            <a
+                              href={directionsUrl(newData.venue)}
+                              target="_blank"
+                              rel="noopener noreferrer"
+                              className="px-4 py-2 rounded-lg border border-[#25aae1] text-[#25aae1] text-sm font-medium hover:bg-[#25aae1]/10 transition-colors"
+                            >
+                              📍 Itinéraire
+                            </a>
+                          )}
+                        </div>
+                      </div>
+                    )}
+
                     {/* Social Sharing */}
                     {!isEventPast() && (
                       <div className="social-section">
@@ -423,10 +453,15 @@ const DetailsBanner = ({ id, data, loading, error }: Props) => {
                         <h2 className="tickets-title">🎟️ Obtenez vos billets</h2>
                         {!isEventPast() && (
                           <div className="booking-fee-note">
-                            * Des frais de réservation de {BOOKING_FEE_PERCENT} % s’ajoutent au prix des billets payants
+                            * Des frais de réservation de {BOOKING_FEE_PERCENT} % s’ajoutent au prix des billets payants (non remboursables)
                           </div>
                         )}
                       </div>
+                      {!isEventPast() && (
+                        <div className="booking-fee-note" style={{ marginTop: 8 }}>
+                          Politique de remboursement : toutes les ventes sont définitives. Un remboursement n’est accordé qu’en cas d’annulation ou de report de l’événement. Les frais de réservation ne sont jamais remboursables. Maximum {MAX_TICKETS_PER_PERSON} billets par personne et par catégorie.
+                        </div>
+                      )}
 
                       {isEventPast() ? (
                         <div className="event-ended-message">
