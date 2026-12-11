@@ -168,3 +168,15 @@
     display: flex; /* Display on smaller screens */
   }
 }
+
+// Items placed directly in the header bar (language, country, profile) must not collapse on phones
+@media screen and (max-width: 768px) {
+  .header .contentWrapper > li.menuItem {
+    flex-shrink: 0;
+    margin: 0 4px;
+    height: 60px;
+  }
+  .header .contentWrapper > li.menuItem img {
+    max-width: none;
+  }
+}
