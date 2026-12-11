@@ -16,7 +16,7 @@ import { useParams } from "react-router-dom";
 import { validationSchema } from "./validation";
 import { NumericFormat } from "react-number-format";
 import { Link, useNavigate } from "react-router-dom";
-import { getCurrency, getCurrencyName } from "../../utils/functions";
+import { getCurrency, getCurrencyName, BOOKING_FEE_PERCENT } from "../../utils/functions";
 import usePost from "../../hooks/usePost";
 import { toast } from "react-toastify";
 import "react-toastify/dist/ReactToastify.css";
@@ -48,7 +48,6 @@ interface IBoolean {
 const CheckoutForm = (props: Props) => {
   const { tickets, data, totalAmount, subTotal, totalbookingFee, vat } = props;
   const defaultCountryCode = process.env.REACT_APP_COUNTRYCODE;
-  const taxPercent = Number(process.env.REACT_APP_TAXPERCENT);
   const baseUrl = process.env.REACT_APP_BASEURL;
   const NOTIFICATIONKEY = process.env.REACT_APP_NOTIFICATIONKEY;
   const STRIPE_KEY = process.env.REACT_APP_STRIPE_KEY;
@@ -610,27 +609,10 @@ const CheckoutForm = (props: Props) => {
               </div>
 
               <div className="flex justify-between text-gray-600 dark:text-gray-400">
-                <span>Frais de réservation</span>
+                <span>Frais de réservation ({BOOKING_FEE_PERCENT} %)</span>
                 <span>
                   <NumericFormat
                     value={Number(totalbookingFee).toFixed(2)}
-                    displayType={"text"}
-                    thousandSeparator={true}
-                    suffix={` ${currency}`}
-                  />
-                </span>
-              </div>
-
-              <div className="flex justify-between text-gray-600 dark:text-gray-400">
-                <span className="flex items-center gap-2">
-                  TVA
-                  <span className="px-2 py-1 bg-gray-200 dark:bg-gray-600 rounded-full text-xs">
-                    {taxPercent}%
-                  </span>
-                </span>
-                <span>
-                  <NumericFormat
-                    value={Number(vat).toFixed(2)}
                     displayType={"text"}
                     thousandSeparator={true}
                     suffix={` ${currency}`}

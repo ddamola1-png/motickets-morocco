@@ -30,8 +30,8 @@ const Checkout = (props: Props) => {
   const subtotal = calculateTotalAmount(tickets);
   const totalbookingFee = calculateTotalBookingFee(tickets);
   // console.log(totalbookingFee);
-  const taxPercent = Number(process.env.REACT_APP_TAXPERCENT);
-  const vat = (taxPercent / 100) * subtotal;
+  // No VAT is charged: the buyer pays the ticket price plus the booking fee only.
+  const vat = 0;
   const totalAmount = subtotal + totalbookingFee + vat;
 
   return (
