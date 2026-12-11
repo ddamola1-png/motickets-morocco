@@ -43,7 +43,7 @@ const MyEvent: React.FC = () => {
     (state: RootState) => state.event.updateStatus
   );
 
-  const { data: events } = useGetHostEventByIdQuery(user?.id!, {
+  const { data: events, refetch } = useGetHostEventByIdQuery(user?.id!, {
     skip: !user?.id,
   });
 
@@ -102,7 +102,7 @@ const MyEvent: React.FC = () => {
         throw new Error(result.message || `HTTP ${response.status}`);
       }
       toast.success(turnOn ? "Événement activé" : "Événement désactivé");
-      dispatch(setUpdateStatus((prev: boolean) => !prev));
+      refetch();
     } catch (error) {
       console.error("Toggle event status error:", error);
       toast.error("Impossible de modifier le statut de l'événement. Veuillez réessayer.");
@@ -132,7 +132,7 @@ const MyEvent: React.FC = () => {
       }
 
       toast.success("Événement supprimé");
-      dispatch(setUpdateStatus((prev: boolean) => !prev));
+      refetch();
     } catch (error) {
       console.error("Delete event error:", error);
       toast.error("Échec de la suppression de l'événement. Veuillez réessayer.");
