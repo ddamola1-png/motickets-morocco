@@ -1085,6 +1085,7 @@ const CreateEventForm: React.FC<CreateEventFormProps> = ({ onCreated }) => {
             )}
             {step !== 4 ? (
               <button
+                key="next-step"
                 type="button"
                 className="text-white bg-[#25aae1] px-6 py-2 rounded-md disabled:opacity-70 disabled:cursor-not-allowed"
                 onClick={handleNextStep}
@@ -1094,6 +1095,7 @@ const CreateEventForm: React.FC<CreateEventFormProps> = ({ onCreated }) => {
               </button>
             ) : (
               <button
+                key="submit-form"
                 type="submit"
                 className="text-white bg-[#25aae1] px-6 py-2 rounded-md disabled:opacity-70 disabled:cursor-not-allowed"
                 disabled={!isLastStepFieldsFilled() || isSubmitting}
