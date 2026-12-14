@@ -78,9 +78,9 @@ iframe.VIpgJd-ZVi9od-ORHb-OEVmcd {
   box-shadow: none !important;
 }
 
-// Phones: show only the Google icon and arrow so the header keeps room for the
-// logo, country selector, profile icon and menu button.
-@media screen and (max-width: 640px) {
+// Phones and narrow laptop windows: show only the Google icon and arrow so the
+// header keeps room for the logo, menu, country selector and profile icon.
+@media screen and (max-width: 1199px) {
   .language-widget {
     min-width: 0;
 

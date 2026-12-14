@@ -180,3 +180,11 @@
     max-width: none;
   }
 }
+
+// Narrow laptop windows: show only the flag for the country selector so the
+// profile icon stays on screen.
+@media screen and (max-width: 1199px) {
+  .header .country-label {
+    display: none !important;
+  }
+}
