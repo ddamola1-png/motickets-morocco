@@ -44,9 +44,9 @@ const DropdownCountry = () => {
           className="h-5 w-5 shrink-0 rounded-full me-2"
           alt="forallevent"
         />
-        <span className="hidden sm:block">MOROCCO (MA)</span>
+        <span className="country-label hidden sm:block">MOROCCO (MA)</span>
         <svg
-          className={`hidden fill-current sm:block ${
+          className={`country-label hidden fill-current sm:block ${
             dropdownOpen ? "rotate-180" : ""
           }`}
           width="12"
