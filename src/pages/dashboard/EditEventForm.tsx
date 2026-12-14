@@ -7,6 +7,7 @@ import { useDispatch, useSelector } from "react-redux";
 import { RootState } from "../../redux/store";
 import { useParams } from "react-router-dom";
 import { customAlphabet } from "nanoid";
+import { cleanDescription } from "../../utils/functions";
 import { useGetHostEventByIdQuery } from "../../redux/api/eventApi";
 import { setUpdateStatus } from "../../features/eventSlice";
 import { Link } from "react-router-dom";
@@ -348,7 +349,11 @@ const EditEventForm: React.FC = () => {
       });
 
       // Process other form data
-      Object.entries(eventData).forEach(([key, value]) => {
+      const payload: Record<string, any> = {
+        ...eventData,
+        description: cleanDescription(eventData.description),
+      };
+      Object.entries(payload).forEach(([key, value]) => {
         if (key === "ticketCategories") {
           value.forEach((category: any, index: number) => {
             Object.entries(category).forEach(([subKey, subValue]) => {
