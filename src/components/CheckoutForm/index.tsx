@@ -74,7 +74,7 @@ const CheckoutForm = (props: Props) => {
   const [isProcessing, setIsProcessing] = useState(false);
   const [selectedPaymentMethod, setSelectedPaymentMethod] = useState<
     "stripe" | null
-  >(null);
+  >("stripe");
   const [discount, setDiscount] = useState("");
   const [ticketDatas, setTicketDatas] = useState("");
   const { firstName, lastName, email, phoneNo, userConsent, terms } = formData;
