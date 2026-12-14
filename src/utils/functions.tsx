@@ -28,6 +28,28 @@ export const cleanDescription = (html: string) => {
     });
 };
 
+// Picture addresses of an event, in order. Used so a broken first picture does not
+// hide the working ones behind it.
+export const eventImageUrls = (imgs: any[] | undefined, base: string) =>
+  (imgs || []).filter((i) => i && i.img).map((i) => `${base}${i.img}`);
+
+// onError handler for plain <img> tags: try the next picture, then the placeholder.
+export const nextImageOnError = (
+  e: { currentTarget: HTMLImageElement },
+  urls: string[],
+  placeholder: string
+) => {
+  const el = e.currentTarget;
+  const next = Number(el.dataset.try || "0") + 1;
+  if (next < urls.length) {
+    el.dataset.try = String(next);
+    el.src = urls[next];
+  } else {
+    el.onerror = null;
+    el.src = placeholder;
+  }
+};
+
 export const convertHTMLCode = (description: string) => {
   return <div dangerouslySetInnerHTML={{ __html: description }} />;
 };

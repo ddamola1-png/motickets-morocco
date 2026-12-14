@@ -1,4 +1,5 @@
 import React, { useEffect } from "react";
+import { eventImageUrls, nextImageOnError } from "../../utils/functions";
 import { useDispatch, useSelector } from "react-redux";
 import { RootState } from "../../redux/store";
 import { useNavigate } from "react-router-dom";
@@ -71,9 +72,13 @@ const FinancialCard: React.FC<FinancialCardProps> = ({ onViewReport }) => {
                     : f10
                 }
                 alt="Événement"
-                onError={(e) => {
-                  e.currentTarget.src = f10;
-                }}
+                onError={(e) =>
+                  nextImageOnError(
+                    e,
+                    eventImageUrls(event.imgs, `${process.env.REACT_APP_IMAGEURL}/`),
+                    f10
+                  )
+                }
               />
               <div className="p-4 md:p-5 flex flex-col flex-grow">
                 <h3 className="text-lg font-bold text-gray-800 dark:text-white">

@@ -10,7 +10,7 @@ import PosterFallback from "../../assets/images/no-poster.png";
 import "./style.scss";
 import moment from "moment";
 import Tags from "../Tags";
-import { PriceSelection, getCurrency, getTags } from "../../utils/functions";
+import { PriceSelection, getCurrency, getTags, eventImageUrls } from "../../utils/functions";
 
 type Props = {
   data: any;
@@ -66,9 +66,9 @@ const Carousel = ({ data, loading, title }: Props) => {
         {!loading ? (
           <div className="carouselItems" ref={carouselContainer as any}>
             {data?.map((item: any, i: number) => {
-              const posterUrl = item?.imgs[0]?.img
-                ? imageURL + item.imgs[0].img
-                : PosterFallback;
+              const posterUrls = eventImageUrls(item?.imgs, imageURL || "");
+                const posterUrl = posterUrls[0] || PosterFallback;
+                const posterFallbacks = posterUrls.slice(1);
               return (
                 <div
                   key={i}
@@ -76,7 +76,7 @@ const Carousel = ({ data, loading, title }: Props) => {
                   onClick={() => navigate(`/details/${item.slug}`)}
                 >
                   <div className="posterBlock">
-                    <Img src={posterUrl} />
+                    <Img src={posterUrl} fallbacks={posterFallbacks} />
                     <Tags data={getTags(item?.tags).slice(0, 2)} />
                   </div>
                   <div className="textBlock">
