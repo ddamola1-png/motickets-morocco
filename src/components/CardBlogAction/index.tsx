@@ -3,7 +3,7 @@ import useFetch from "../../hooks/useFetch";
 import moment from "moment";
 import Img from "../LazyLoadImage";
 import PosterFallback from "../../assets/images/no-poster.png";
-import { PriceSelection, getCurrency, categoryLabel } from "../../utils/functions";
+import { PriceSelection, getCurrency, categoryLabel, eventImageUrls } from "../../utils/functions";
 import { Link } from "react-router-dom";
 
 interface EventItem {
@@ -134,9 +134,9 @@ export default function CardBlogAction() {
         <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-8">
           {!loading
             ? eventData?.map((item: EventItem, index: number) => {
-                const posterUrl = item?.imgs[0]?.img
-                  ? imageURL + item.imgs[0].img
-                  : PosterFallback;
+                const posterUrls = eventImageUrls(item?.imgs, imageURL || "");
+                const posterUrl = posterUrls[0] || PosterFallback;
+                const posterFallbacks = posterUrls.slice(1);
 
                 const eventStatus = getEventStatus(item);
                 const formattedDate = formatEventDate(item.from_date);
@@ -188,6 +188,7 @@ export default function CardBlogAction() {
                         <Img
                           className="w-full h-full object-cover transform group-hover:scale-110 transition-transform duration-700"
                           src={posterUrl}
+                          fallbacks={posterFallbacks}
                           alt={item.title || "Image de l'événement"}
                         />
 

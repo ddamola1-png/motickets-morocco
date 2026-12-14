@@ -9,12 +9,7 @@ import ContentWrapper from "../../components/ContentWrapper";
 import Img from "../../components/LazyLoadImage";
 import PosterFallback from "../../assets/images/no-poster.png";
 import Tags from "../Tags";
-import {
-  convertHTMLCode,
-  getCurrency,
-  getCurrencyName,
-  getTags, categoryLabel, bookingFeePerTicket, BOOKING_FEE_PERCENT,
-  MAX_TICKETS_PER_PERSON, downloadEventCalendar, directionsUrl } from "../../utils/functions";
+import { convertHTMLCode, getCurrency, getCurrencyName, getTags, categoryLabel, bookingFeePerTicket, BOOKING_FEE_PERCENT, MAX_TICKETS_PER_PERSON, downloadEventCalendar, directionsUrl, eventImageUrls } from "../../utils/functions";
 import { toast } from "react-toastify";
 import "react-toastify/dist/ReactToastify.css";
 import Modal from "../Modal";
@@ -258,7 +253,10 @@ const DetailsBanner = ({ id, data, loading, error }: Props) => {
 
               {/* Original Backdrop Image with Enhanced Overlay */}
               <div className="backdrop-img">
-                <Img src={imageURL + newData?.imgs[0]?.img} />
+                <Img
+                  src={imageURL + newData?.imgs[0]?.img}
+                  fallbacks={eventImageUrls(newData?.imgs, imageURL).slice(1)}
+                />
                 <div className="gradient-overlay"></div>
               </div>
 
@@ -272,6 +270,9 @@ const DetailsBanner = ({ id, data, loading, error }: Props) => {
                         <Img
                           className="posterImg"
                           src={imageURL + selectedImage}
+                          fallbacks={eventImageUrls(newData?.imgs, imageURL).filter(
+                            (u) => u !== imageURL + selectedImage
+                          )}
                         />
                       ) : (
                         <Img className="posterImg" src={PosterFallback} />

@@ -6,7 +6,7 @@ import PosterFallback from "../../assets/images/no-poster.png";
 import "./styles.scss";
 import moment from "moment";
 import Tags from "../Tags";
-import { PriceSelection, getCurrency, getTags, categoryLabel } from "../../utils/functions";
+import { PriceSelection, getCurrency, getTags, categoryLabel, eventImageUrls } from "../../utils/functions";
 
 type Props = {
   data: any;
@@ -201,9 +201,9 @@ const Card = ({ data, loading, title }: Props) => {
                     moment(a.from_date).valueOf()
                 )
                 .map((item: any, i: number) => {
-                  const posterUrl = item?.imgs[0]?.img
-                    ? imageURL + item.imgs[0].img
-                    : PosterFallback;
+                  const posterUrls = eventImageUrls(item?.imgs, imageURL || "");
+                const posterUrl = posterUrls[0] || PosterFallback;
+                const posterFallbacks = posterUrls.slice(1);
 
                   const eventStatus = getEventStatus(item);
                   const formattedDate = formatEventDate(item.from_date);
@@ -259,6 +259,7 @@ const Card = ({ data, loading, title }: Props) => {
                           <Img
                             className="w-full h-full object-cover transform group-hover:scale-110 transition-transform duration-700"
                             src={posterUrl}
+                          fallbacks={posterFallbacks}
                             alt={item.title || "Image de l'événement"}
                           />
 

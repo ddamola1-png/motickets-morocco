@@ -7,18 +7,23 @@ type Props = {
   src: string;
   className?: string;
   alt?: string;
+  // Other pictures of the same event, tried in order when the first one is broken.
+  fallbacks?: string[];
 };
 
-// Shows a placeholder picture when the image file is missing on the server
-// or fails to load, instead of leaving a blank box.
-const Img = ({ src, className, alt }: Props) => {
-  const [failed, setFailed] = useState(false);
+// Tries the next picture when one fails to load, and only shows the placeholder
+// when none of them work, instead of leaving a blank box.
+const Img = ({ src, className, alt, fallbacks }: Props) => {
+  const [failedCount, setFailedCount] = useState(0);
+  const sources = [src, ...(fallbacks || [])];
+  const key = sources.join("|");
 
   useEffect(() => {
-    setFailed(false);
-  }, [src]);
+    setFailedCount(0);
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [key]);
 
-  if (failed) {
+  if (failedCount >= sources.length) {
     return (
       <img className={className || ""} alt={alt} src={PosterFallback} />
     );
@@ -26,11 +31,12 @@ const Img = ({ src, className, alt }: Props) => {
 
   return (
     <LazyLoadImage
+      key={failedCount}
       className={className || ""}
       alt={alt}
       effect="blur"
-      src={src}
-      onError={() => setFailed(true)}
+      src={sources[failedCount]}
+      onError={() => setFailedCount((n) => n + 1)}
     />
   );
 };

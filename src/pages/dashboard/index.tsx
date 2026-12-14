@@ -6,7 +6,7 @@ import CreateEventForm from "../create";
 import TermsAndConditions from "../terms";
 import MyEvent from "./MyEvent";
 import { useNavigate } from "react-router-dom";
-import { formatMAD } from "../../utils/functions";
+import { formatMAD, eventImageUrls, nextImageOnError } from "../../utils/functions";
 import { logout } from "../../features/userSlice";
 import FinancialCard from "./FinancialCard";
 import FinancialTable from "./Financial";
@@ -268,10 +268,13 @@ const Dashboard: React.FC = () => {
                                 : noPoster
                             }
                             alt={event.title}
-                            onError={(e) => {
-                              e.currentTarget.onerror = null;
-                              e.currentTarget.src = noPoster;
-                            }}
+                            onError={(e) =>
+                  nextImageOnError(
+                    e,
+                    eventImageUrls(event.imgs, `${process.env.REACT_APP_IMAGEURL}/`),
+                    noPoster
+                  )
+                }
                           />
                         </div>
                         <div className="event-info">

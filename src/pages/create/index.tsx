@@ -8,6 +8,7 @@ import { useSelector } from "react-redux";
 import { RootState } from "../../redux/store";
 import { useNavigate } from "react-router-dom";
 import { customAlphabet } from "nanoid";
+import { cleanDescription } from "../../utils/functions";
 
 interface User {
   id: string;
@@ -483,7 +484,7 @@ const CreateEventForm: React.FC<CreateEventFormProps> = ({ onCreated }) => {
       // Add all other form data
       const sanitizedEventData = {
         ...eventData,
-        description: eventData.description
+        description: cleanDescription(eventData.description)
           .replace(/'/g, "\\'") // Escape single quotes
           .replace(/"/g, '\\"'), // Escape double quotes
       };

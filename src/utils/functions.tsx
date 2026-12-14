@@ -12,6 +12,47 @@ export const getTags = (tags: string) => {
   return tags.split(", ");
 };
 
+// The database cannot store most characters outside basic Latin (emoji, symbols such
+// as hearts, bold-style letters) and turns them into "?". Writing them as HTML
+// character codes keeps them intact, and the page shows them correctly. Accented
+// letters (Latin-1) are left as they are. Also removes the <font> wrappers that
+// Google Translate adds to the editor when the page is being translated.
+export const cleanDescription = (html: string) => {
+  return (html || "")
+    .replace(/<\/?font[^>]*>/gi, "")
+    .replace(/[\uD800-\uDBFF][\uDC00-\uDFFF]|[\u0100-\uFFFF]/g, (ch) => {
+      const code =
+        ch.length === 2
+          ? (ch.charCodeAt(0) - 0xd800) * 0x400 +
+            (ch.charCodeAt(1) - 0xdc00) +
+            0x10000
+          : ch.charCodeAt(0);
+      return `&#x${code.toString(16).toUpperCase()};`;
+    });
+};
+
+// Picture addresses of an event, in order. Used so a broken first picture does not
+// hide the working ones behind it.
+export const eventImageUrls = (imgs: any[] | undefined, base: string) =>
+  (imgs || []).filter((i) => i && i.img).map((i) => `${base}${i.img}`);
+
+// onError handler for plain <img> tags: try the next picture, then the placeholder.
+export const nextImageOnError = (
+  e: { currentTarget: HTMLImageElement },
+  urls: string[],
+  placeholder: string
+) => {
+  const el = e.currentTarget;
+  const next = Number(el.dataset.try || "0") + 1;
+  if (next < urls.length) {
+    el.dataset.try = String(next);
+    el.src = urls[next];
+  } else {
+    el.onerror = null;
+    el.src = placeholder;
+  }
+};
+
 export const convertHTMLCode = (description: string) => {
   return <div dangerouslySetInnerHTML={{ __html: description }} />;
 };
