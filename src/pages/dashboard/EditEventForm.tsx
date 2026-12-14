@@ -354,7 +354,8 @@ const EditEventForm: React.FC = () => {
             `${elevenDigitName}.${fileExtension}`,
             { type: image.file.type }
           );
-          imageFormData.append("images[]", renamedFile);
+          // The server reads uploaded pictures from "banner[]" (same as the Add images button).
+          imageFormData.append("banner[]", renamedFile);
         }
 
         const imageResponse = await fetch(
