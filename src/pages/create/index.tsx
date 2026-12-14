@@ -92,7 +92,13 @@ const MAX_IMAGE_DIMENSIONS = {
   height: 5000, // Maximum height in pixels
 };
 
-const CreateEventForm: React.FC = () => {
+type CreateEventFormProps = {
+  // Called after the event is saved, so a parent (the dashboard) can show the
+  // event list instead of leaving the filled-in form on screen.
+  onCreated?: () => void;
+};
+
+const CreateEventForm: React.FC<CreateEventFormProps> = ({ onCreated }) => {
   const formats = QuillFormats;
   const [step, setStep] = useState<number>(1);
   const [isSubmitting, setIsSubmitting] = useState(false);
@@ -549,8 +555,15 @@ const CreateEventForm: React.FC = () => {
       }
 
       if (responseData.error === false) {
-        toast.success(responseData.message);
-        navigate("/dashboard");
+        toast.success(
+          responseData.message || "Événement créé avec succès.",
+          { autoClose: 8000 }
+        );
+        if (onCreated) {
+          onCreated();
+        } else {
+          navigate("/dashboard");
+        }
       } else {
         throw new Error(responseData.message || "Erreur inconnue");
       }

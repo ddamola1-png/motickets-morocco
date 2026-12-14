@@ -155,7 +155,7 @@ const Dashboard: React.FC = () => {
         return <TermsAndConditions />;
       case "Event":
         return selectedEventOption === "CreateEvent" ? (
-          <CreateEventForm />
+          <CreateEventForm onCreated={() => setSelectedEventOption("MyEvent")} />
         ) : (
           <MyEvent />
         );
