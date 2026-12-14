@@ -37,11 +37,11 @@ const DropdownCountry = () => {
       <button
         ref={trigger}
         onClick={() => setDropdownOpen(!dropdownOpen)}
-        className="flex items-center gap-4"
+        className="flex shrink-0 items-center gap-4"
       >
         <img
           src={`https://flagcdn.com/w320/ma.png`}
-          className="h-5 w-5 rounded-full me-2"
+          className="h-5 w-5 shrink-0 rounded-full me-2"
           alt="forallevent"
         />
         <span className="hidden sm:block">MOROCCO (MA)</span>

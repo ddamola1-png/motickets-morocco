@@ -248,7 +248,8 @@ const CreateEventForm: React.FC = () => {
   };
 
   const handleDescriptionChange = (description: string) => {
-    setEventData({ ...eventData, description });
+    // Functional update so fast typing never works from a stale copy of the form
+    setEventData((prev) => ({ ...prev, description }));
   };
 
   const handleAddCategory = () => {
@@ -285,19 +286,6 @@ const CreateEventForm: React.FC = () => {
     const updatedCategories = [...eventData.ticketCategories];
     updatedCategories.splice(index, 1);
     setEventData({ ...eventData, ticketCategories: updatedCategories });
-  };
-
-  const ampmOptions = ["AM", "PM"];
-
-  const [startAmPm, setStartAmPm] = useState<string>("AM");
-  const [endAmPm, setEndAmPm] = useState<string>("AM");
-
-  const handleStartAmPmChange = (e: React.ChangeEvent<HTMLSelectElement>) => {
-    setStartAmPm(e.target.value);
-  };
-
-  const handleEndAmPmChange = (e: React.ChangeEvent<HTMLSelectElement>) => {
-    setEndAmPm(e.target.value);
   };
 
   const handleStartDateChange = (
@@ -456,8 +444,14 @@ const CreateEventForm: React.FC = () => {
     );
   };
 
+  // Blocks repeat submissions immediately (state updates are asynchronous, so a
+  // fast double click or a slow upload could otherwise create duplicate events).
+  const submittingRef = useRef(false);
+
   const handleSubmit = async (e: React.FormEvent<HTMLFormElement>) => {
     e.preventDefault();
+    if (submittingRef.current) return;
+    submittingRef.current = true;
     setIsSubmitting(true);
 
     try {
@@ -569,6 +563,7 @@ const CreateEventForm: React.FC = () => {
         error.message || "Erreur lors de la création de l’événement."
       );
     } finally {
+      submittingRef.current = false;
       setIsSubmitting(false);
     }
   };
@@ -612,7 +607,7 @@ const CreateEventForm: React.FC = () => {
 
   return (
     <div className="flex items-center justify-center">
-      <div className="bg-gray-300/10 p-8 rounded shadow-lg w-4/5 lg:w-3/5 mt-24">
+      <div className="bg-[#04152d] p-8 rounded shadow-lg w-4/5 lg:w-3/5 mt-24">
         <h2 className="text-2xl font-semibold mb-4 text-white">Créer un événement</h2>
         <form onSubmit={handleSubmit}>
           {step === 1 && (
@@ -828,17 +823,6 @@ const CreateEventForm: React.FC = () => {
                     onChange={(e) => handleStartTimeChange(e, 0)}
                     required
                   />
-                  <select
-                    value={startAmPm}
-                    onChange={handleStartAmPmChange}
-                    className="ml-2 px-2 py-1 border rounded-md focus:outline-none focus:border-blue-500"
-                  >
-                    {ampmOptions.map((option) => (
-                      <option key={option} value={option}>
-                        {option}
-                      </option>
-                    ))}
-                  </select>
                 </div>
               </div>
 
@@ -856,17 +840,6 @@ const CreateEventForm: React.FC = () => {
                     onChange={(e) => handleEndTimeChange(e, 0)}
                     required
                   />
-                  <select
-                    value={endAmPm}
-                    onChange={handleEndAmPmChange}
-                    className="ml-2 px-2 py-1 border rounded-md focus:outline-none focus:border-blue-500"
-                  >
-                    {ampmOptions.map((option) => (
-                      <option key={option} value={option}>
-                        {option}
-                      </option>
-                    ))}
-                  </select>
                 </div>
               </div>
             </>
@@ -881,13 +854,17 @@ const CreateEventForm: React.FC = () => {
                 >
                   Description
                 </label>
-                <ReactQuill
-                  formats={formats}
-                  value={eventData.description}
-                  onChange={handleDescriptionChange}
-                  className="add-new-post__editor mb-1 text-white"
-                  theme="snow"
-                />
+                {/* notranslate: Google Translate rewrites the editor's text and
+                    makes typed text disappear while the language widget is on */}
+                <div translate="no" className="notranslate">
+                  <ReactQuill
+                    formats={formats}
+                    value={eventData.description}
+                    onChange={handleDescriptionChange}
+                    className="add-new-post__editor mb-1 text-white"
+                    theme="snow"
+                  />
+                </div>
                 <p className="text-xs text-gray-400">
                   Fournissez une description complète. Pas plus de 3000
                   caractères.

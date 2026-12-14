@@ -1,4 +1,5 @@
 import React, { useState, useEffect } from "react";
+import noPoster from "../../assets/images/no-poster.png";
 import "./style.css";
 import HostProfile from "./HostProfile";
 import CreateEventForm from "../create";
@@ -75,26 +76,45 @@ const Dashboard: React.FC = () => {
         return eventDate >= today;
       }).length;
 
-      // Calculate total revenue (you'll need to replace this with actual ticket sales data)
-      let totalRevenue = 0;
-      let totalTickets = 0;
-
-      eventList.forEach((event) => {
-        event.ticketCategories.forEach((category) => {
-          const price = parseFloat(category.price) || 0;
-          // This is a placeholder - you'll need actual ticket sales data
-          const estimatedTickets = 10; // Replace with actual data
-          totalRevenue += price * estimatedTickets;
-          totalTickets += estimatedTickets;
-        });
-      });
-
+      // Show event counts straight away, then fill revenue and tickets from the real sales reports
       setDashboardStats({
-        totalRevenue,
+        totalRevenue: 0,
         totalEvents,
         upcomingEvents,
-        totalTickets,
+        totalTickets: 0,
       });
+
+      let cancelled = false;
+      (async () => {
+        const reports = await Promise.all(
+          eventList.map((event) =>
+            fetch(
+              `${process.env.REACT_APP_BASEURL}/eventhost/ticketsales_report/${event.sn}`
+            )
+              .then((res) => (res.ok ? res.json() : []))
+              .catch(() => [])
+          )
+        );
+        if (cancelled) return;
+        let totalRevenue = 0;
+        let totalTickets = 0;
+        reports.forEach((rows) => {
+          if (!Array.isArray(rows)) return;
+          rows.forEach((row: any) => {
+            totalRevenue += parseFloat(row.amount) || 0;
+            totalTickets += 1;
+          });
+        });
+        setDashboardStats({
+          totalRevenue,
+          totalEvents,
+          upcomingEvents,
+          totalTickets,
+        });
+      })();
+      return () => {
+        cancelled = true;
+      };
     }
   }, [events]);
 
@@ -206,7 +226,7 @@ const Dashboard: React.FC = () => {
                     <i className="fas fa-ticket-alt icon dark-blue"></i>
                   </div>
                   <div className="card-footer">
-                    <span className="trend-text">Ventes estimées</span>
+                    <span className="trend-text">Billets vendus</span>
                   </div>
                 </div>
 
@@ -245,11 +265,12 @@ const Dashboard: React.FC = () => {
                             src={
                               event.imgs[0]?.img
                                 ? `${process.env.REACT_APP_IMAGEURL}/${event.imgs[0]?.img}`
-                                : "/default-event.jpg"
+                                : noPoster
                             }
                             alt={event.title}
                             onError={(e) => {
-                              e.currentTarget.src = "/default-event.jpg";
+                              e.currentTarget.onerror = null;
+                              e.currentTarget.src = noPoster;
                             }}
                           />
                         </div>

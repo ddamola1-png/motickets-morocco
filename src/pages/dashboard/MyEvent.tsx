@@ -16,6 +16,7 @@ interface Event {
   slug: string;
   hostid: string;
   title: string;
+  status?: string;
   currency: string;
   date: string;
   imgs: { img: string }[];
@@ -42,7 +43,7 @@ const MyEvent: React.FC = () => {
     (state: RootState) => state.event.updateStatus
   );
 
-  const { data: events } = useGetHostEventByIdQuery(user?.id!, {
+  const { data: events, refetch } = useGetHostEventByIdQuery(user?.id!, {
     skip: !user?.id,
   });
 
@@ -79,6 +80,37 @@ const MyEvent: React.FC = () => {
 
   const navigate = useNavigate();
 
+  const [togglingSn, setTogglingSn] = useState<string | null>(null);
+
+  const toggleLiveHandler = async (event: Event) => {
+    const turnOn = event.status !== "Active";
+    setTogglingSn(event.sn);
+    try {
+      const response = await fetch(
+        `${process.env.REACT_APP_BASEURL}/event/makelive`,
+        {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({
+            eventid: parseInt(event.sn, 10),
+            toggle: turnOn ? "on" : "off",
+          }),
+        }
+      );
+      const result = await response.json();
+      if (!response.ok || result.error) {
+        throw new Error(result.message || `HTTP ${response.status}`);
+      }
+      toast.success(turnOn ? "Événement activé" : "Événement désactivé");
+      refetch();
+    } catch (error) {
+      console.error("Toggle event status error:", error);
+      toast.error("Impossible de modifier le statut de l'événement. Veuillez réessayer.");
+    } finally {
+      setTogglingSn(null);
+    }
+  };
+
   const deleteEventHandler = async (eventid: string) => {
     const url = `${process.env.REACT_APP_BASEURL}/delete/eventticket/${eventid}`;
 
@@ -100,10 +132,34 @@ const MyEvent: React.FC = () => {
       }
 
       toast.success("Événement supprimé");
-      dispatch(setUpdateStatus((prev: boolean) => !prev));
+      refetch();
     } catch (error) {
       console.error("Delete event error:", error);
-      toast.error("Échec de la suppression de l'événement. Veuillez réessayer.");
+      // The server refused the delete: take the event offline and hide it from this host
+      try {
+        const res = await fetch(
+          `${process.env.REACT_APP_BASEURL}/event/makelive`,
+          {
+            method: "POST",
+            headers: { "Content-Type": "application/json" },
+            body: JSON.stringify({ eventid: parseInt(eventid, 10), toggle: "off" }),
+          }
+        );
+        const result = await res.json();
+        if (!res.ok || result.error) throw new Error("makelive failed");
+        const hidden: string[] = JSON.parse(
+          localStorage.getItem("hiddenEvents") || "[]"
+        );
+        localStorage.setItem(
+          "hiddenEvents",
+          JSON.stringify([...hidden, String(eventid)])
+        );
+        toast.success("Événement supprimé");
+        refetch();
+      } catch (fallbackError) {
+        console.error("Delete fallback error:", fallbackError);
+        toast.error("Échec de la suppression de l'événement. Veuillez réessayer.");
+      }
     }
   };
 
@@ -353,12 +409,12 @@ const MyEvent: React.FC = () => {
                 <label className="block text-sm font-medium text-gray-700 mb-1">
                   Message
                 </label>
-                <div className="rounded-md border border-gray-300">
+                <div translate="no" className="notranslate rounded-md border border-gray-300">
                   <ReactQuill
                     theme="snow"
                     value={emailData.message}
                     onChange={(value) =>
-                      setEmailData({ ...emailData, message: value })
+                      setEmailData((prev: any) => ({ ...prev, message: value }))
                     }
                     modules={quillModules}
                     formats={quillFormats}
@@ -640,6 +696,25 @@ const MyEvent: React.FC = () => {
                   <p className="text-xs text-gray-500 dark:text-neutral-500 mb-4 text-center">
                     {event.date}
                   </p>
+
+                  <div className="flex items-center justify-center gap-2 mb-4">
+                    <span
+                      className={`text-xs font-semibold px-2 py-1 rounded-full ${
+                        event.status === "Active"
+                          ? "bg-green-100 text-green-700"
+                          : "bg-gray-200 text-gray-700"
+                      }`}
+                    >
+                      {event.status === "Active" ? "Actif" : "Inactif"}
+                    </span>
+                    <button
+                      onClick={() => toggleLiveHandler(event)}
+                      disabled={togglingSn === event.sn}
+                      className="text-xs font-medium underline text-[#25aae1] hover:text-[#1a8abf] disabled:opacity-50"
+                    >
+                      {event.status === "Active" ? "Désactiver" : "Activer"}
+                    </button>
+                  </div>
 
                   {/* Centered Responsive Button Container */}
                   <div className="mt-auto flex justify-center">

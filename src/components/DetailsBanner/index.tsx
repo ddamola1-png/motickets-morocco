@@ -13,7 +13,8 @@ import {
   convertHTMLCode,
   getCurrency,
   getCurrencyName,
-  getTags, categoryLabel } from "../../utils/functions";
+  getTags, categoryLabel, bookingFeePerTicket, BOOKING_FEE_PERCENT,
+  MAX_TICKETS_PER_PERSON, downloadEventCalendar, directionsUrl } from "../../utils/functions";
 import { toast } from "react-toastify";
 import "react-toastify/dist/ReactToastify.css";
 import Modal from "../Modal";
@@ -72,7 +73,7 @@ const DetailsBanner = ({ id, data, loading, error }: Props) => {
           event_id: category.event_id,
           id: category.id,
           name: category.name,
-          booking_fee: category.booking_fee,
+          booking_fee: bookingFeePerTicket(category.price),
           qty: 0,
           issued_qty: category.quantity,
         }))
@@ -89,7 +90,7 @@ const DetailsBanner = ({ id, data, loading, error }: Props) => {
       );
       setbookFees(
         newData.ticketCategories.map((category: any) => ({
-          booking_fee: category.booking_fee,
+          booking_fee: bookingFeePerTicket(category.price),
         }))
       );
     }
@@ -168,6 +169,10 @@ const DetailsBanner = ({ id, data, loading, error }: Props) => {
       updatedCategories[index].qty = 0;
       toast("🎟️ Vous ne pouvez obtenir qu'un seul billet gratuit par commande");
     }
+    if (updatedCategories[index].qty >= MAX_TICKETS_PER_PERSON) {
+      toast(`⚠️ Maximum ${MAX_TICKETS_PER_PERSON} billets par personne`);
+      return;
+    }
     if (updatedCategories[index].qty >= updatedQty[index].qty) {
       toast(
         `⚠️ Plus que ${updatedQty[index].qty} billets disponibles pour ${updatedCategories[index].name}`
@@ -216,7 +221,7 @@ const DetailsBanner = ({ id, data, loading, error }: Props) => {
 
     const { currency, title } = newData;
     navigate("/checkout", {
-      state: { tickets: tickets, data: { currency, title } },
+      state: { tickets: tickets, data: { currency, title, slug: newData.slug } },
     });
   };
 
@@ -409,10 +414,34 @@ const DetailsBanner = ({ id, data, loading, error }: Props) => {
                       </div>
                     </div>
 
+                    {/* Calendar and directions */}
+                    {!isEventPast() && (
+                      <div className="social-section">
+                        <div className="flex flex-wrap gap-3">
+                          <button
+                            type="button"
+                            onClick={() => downloadEventCalendar(newData)}
+                            className="px-4 py-2 rounded-lg bg-[#25aae1] text-white text-sm font-medium hover:bg-[#1a8abf] transition-colors"
+                          >
+                            📅 Ajouter au calendrier
+                          </button>
+                          {newData?.venue && (
+                            <a
+                              href={directionsUrl(newData.venue)}
+                              target="_blank"
+                              rel="noopener noreferrer"
+                              className="px-4 py-2 rounded-lg border border-white/70 text-white text-sm font-medium hover:bg-white/10 transition-colors"
+                            >
+                              📍 Itinéraire
+                            </a>
+                          )}
+                        </div>
+                      </div>
+                    )}
+
                     {/* Social Sharing */}
                     {!isEventPast() && (
                       <div className="social-section">
-                        <h4 className="section-title">Partager cet événement</h4>
                         <SocialShareButtons eventData={newData} />
                       </div>
                     )}
@@ -423,10 +452,15 @@ const DetailsBanner = ({ id, data, loading, error }: Props) => {
                         <h2 className="tickets-title">🎟️ Obtenez vos billets</h2>
                         {!isEventPast() && (
                           <div className="booking-fee-note">
-                            * Tous les prix incluent les frais de réservation
+                            * Des frais de réservation de {BOOKING_FEE_PERCENT} % s’ajoutent au prix des billets payants (non remboursables)
                           </div>
                         )}
                       </div>
+                      {!isEventPast() && (
+                        <div className="mt-2 text-xs font-normal leading-relaxed text-slate-300">
+                          Politique de remboursement : toutes les ventes sont définitives. Un remboursement n’est accordé qu’en cas d’annulation ou de report de l’événement. Les frais de réservation ne sont jamais remboursables. Maximum {MAX_TICKETS_PER_PERSON} billets par personne et par catégorie.
+                        </div>
+                      )}
 
                       {isEventPast() ? (
                         <div className="event-ended-message">
@@ -472,18 +506,14 @@ const DetailsBanner = ({ id, data, loading, error }: Props) => {
                                   )}
                                   {item.booking_fee > 0 && (
                                     <span className="fee-note">
-                                      + {Number(item.booking_fee).toFixed(2)} {currency} de frais
+                                      + {Number(item.booking_fee).toFixed(2)} {currency} de frais de réservation
                                     </span>
                                   )}
                                 </div>
                                 <div className="ticket-availability">
-                                  {item.issued_qty <= 0 ? (
+                                  {item.issued_qty <= 0 && (
                                     <span className="sold-out-badge">
                                       Complet
-                                    </span>
-                                  ) : (
-                                    <span className="available-text">
-                                      {item.issued_qty} billets restants
                                     </span>
                                   )}
                                 </div>

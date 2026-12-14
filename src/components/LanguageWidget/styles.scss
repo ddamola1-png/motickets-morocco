@@ -77,3 +77,18 @@ iframe.VIpgJd-ZVi9od-ORHb-OEVmcd {
   background: transparent !important;
   box-shadow: none !important;
 }
+
+// Phones: show only the Google icon and arrow so the header keeps room for the
+// logo, country selector, profile icon and menu button.
+@media screen and (max-width: 640px) {
+  .language-widget {
+    min-width: 0;
+
+    .goog-te-gadget-simple a > span:first-child {
+      display: none;
+    }
+    .goog-te-gadget-simple .goog-te-gadget-icon {
+      margin: 0 !important;
+    }
+  }
+}

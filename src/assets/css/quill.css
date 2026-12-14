@@ -9,3 +9,21 @@
   border-top-left-radius: 0.5rem;
   border-top-right-radius: 0.5rem;
 }
+
+/* Readable in light and dark pages: light toolbar, dark editor area with white text */
+.add-new-post__editor .ql-toolbar {
+  background: #ffffff;
+}
+
+.add-new-post__editor .ql-container {
+  background: #04152d;
+  color: #ffffff;
+}
+
+.add-new-post__editor .ql-editor {
+  color: #ffffff;
+}
+
+.add-new-post__editor .ql-editor.ql-blank::before {
+  color: rgba(255, 255, 255, 0.5);
+}

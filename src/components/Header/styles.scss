@@ -14,9 +14,10 @@
   transition: all ease 0.5s;
   z-index: 1000;
   &.top {
-    background: rgba(0, 0, 0, 0.25);
-    backdrop-filter: blur(3.5px);
-    -webkit-backdrop-filter: blur(3.5px);
+    background: rgba(4, 21, 45, 0.78);
+    backdrop-filter: blur(10px);
+    -webkit-backdrop-filter: blur(10px);
+    border-bottom: 1px solid rgba(255, 255, 255, 0.08);
   }
   &.show {
     background-color: var(--black3);
@@ -32,8 +33,12 @@
   }
   .logo {
     cursor: pointer;
+    flex-shrink: 0;
     img {
       height: 50px;
+      @media (max-width: 480px) {
+        height: 40px;
+      }
     }
   }
   .menuItems {
@@ -48,6 +53,10 @@
       display: flex;
       align-items: center;
       margin: 0 15px;
+      flex-shrink: 0;
+      @media (max-width: 480px) {
+        margin: 0 6px;
+      }
       color: white;
       font-weight: 500;
       position: relative;
@@ -67,6 +76,7 @@
   .mobileMenuItems {
     display: flex;
     align-items: center;
+    flex-shrink: 0;
     gap: 20px;
     @include md {
       display: none; /* This rule hides .mobileMenuItems on screens larger than 768px */
@@ -156,5 +166,17 @@
 @media screen and (max-width: 768px) {
   .menuItems {
     display: flex; /* Display on smaller screens */
+  }
+}
+
+// Items placed directly in the header bar (language, country, profile) must not collapse on phones
+@media screen and (max-width: 768px) {
+  .header .contentWrapper > li.menuItem {
+    flex-shrink: 0;
+    margin: 0 4px;
+    height: 60px;
+  }
+  .header .contentWrapper > li.menuItem img {
+    max-width: none;
   }
 }
