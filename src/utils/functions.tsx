@@ -12,18 +12,21 @@ export const getTags = (tags: string) => {
   return tags.split(", ");
 };
 
-// The database cannot store 4-byte characters (emoji, bold-style letters) and turns
-// them into "?". Writing them as HTML character codes keeps them intact, and the
-// page shows them correctly. Also removes the <font> wrappers that Google Translate
-// adds to the editor when the page is being translated.
+// The database cannot store most characters outside basic Latin (emoji, symbols such
+// as hearts, bold-style letters) and turns them into "?". Writing them as HTML
+// character codes keeps them intact, and the page shows them correctly. Accented
+// letters (Latin-1) are left as they are. Also removes the <font> wrappers that
+// Google Translate adds to the editor when the page is being translated.
 export const cleanDescription = (html: string) => {
   return (html || "")
     .replace(/<\/?font[^>]*>/gi, "")
-    .replace(/[\uD800-\uDBFF][\uDC00-\uDFFF]/g, (pair) => {
+    .replace(/[\uD800-\uDBFF][\uDC00-\uDFFF]|[\u0100-\uFFFF]/g, (ch) => {
       const code =
-        (pair.charCodeAt(0) - 0xd800) * 0x400 +
-        (pair.charCodeAt(1) - 0xdc00) +
-        0x10000;
+        ch.length === 2
+          ? (ch.charCodeAt(0) - 0xd800) * 0x400 +
+            (ch.charCodeAt(1) - 0xdc00) +
+            0x10000
+          : ch.charCodeAt(0);
       return `&#x${code.toString(16).toUpperCase()};`;
     });
 };
