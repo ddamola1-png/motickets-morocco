@@ -338,50 +338,6 @@ const EditEventForm: React.FC = () => {
     setSubmissionError("");
 
     try {
-      // First, handle the image updates
-      if (selectedImages.length > 0) {
-        const imageFormData = new FormData();
-        imageFormData.append("hostid", hostid);
-        imageFormData.append("eventid", sn || "");
-
-        const nanoid = customAlphabet("123456789", 11);
-
-        for (const image of selectedImages) {
-          const elevenDigitName = nanoid();
-          const fileExtension = image.file.name.split(".").pop();
-          const renamedFile = new File(
-            [image.file],
-            `${elevenDigitName}.${fileExtension}`,
-            { type: image.file.type }
-          );
-          // The server reads uploaded pictures from "banner[]" (same as the Add images button).
-          imageFormData.append("banner[]", renamedFile);
-        }
-
-        const imageResponse = await fetch(
-          `${process.env.REACT_APP_BASEURL}/eventhost/addpics`,
-          {
-            method: "POST",
-            body: imageFormData,
-          }
-        );
-        
-        // Add proper error handling
-        if (!imageResponse.ok) {
-          const errorText = await imageResponse.text();
-          try {
-            const errorData = JSON.parse(errorText);
-            throw new Error(
-              errorData.message || "Échec de la mise à jour des images de l'événement"
-            );
-          } catch {
-            throw new Error(
-              `Image upload failed with status ${imageResponse.status}`
-            );
-          }
-        }
-      }
-
       // Then handle the rest of the form data
       const formData = new FormData();
       formData.append("hostid", hostid);
@@ -438,6 +394,51 @@ const EditEventForm: React.FC = () => {
       }
 
       if (data.error === false) {
+        // Upload new pictures only after the event is saved. The update call sends
+        // the list of pictures to keep, and uploading first let it drop the new ones.
+        if (selectedImages.length > 0) {
+          const imageFormData = new FormData();
+          imageFormData.append("hostid", hostid);
+          imageFormData.append("eventid", sn || "");
+
+          const nanoid = customAlphabet("123456789", 11);
+
+          for (const image of selectedImages) {
+            const elevenDigitName = nanoid();
+            const fileExtension = image.file.name.split(".").pop();
+            const renamedFile = new File(
+              [image.file],
+              `${elevenDigitName}.${fileExtension}`,
+              { type: image.file.type }
+            );
+            // The server reads uploaded pictures from "banner[]" (same as the Add images button).
+            imageFormData.append("banner[]", renamedFile);
+          }
+
+          const imageResponse = await fetch(
+            `${process.env.REACT_APP_BASEURL}/eventhost/addpics`,
+            {
+              method: "POST",
+              body: imageFormData,
+            }
+          );
+        
+          // Add proper error handling
+          if (!imageResponse.ok) {
+            const errorText = await imageResponse.text();
+            try {
+              const errorData = JSON.parse(errorText);
+              throw new Error(
+                errorData.message || "Échec de la mise à jour des images de l'événement"
+              );
+            } catch {
+              throw new Error(
+                `Image upload failed with status ${imageResponse.status}`
+              );
+            }
+          }
+        }
+
         toast.success(data.message);
         dispatch(setUpdateStatus(true));
         setSelectedImages([]);
