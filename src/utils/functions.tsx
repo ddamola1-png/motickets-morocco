@@ -185,3 +185,49 @@ export const downloadEventCalendar = (event: any) => {
 
 export const directionsUrl = (venue: string) =>
   `https://www.google.com/maps/dir/?api=1&destination=${encodeURIComponent(venue || "")}`;
+
+// Shrinks big pictures in the browser before upload (max 1600px, JPEG) so event
+// images are light to download. GIFs and already small files are left untouched.
+export const compressImage = async (
+  file: File,
+  maxDim = 1600,
+  quality = 0.85
+): Promise<File> => {
+  try {
+    if (
+      !file.type.startsWith("image/") ||
+      file.type === "image/gif" ||
+      file.type === "image/svg+xml"
+    ) {
+      return file;
+    }
+    const url = URL.createObjectURL(file);
+    const img = await new Promise<HTMLImageElement>((resolve, reject) => {
+      const i = new Image();
+      i.onload = () => resolve(i);
+      i.onerror = reject;
+      i.src = url;
+    });
+    URL.revokeObjectURL(url);
+    const scale = Math.min(1, maxDim / Math.max(img.naturalWidth, img.naturalHeight));
+    if (scale === 1 && file.size < 600 * 1024) return file;
+    const canvas = document.createElement("canvas");
+    canvas.width = Math.round(img.naturalWidth * scale);
+    canvas.height = Math.round(img.naturalHeight * scale);
+    const ctx = canvas.getContext("2d");
+    if (!ctx) return file;
+    ctx.fillStyle = "#ffffff";
+    ctx.fillRect(0, 0, canvas.width, canvas.height);
+    ctx.drawImage(img, 0, 0, canvas.width, canvas.height);
+    const blob: Blob | null = await new Promise((resolve) =>
+      canvas.toBlob(resolve, "image/jpeg", quality)
+    );
+    if (!blob || blob.size >= file.size) return file;
+    return new File([blob], file.name.replace(/\.[^.]+$/, "") + ".jpg", {
+      type: "image/jpeg",
+      lastModified: file.lastModified,
+    });
+  } catch (e) {
+    return file;
+  }
+};
