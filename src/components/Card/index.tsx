@@ -427,7 +427,7 @@ const Card = ({ data, loading, title }: Props) => {
                     onClick={() => handlePageChange(currentPage - 1)}
                     className="paginationButton prevNext bg-gray-100 dark:bg-gray-700 text-gray-700 dark:text-gray-300 px-4 py-2 rounded-lg font-medium hover:bg-gray-200 dark:hover:bg-gray-600 transition-colors disabled:opacity-50 disabled:cursor-not-allowed"
                   >
-                    Précédent
+                    Page précédente
                   </button>
 
                   <div className="paginationNumbers flex items-center gap-1">
@@ -451,7 +451,7 @@ const Card = ({ data, loading, title }: Props) => {
                     onClick={() => handlePageChange(currentPage + 1)}
                     className="paginationButton prevNext bg-gray-100 dark:bg-gray-700 text-gray-700 dark:text-gray-300 px-4 py-2 rounded-lg font-medium hover:bg-gray-200 dark:hover:bg-gray-600 transition-colors disabled:opacity-50 disabled:cursor-not-allowed"
                   >
-                    Suivant
+                    Page suivante
                   </button>
                 </div>
               </div>

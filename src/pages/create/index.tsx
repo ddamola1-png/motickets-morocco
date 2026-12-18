@@ -1054,7 +1054,7 @@ const CreateEventForm: React.FC<CreateEventFormProps> = ({ onCreated }) => {
                 className="text-white bg-[#c10006] px-6 py-2 rounded-md"
                 onClick={handlePreviousStep}
               >
-                Précédent
+                Étape précédente
               </button>
             )}
             {step !== 4 ? (
@@ -1065,7 +1065,7 @@ const CreateEventForm: React.FC<CreateEventFormProps> = ({ onCreated }) => {
                 onClick={handleNextStep}
                 disabled={!isStepFieldsFilled()}
               >
-                Suivant
+                Étape suivante
               </button>
             ) : (
               <button

@@ -35,8 +35,41 @@ interface UserState {
   update_flag: number; // 0 or 1 based on form submission success
 }
 
+// The server returns the host record with "sn" as its key and "img" for the
+// picture, while the rest of the site reads "id" and "image". Every place that
+// stores the user goes through this, so the host id is never lost (that caused
+// "Host ID not found" and being sent back to the login page). The password hash
+// and pin are never kept in the browser.
+const normalizeUser = (incoming: any, previous: any): any => {
+  if (!incoming) return null;
+  const incomingId = incoming.id ?? incoming.sn;
+  const samePerson =
+    previous &&
+    incomingId !== undefined &&
+    String(previous.id ?? previous.sn) === String(incomingId);
+  const merged: any = { ...(samePerson ? previous : {}), ...incoming };
+  const id = incomingId ?? (samePerson ? previous.id : undefined);
+  if (id !== undefined && id !== null) merged.id = String(id);
+  merged.image =
+    incoming.image ?? incoming.img ?? (samePerson ? previous.image : null) ?? null;
+  if (!merged.fullname && merged.hostname) merged.fullname = merged.hostname;
+  delete merged.password;
+  delete merged.pin;
+  return merged;
+};
+
+const storedUser = normalizeUser(
+  JSON.parse(localStorage.getItem("user") || "null"),
+  null
+);
+if (storedUser) {
+  try {
+    localStorage.setItem("user", JSON.stringify(storedUser));
+  } catch (e) {}
+}
+
 const initialState: UserState = {
-  user: JSON.parse(localStorage.getItem("user") || "null"),
+  user: storedUser,
   isAuthenticated: JSON.parse(
     localStorage.getItem("isAuthenticated") || "false"
   ),
@@ -48,13 +81,15 @@ const userSlice = createSlice({
   name: "user",
   initialState,
   reducers: {
-    setUser(state, action: PayloadAction<User>) {
-      state.user = action.payload;
-      state.update_flag = parseInt(action.payload.update_flag);
-      localStorage.setItem("user", JSON.stringify(action.payload));
+    setUser(state, action: PayloadAction<any>) {
+      const user = normalizeUser(action.payload, state.user);
+      state.user = user;
+      const flag = parseInt(user?.update_flag);
+      state.update_flag = isNaN(flag) ? state.update_flag : flag;
+      localStorage.setItem("user", JSON.stringify(user));
       // If there's an image, update the avatar URL in the AvatarContext as well
-      if (action.payload.image) {
-        localStorage.setItem("avatarUrl", action.payload.image);
+      if (user?.image) {
+        localStorage.setItem("avatarUrl", user.image);
       }
     },
     setIsAuthenticated(state, action: PayloadAction<boolean>) {

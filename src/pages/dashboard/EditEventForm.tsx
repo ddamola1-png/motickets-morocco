@@ -927,7 +927,7 @@ const EditEventForm: React.FC = () => {
                 className="text-white bg-[#c10006] px-6 py-2 rounded-md"
                 onClick={handlePreviousStep}
               >
-                Précédent
+                Étape précédente
               </button>
             )}
             {step !== 4 ? (
@@ -937,7 +937,7 @@ const EditEventForm: React.FC = () => {
                 className="text-white bg-[#25aae1] px-6 py-2 rounded-md disabled:opacity-70 disabled:cursor-not-allowed"
                 onClick={handleNextStep}
               >
-                Suivant
+                Étape suivante
               </button>
             ) : (
               <button

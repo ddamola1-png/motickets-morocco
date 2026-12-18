@@ -131,7 +131,7 @@ const AllEvents = () => {
                   onClick={() => handlePageChange(currentPage - 1)}
                   className="paginationButton prevNext"
                 >
-                  Précédent
+                  Page précédente
                 </button>
 
                 <div className="paginationNumbers">
@@ -153,7 +153,7 @@ const AllEvents = () => {
                   onClick={() => handlePageChange(currentPage + 1)}
                   className="paginationButton prevNext"
                 >
-                  Suivant
+                  Page suivante
                 </button>
               </div>
             )}
