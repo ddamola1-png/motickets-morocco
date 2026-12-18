@@ -395,7 +395,7 @@ const FinancialTable: React.FC<FinancialTableProps> = ({ eventid, onBack }) => {
                             : "bg-yellow-100 text-yellow-800"
                         }`}
                       >
-                        {ticket.used === "1" ? "Used" : "Not Used"}
+                        {ticket.used === "1" ? "Utilisé" : "Non utilisé"}
                       </span>
                     </td>
                     <td className="px-6 py-4 whitespace-nowrap">
