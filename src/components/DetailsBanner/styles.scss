@@ -69,14 +69,19 @@
         transform: translateY(-5px);
       }
 
-      .posterImg {
-        width: 100%;
-        height: 500px;
-        object-fit: cover;
+      background: rgba(0, 0, 0, 0.25);
 
-        @media (max-width: 768px) {
-          height: 400px;
-        }
+      .lazy-load-image-background {
+        display: block !important;
+        width: 100%;
+      }
+
+      .posterImg {
+        display: block;
+        width: 100%;
+        height: auto;
+        max-height: 85vh;
+        object-fit: contain;
       }
 
       .event-status-badge {
@@ -151,11 +156,12 @@
             width: 100%;
             height: 120px;
             overflow: hidden;
+            background: rgba(0, 0, 0, 0.25);
 
             img {
               width: 100%;
               height: 100%;
-              object-fit: cover;
+              object-fit: contain;
               transition: transform 0.3s ease;
             }
           }

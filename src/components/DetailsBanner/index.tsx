@@ -113,25 +113,28 @@ const DetailsBanner = ({ id, data, loading, error }: Props) => {
   };
 
   const dateInfo = (newData: any) => {
+    // 12-hour clock with AM/PM so start and end times are unambiguous
+    const timeLabel = (date: any, time: any) =>
+      time && date
+        ? moment(date + " " + time, ["YYYY-MM-DD HH:mm:ss", "YYYY-MM-DD HH:mm"]).format("h:mm A")
+        : "";
+    const startTime = timeLabel(newData?.from_date, newData?.from_time);
+    const endDate = newData?.to_date || newData?.from_date;
+    const endTime = timeLabel(endDate, newData?.to_time);
     const options = [
       {
         name: "Début",
-        value: moment(newData?.from_date).format("D MMM YYYY"),
+        value:
+          moment(newData?.from_date).format("D MMM YYYY") +
+          (startTime ? ", " + startTime : ""),
         icon: "🚀",
       },
       {
         name: "Fin",
-        value: newData?.to_date
-          ? moment(newData?.to_date).format("D MMM YYYY")
-          : "Événement d'une journée",
+        value:
+          moment(endDate).format("D MMM YYYY") +
+          (endTime ? ", " + endTime : ""),
         icon: "🎉",
-      },
-      {
-        name: "Heure",
-        value: moment(newData?.from_date + " " + newData?.from_time).format(
-          "HH:mm"
-        ),
-        icon: "⏰",
       },
     ];
     return options;
@@ -300,8 +303,7 @@ const DetailsBanner = ({ id, data, loading, error }: Props) => {
                       <h3 className="gallery-title">Galerie de l'événement</h3>
                       <div className="gallery-grid">
                         {newData?.imgs
-                          ?.slice(0, 4)
-                          .map((item: any, i: number) => (
+                          ?.map((item: any, i: number) => (
                             <div
                               key={i}
                               className={`gallery-item ${
