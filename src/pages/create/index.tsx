@@ -36,29 +36,6 @@ interface Category {
   numOfPeople: string;
 }
 
-type CurrencySymbolMap = {
-  [key: string]: string;
-  GBP: "£";
-  USD: "$";
-  NGN: "₦";
-  EUR: "€";
-  MAD: "د.م.";
-  // MAD: "mad";
-
-  // Add more currencies if needed
-};
-
-const currencySymbolMap: CurrencySymbolMap = {
-  GBP: "£",
-  USD: "$",
-  NGN: "₦",
-  EUR: "€",
-  MAD: "د.م.",
-  // MAD: "mad",
-
-  // Add more currencies if needed
-};
-
 interface StartInfo {
   date: string;
   time: string;
@@ -938,7 +915,7 @@ const CreateEventForm: React.FC<CreateEventFormProps> = ({ onCreated }) => {
                     <tr>
                       <th className="px-4 py-2">Nom</th>
                       <th className="px-4 py-2">
-                        Prix ({currencySymbolMap[eventData.currency]})
+                        Prix ({eventData.currency || "devise"})
                       </th>
                       <th className="px-4 py-2">Qty</th>
                       <th className="px-4 py-2">Invités par unité</th>
