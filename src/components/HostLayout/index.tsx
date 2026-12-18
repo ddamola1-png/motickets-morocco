@@ -488,7 +488,7 @@ const HostLayer: React.FC = () => {
               onClick={handlePreviousStep}
               className="text-sm font-semibold leading-6 text-red-100 bg-red-600 rounded-md py-2 px-6"
             >
-              Précédent
+              Étape précédente
             </button>
           )}
           {currentStep < 3 ? (
@@ -497,7 +497,7 @@ const HostLayer: React.FC = () => {
               onClick={handleNextStep}
               className="rounded-md bg-[#25aae1] px-6 py-2 text-sm font-semibold text-white shadow-sm hover:bg-blue-500"
             >
-              Suivant
+              Étape suivante
             </button>
           ) : (
             <button

@@ -4,7 +4,7 @@ import { RootState } from "../../redux/store";
 import { useNavigate } from "react-router-dom";
 import {
   useGetHostQuery,
-  useUpdateProfileMutation,
+  useUpdateHostMutation,
 } from "../../redux/api/userApi";
 import toast from "react-hot-toast";
 
@@ -61,8 +61,9 @@ const EditProfile = () => {
 
   const navigate = useNavigate();
 
-  const [updateProfile, { isLoading, error, isSuccess }] =
-    useUpdateProfileMutation();
+  // Same endpoint the first-time host setup uses (/updateprofile). This form used
+  // to post to the password-change endpoint, so saving never worked properly.
+  const [updateHost, { isLoading, error, isSuccess }] = useUpdateHostMutation();
 
   const { data } = useGetHostQuery(user?.id!, {
     skip: !user?.id,
@@ -96,26 +97,39 @@ const EditProfile = () => {
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
 
-    // Gather the updated data
+    if (!user?.id) {
+      toast.error("Session incomplète. Veuillez vous reconnecter.");
+      return;
+    }
+
+    // Fields this form does not show (phone, about) are sent back unchanged so
+    // saving does not blank them.
     const updatedUser = {
-      id: user?.id,
-      hostname,
+      hostid: user.id,
+      username: hostname,
       email,
       accountNo,
+      confirmAccountNumber: accountNo,
       accountName,
       bank,
-      bankCode,
+      sortCode: bankCode,
+      currency: "MAD",
       facebook,
       twitter,
       instagram,
       website,
+      about: userData?.about || "",
+      phone: userData?.phone || "",
     };
 
     try {
-      await updateProfile(updatedUser).unwrap();
+      await updateHost(updatedUser).unwrap();
     } catch (err) {
       console.error("Échec de la mise à jour de l'utilisateur: ", err);
-      toast.error("Échec de la mise à jour de l'utilisateur");
+      toast.error(
+        (err as any)?.data?.message ||
+          "Échec de la mise à jour de l'utilisateur"
+      );
     }
   };
 

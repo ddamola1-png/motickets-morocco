@@ -118,11 +118,7 @@ const HostProfile = () => {
     <div className="h-full bg-[#0A0D36] p-8 ">
       <div className="bg-white rounded-lg shadow-xl pb-8 mb-12">
         <div className="w-full h-[250px]">
-          <img
-            src="https://vojislavd.com/ta-template-demo/assets/img/profile-background.jpg"
-            className="w-full h-full rounded-tl-lg rounded-tr-lg"
-            alt="blue"
-          />
+          <div className="w-full h-full rounded-tl-lg rounded-tr-lg bg-gradient-to-br from-[#0a0d36] via-[#04152d] to-[#25aae1]" />
         </div>
         <div className="flex flex-col items-center -mt-20">
           <Link to="/dashboard/avatar_upload">
