@@ -860,7 +860,7 @@ const CreateEventForm: React.FC<CreateEventFormProps> = ({ onCreated }) => {
                 <div className="flex-1" style={{ display: "none" }}>
                   <label
                     htmlFor="bearer"
-                    className="block mb-2 text-sm font-medium text-gray-900"
+                    className="block mb-2 text-sm font-medium text-white"
                   >
                     Responsable financier
                   </label>
@@ -885,7 +885,7 @@ const CreateEventForm: React.FC<CreateEventFormProps> = ({ onCreated }) => {
                 <div className="flex-1">
                   <label
                     htmlFor="currency"
-                    className="block mb-2 text-sm font-medium text-gray-900"
+                    className="block mb-2 text-sm font-medium text-white"
                   >
                     Devise
                   </label>
