@@ -1,3 +1,4 @@
+import ReorderablePictures, { moveItem } from "../../components/ReorderablePictures";
 import React, { useState, useRef, useEffect } from "react";
 import "react-quill/dist/quill.snow.css";
 import "../../assets/css/quill.css";
@@ -91,6 +92,11 @@ const EditEventForm: React.FC = () => {
   const [showInformation, setShowInformation] = useState(false);
   const [selectedImages, setSelectedImages] = useState<SelectedImage[]>([]);
   const [existingImages, setExistingImages] = useState<string[]>([]);
+  const newImageItems = selectedImages.map((image, index) => ({
+    id: `${image.preview}`,
+    src: image.preview,
+    caption: `${(image.file.size / 1024 / 1024).toFixed(2)} Mo`,
+  }));
 
   const dispatch = useDispatch();
 
@@ -564,24 +570,17 @@ const EditEventForm: React.FC = () => {
                     </div>
                   ))}
 
-                  {/* Display newly selected images */}
-                  {selectedImages.map((image, index) => (
-                    <div key={`new-${index}`} className="mr-2 mb-2 relative">
-                      <img
-                        src={image.preview}
-                        alt={`new-${index}`}
-                        className="h-24 w-24 object-cover border rounded-md"
-                      />
-                      <button
-                        type="button"
-                        className="absolute top-0 right-0 bg-red-500 text-white rounded-full w-6 h-6 flex items-center justify-center"
-                        onClick={() => handleImageDelete(index, false)}
-                      >
-                        ×
-                      </button>
-                    </div>
-                  ))}
                 </div>
+
+                {/* Newly selected images: drag or use the arrows to set their order */}
+                <ReorderablePictures
+                  items={newImageItems}
+                  showMainBadge={existingImages.length === 0}
+                  onMove={(from, to) =>
+                    setSelectedImages((prev) => moveItem(prev, from, to))
+                  }
+                  onRemove={(index) => handleImageDelete(index, false)}
+                />
               </div>
 
               {/* Add information tooltip or modal */}

@@ -1,3 +1,7 @@
+import ReorderablePictures, {
+  moveItem,
+  useFileItems,
+} from "../../components/ReorderablePictures";
 import React, { useState, useRef, useEffect } from "react";
 import ReactQuill from "react-quill";
 import "react-quill/dist/quill.snow.css";
@@ -106,6 +110,7 @@ const CreateEventForm: React.FC<CreateEventFormProps> = ({ onCreated }) => {
   const [submissionError, setSubmissionError] = useState<string | null>(null);
   const [showInformation, setShowInformation] = useState(false);
   const [selectedImages, setSelectedImages] = useState<File[]>([]);
+  const imageItems = useFileItems(selectedImages);
   const navigate = useNavigate();
 
   const user = useSelector(
@@ -712,40 +717,13 @@ const CreateEventForm: React.FC<CreateEventFormProps> = ({ onCreated }) => {
                     JPEG, PNG, GIF
                   </p>
                 </div>
-                <div className="mt-2 flex flex-wrap">
-                  {selectedImages.map((banner, index) => (
-                    <div key={index} className="mr-2 mb-2 relative">
-                      <img
-                        src={URL.createObjectURL(banner)}
-                        alt={`Event ${index + 1}`}
-                        className="h-24 w-24 object-cover border rounded-md"
-                      />
-                      <button
-                        type="button"
-                        className="absolute top-0 right-0 bg-red-500 text-white rounded-full w-6 h-6 flex items-center justify-center"
-                        onClick={() => handleImageDelete(index)}
-                      >
-                        <svg
-                          xmlns="http://www.w3.org/2000/svg"
-                          fill="none"
-                          viewBox="0 0 24 24"
-                          stroke="currentColor"
-                          className="w-4 h-4"
-                        >
-                          <path
-                            strokeLinecap="round"
-                            strokeLinejoin="round"
-                            strokeWidth={2}
-                            d="M6 18L18 6M6 6l12 12"
-                          />
-                        </svg>
-                      </button>
-                      <div className="text-xs mt-1 text-center">
-                        {(banner.size / 1024 / 1024).toFixed(2)}MB
-                      </div>
-                    </div>
-                  ))}
-                </div>
+                <ReorderablePictures
+                  items={imageItems}
+                  onMove={(from, to) =>
+                    setSelectedImages((prev) => moveItem(prev, from, to))
+                  }
+                  onRemove={handleImageDelete}
+                />
               </div>
 
               {showInformation && (

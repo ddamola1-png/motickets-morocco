@@ -1,3 +1,7 @@
+import ReorderablePictures, {
+  moveItem,
+  useFileItems,
+} from "../../components/ReorderablePictures";
 import React, { useEffect, useState, useCallback } from "react";
 import { compressImage, eventImageUrls, nextImageOnError } from "../../utils/functions";
 import { useDispatch, useSelector } from "react-redux";
@@ -60,6 +64,7 @@ const MyEvent: React.FC = () => {
   const [isImageModalOpen, setIsImageModalOpen] = useState(false);
   const [uploadingImages, setUploadingImages] = useState(false);
   const [files, setFiles] = useState<File[]>([]);
+  const fileItems = useFileItems(files);
 
   const onDrop = useCallback((acceptedFiles: File[]) => {
     setFiles((prevFiles) => [...prevFiles, ...acceptedFiles]);
@@ -550,64 +555,14 @@ const MyEvent: React.FC = () => {
                   <h3 className="text-sm font-medium text-gray-700 mb-2">
                     Selected Files ({files.length})
                   </h3>
-                  <ul className="border rounded-md divide-y divide-gray-200">
-                    {files.map((file, index) => (
-                      <li key={index} className="flex items-center p-3">
-                        <div className="flex-shrink-0 h-10 w-10 overflow-hidden rounded-md bg-gray-100">
-                          {file.type.startsWith("image/") ? (
-                            <img
-                              src={URL.createObjectURL(file)}
-                              alt={file.name}
-                              className="h-full w-full object-cover"
-                            />
-                          ) : (
-                            <div className="h-full w-full flex items-center justify-center text-gray-400">
-                              <svg
-                                xmlns="http://www.w3.org/2000/svg"
-                                className="h-6 w-6"
-                                fill="none"
-                                viewBox="0 0 24 24"
-                                stroke="currentColor"
-                              >
-                                <path
-                                  strokeLinecap="round"
-                                  strokeLinejoin="round"
-                                  strokeWidth={2}
-                                  d="M7 21h10a2 2 0 002-2V9.414a1 1 0 00-.293-.707l-5.414-5.414A1 1 0 0012.586 3H7a2 2 0 00-2 2v14a2 2 0 002 2z"
-                                />
-                              </svg>
-                            </div>
-                          )}
-                        </div>
-                        <div className="ml-4 flex-1 min-w-0">
-                          <p className="text-sm font-medium text-gray-900 truncate">
-                            {file.name}
-                          </p>
-                          <p className="text-xs text-gray-500">
-                            {(file.size / 1024).toFixed(1)} KB
-                          </p>
-                        </div>
-                        <button
-                          type="button"
-                          onClick={() => removeFile(index)}
-                          className="ml-2 p-1 text-gray-400 hover:text-red-500"
-                        >
-                          <svg
-                            xmlns="http://www.w3.org/2000/svg"
-                            className="h-5 w-5"
-                            viewBox="0 0 20 20"
-                            fill="currentColor"
-                          >
-                            <path
-                              fillRule="evenodd"
-                              d="M9 2a1 1 0 00-.894.553L7.382 4H4a1 1 0 000 2v10a2 2 0 002 2h8a2 2 0 002-2V6a1 1 0 100-2h-3.382l-.724-1.447A1 1 0 0011 2H9zM7 8a1 1 0 012 0v6a1 1 0 11-2 0V8zm5-1a1 1 0 00-1 1v6a1 1 0 102 0V8a1 1 0 00-1-1z"
-                              clipRule="evenodd"
-                            />
-                          </svg>
-                        </button>
-                      </li>
-                    ))}
-                  </ul>
+                  <ReorderablePictures
+                    items={fileItems}
+                    showMainBadge={false}
+                    onMove={(from, to) =>
+                      setFiles((prev) => moveItem(prev, from, to))
+                    }
+                    onRemove={removeFile}
+                  />
                 </div>
               )}
             </div>
