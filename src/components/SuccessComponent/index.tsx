@@ -5,6 +5,7 @@ import {
   FormEvent,
   FormEventHandler,
   useEffect,
+  useRef,
   useState,
 } from "react";
 
@@ -56,6 +57,8 @@ const SuccessComponent = (props: Props) => {
   const [ticketData, setTicketData] = useState(null);
   const [validatePay, setValidatePay] = useState(false);
   const [loading, setLoading] = useState(true);
+  const [paidNotConfirmed, setPaidNotConfirmed] = useState(false);
+  const dispatched = useRef(false);
  
   const currency = tickets && getCurrency(tickets.currency);
   const navigate = useNavigate();
@@ -120,11 +123,24 @@ const SuccessComponent = (props: Props) => {
         setStripe(stripeSession);
         //console.log(stripeSession);
 
+        // This session was already processed (page refreshed or link reopened):
+        // do not dispatch the tickets again, just confirm the earlier success.
+        let alreadyDone = false;
+        try {
+          alreadyDone = !!localStorage.getItem("motickets_done_" + sessionid);
+        } catch (e) {}
+        if (alreadyDone) {
+          dispatched.current = true;
+          setValidatePay(true);
+          setLoading(false);
+          return;
+        }
+
         const tacks = session.data.lineitem;
         setTickets(tacks);
       } catch (error) {
-        //console.log(error);
-        toast.error(error, {
+        setLoading(false);
+        toast.error("Impossible de vérifier votre paiement. Si vous avez été débité, vérifiez votre e-mail ou contactez-nous.", {
           toastId: customId,
         });
       }
@@ -152,76 +168,45 @@ const SuccessComponent = (props: Props) => {
 
   // setTickets(ticketDatas);
   useEffect(() => {
-    //console.log(tickets);
-
     const MakeRequest = async () => {
-      const customId2 = "toastid2";
+      // Stripe is the source of truth for whether money was taken.
+      const paid =
+        stripe?.payment_status === "paid" ||
+        stripe?.payment_status === "no_payment_required" ||
+        tickets?.totalAmount == 0;
+      const sessionid = query.get("session_id");
       try {
-        // console.log(tickets);
-        // console.log(stripe);
-        // console.log(userData);
-
-        //      const { data, loading } =  usePost(`/stripe/payment`, {
-        //       tokenId : stripeToken.id,
-        //       amount: totalAmount*100,
-        //       currency: currencycode
-        //  });
-
-        if (tickets.totalAmount == 0) {
-          const res = await axios
-            .post(`${baseUrl}/freeticket_dispense/internationalticket`, {
-              userdata: userData,
-              stripeData: stripe,
-              ticketData: tickets,
-            })
-            .then((res: any) => {
-              // console.log(res.data);
-              // console.log(res.data.error);
-              // console.log(res.data.message);
-              // setLoading(false);
-              // setData(res?.name === "AxiosError" ? null : res);
-              setTimeout(() => {
-                if (res.data.error === false) {
-                  setValidatePay(true);
-                }
-                setLoading(false);
-
-                resetState();
-                //setData(res?.name === "AxiosError" ? null : res);
-              }, 5000 * 1);
-            });
-        } else {
-          const res = await axios
-            .post(`${baseUrl}/dispense/internationalticket-stripenew`, {
-              userdata: userData,
-              stripeData: stripe,
-              ticketData: tickets,
-            })
-            .then((res: any) => {
-              // console.log(res.data);
-              // console.log(res.data.error);
-              // console.log(res.data.message);
-              // setLoading(false);
-              // setData(res?.name === "AxiosError" ? null : res);
-              setTimeout(() => {
-                if (res.data.error === false) {
-                  setValidatePay(true);
-                }
-                setLoading(false);
-
-                resetState();
-                //setData(res?.name === "AxiosError" ? null : res);
-              }, 5000 * 1);
-            });
+        const url =
+          tickets.totalAmount == 0
+            ? `${baseUrl}/freeticket_dispense/internationalticket`
+            : `${baseUrl}/dispense/internationalticket-stripenew`;
+        const res = await axios.post(url, {
+          userdata: userData,
+          stripeData: stripe,
+          ticketData: tickets,
+        });
+        if (res?.data?.error === false) {
+          setValidatePay(true);
+          try {
+            sessionid && localStorage.setItem("motickets_done_" + sessionid, "1");
+          } catch (e) {}
+        } else if (paid) {
+          setPaidNotConfirmed(true);
         }
-
-        //toast(res.data.error);
       } catch (error) {
-       
+        if (paid) {
+          setPaidNotConfirmed(true);
+        }
+      } finally {
+        setLoading(false);
+        resetState();
       }
     };
 
-    tickets && MakeRequest();
+    if (tickets && !dispatched.current) {
+      dispatched.current = true;
+      MakeRequest();
+    }
   }, [tickets]);
 
   // console.log(data);
@@ -248,9 +233,14 @@ const SuccessComponent = (props: Props) => {
                   alignItems: "center",
                   justifyContent: "center",
                   color: "white",
+                  textAlign: "center",
+                  maxWidth: 520,
+                  padding: "0 16px",
                 }}
               >
-                Le paiement est invalide ! Veuillez contacter l'administrateur.
+                {paidNotConfirmed
+                  ? "Votre paiement a bien été reçu. Vos billets vous seront envoyés par e-mail. Si vous ne les avez pas reçus dans quelques minutes, veuillez nous contacter."
+                  : "Le paiement n'a pas pu être confirmé. Si vous avez été débité, veuillez contacter l'administrateur."}
               </span>
               <button
                 onClick={() => navigate("/")}
