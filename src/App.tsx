@@ -10,6 +10,7 @@ import Success from "./pages/success";
 import Search from "./pages/search";
 import AllEvents from "./pages/all";
 import Organisers from "./pages/organisers";
+import NotFound from "./pages/notfound";
 import Terms from "./pages/terms";
 import Faq from "./pages/faq";
 import Profile from "./pages/profile";
@@ -103,6 +104,7 @@ function App() {
             />{" "}
             <Route path="/password/forgot" element={<ForgotPassword />} />{" "}
             <Route path="/password/reset/:token" element={<ResetPassword />} />{" "}
+            <Route path="*" element={<NotFound />} />
           </Route>
         </Routes>
         <Toaster />

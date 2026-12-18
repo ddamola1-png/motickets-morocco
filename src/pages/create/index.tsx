@@ -36,29 +36,6 @@ interface Category {
   numOfPeople: string;
 }
 
-type CurrencySymbolMap = {
-  [key: string]: string;
-  GBP: "£";
-  USD: "$";
-  NGN: "₦";
-  EUR: "€";
-  MAD: "د.م.";
-  // MAD: "mad";
-
-  // Add more currencies if needed
-};
-
-const currencySymbolMap: CurrencySymbolMap = {
-  GBP: "£",
-  USD: "$",
-  NGN: "₦",
-  EUR: "€",
-  MAD: "د.م.",
-  // MAD: "mad",
-
-  // Add more currencies if needed
-};
-
 interface StartInfo {
   date: string;
   time: string;
@@ -883,7 +860,7 @@ const CreateEventForm: React.FC<CreateEventFormProps> = ({ onCreated }) => {
                 <div className="flex-1" style={{ display: "none" }}>
                   <label
                     htmlFor="bearer"
-                    className="block mb-2 text-sm font-medium text-gray-900"
+                    className="block mb-2 text-sm font-medium text-white"
                   >
                     Responsable financier
                   </label>
@@ -908,7 +885,7 @@ const CreateEventForm: React.FC<CreateEventFormProps> = ({ onCreated }) => {
                 <div className="flex-1">
                   <label
                     htmlFor="currency"
-                    className="block mb-2 text-sm font-medium text-gray-900"
+                    className="block mb-2 text-sm font-medium text-white"
                   >
                     Devise
                   </label>
@@ -938,7 +915,7 @@ const CreateEventForm: React.FC<CreateEventFormProps> = ({ onCreated }) => {
                     <tr>
                       <th className="px-4 py-2">Nom</th>
                       <th className="px-4 py-2">
-                        Prix ({currencySymbolMap[eventData.currency]})
+                        Prix ({eventData.currency || "devise"})
                       </th>
                       <th className="px-4 py-2">Qty</th>
                       <th className="px-4 py-2">Invités par unité</th>
