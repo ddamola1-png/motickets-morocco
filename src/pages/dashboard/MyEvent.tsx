@@ -1,5 +1,5 @@
 import React, { useEffect, useState, useCallback } from "react";
-import { eventImageUrls, nextImageOnError } from "../../utils/functions";
+import { compressImage, eventImageUrls, nextImageOnError } from "../../utils/functions";
 import { useDispatch, useSelector } from "react-redux";
 import { RootState } from "../../redux/store";
 import { useNavigate } from "react-router-dom";
@@ -194,7 +194,7 @@ const MyEvent: React.FC = () => {
 
       // Process images with nanoid naming
       for (let i = 0; i < files.length; i++) {
-        const file = files[i];
+        const file = await compressImage(files[i]);
         const elevenDigitName = nanoid();
         const fileExtension = file.name.split(".").pop();
         const banner = new File([file], `${elevenDigitName}.${fileExtension}`, {

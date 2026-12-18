@@ -8,7 +8,7 @@ import { useSelector } from "react-redux";
 import { RootState } from "../../redux/store";
 import { useNavigate } from "react-router-dom";
 import { customAlphabet } from "nanoid";
-import { cleanDescription } from "../../utils/functions";
+import { cleanDescription, compressImage } from "../../utils/functions";
 
 interface User {
   id: string;
@@ -398,17 +398,6 @@ const CreateEventForm: React.FC<CreateEventFormProps> = ({ onCreated }) => {
     setEventData({ ...eventData, eventType: value });
   };
 
-  // Function to convert base64 string to Blob
-  const base64ToBlob = (base64String: string): Blob => {
-    const byteString = atob(base64String.split(",")[1]);
-    const arrayBuffer = new ArrayBuffer(byteString.length);
-    const uint8Array = new Uint8Array(arrayBuffer);
-    for (let i = 0; i < byteString.length; i++) {
-      uint8Array[i] = byteString.charCodeAt(i);
-    }
-    return new Blob([arrayBuffer], { type: "image/png" }); // Adjust the type accordingly
-  };
-
   const handleNewImageChange = async (files: FileList | null) => {
     if (!files) return;
 
@@ -513,13 +502,12 @@ const CreateEventForm: React.FC<CreateEventFormProps> = ({ onCreated }) => {
       // Process images
       const nanoid = customAlphabet("123456789", 11);
       for (let i = 0; i < selectedImages.length; i++) {
-        const base64 = await getBase64(selectedImages[i]);
-        const blob = base64ToBlob(base64);
+        const smaller = await compressImage(selectedImages[i]);
         const elevenDigitName = nanoid();
-        const fileExtension = selectedImages[i].name.split(".").pop();
-        const banner = new File([blob], `${elevenDigitName}.${fileExtension}`, {
-          type: selectedImages[i].type,
-          lastModified: selectedImages[i].lastModified,
+        const fileExtension = smaller.name.split(".").pop();
+        const banner = new File([smaller], `${elevenDigitName}.${fileExtension}`, {
+          type: smaller.type,
+          lastModified: smaller.lastModified,
         });
         formData.append("banner[]", banner);
       }
@@ -580,21 +568,6 @@ const CreateEventForm: React.FC<CreateEventFormProps> = ({ onCreated }) => {
       submittingRef.current = false;
       setIsSubmitting(false);
     }
-  };
-
-  const getBase64 = (file: File): Promise<string> => {
-    return new Promise((resolve, reject) => {
-      const reader = new FileReader();
-      reader.readAsDataURL(file);
-      reader.onload = () => {
-        if (reader.result && typeof reader.result === "string") {
-          resolve(reader.result);
-        } else {
-          reject(new Error("Impossible de lire le fichier."));
-        }
-      };
-      reader.onerror = (error) => reject(error);
-    });
   };
 
   // Function to format time to hh:mm:ss format

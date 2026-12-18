@@ -9,11 +9,13 @@ type Props = {
   alt?: string;
   // Other pictures of the same event, tried in order when the first one is broken.
   fallbacks?: string[];
+  // Called once the picture loaded, or when every candidate failed.
+  onSettled?: () => void;
 };
 
 // Tries the next picture when one fails to load, and only shows the placeholder
 // when none of them work, instead of leaving a blank box.
-const Img = ({ src, className, alt, fallbacks }: Props) => {
+const Img = ({ src, className, alt, fallbacks, onSettled }: Props) => {
   const [failedCount, setFailedCount] = useState(0);
   const sources = [src, ...(fallbacks || [])];
   const key = sources.join("|");
@@ -23,7 +25,13 @@ const Img = ({ src, className, alt, fallbacks }: Props) => {
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [key]);
 
-  if (failedCount >= sources.length) {
+  const allFailed = failedCount >= sources.length;
+  useEffect(() => {
+    if (allFailed && onSettled) onSettled();
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [allFailed]);
+
+  if (allFailed) {
     return (
       <img className={className || ""} alt={alt} src={PosterFallback} />
     );
@@ -36,6 +44,7 @@ const Img = ({ src, className, alt, fallbacks }: Props) => {
       alt={alt}
       effect="blur"
       src={sources[failedCount]}
+      afterLoad={() => onSettled && onSettled()}
       onError={() => setFailedCount((n) => n + 1)}
     />
   );

@@ -29,6 +29,14 @@ const DetailsBanner = ({ id, data, loading, error }: Props) => {
     newData ? newData?.imgs[0]?.img : ""
   );
   const [showVideoModal, setShowVideoModal] = useState(false);
+  // Gallery thumbnails load after the main poster, a couple at a time, because
+  // the image server is slow when many pictures are requested together.
+  const [thumbLimit, setThumbLimit] = useState(0);
+  useEffect(() => {
+    setThumbLimit(0);
+    const t = setTimeout(() => setThumbLimit((n) => Math.max(n, 2)), 8000);
+    return () => clearTimeout(t);
+  }, [newData?.sn]);
 
   const enableSeat = newData?.enableseat;
   const [tickets, setTickets] = useState<any>([]);
@@ -272,6 +280,7 @@ const DetailsBanner = ({ id, data, loading, error }: Props) => {
                       {newData?.imgs[0]?.img ? (
                         <Img
                           className="posterImg"
+                          onSettled={() => setThumbLimit((n) => Math.max(n, 2))}
                           src={imageURL + selectedImage}
                           fallbacks={eventImageUrls(newData?.imgs, imageURL).filter(
                             (u) => u !== imageURL + selectedImage
@@ -312,10 +321,15 @@ const DetailsBanner = ({ id, data, loading, error }: Props) => {
                               onClick={() => setSelectedImage(item.img)}
                             >
                               <div className="image-frame">
-                                <Img
-                                  src={imageURL + item.img}
-                                  alt={`${newData.title} ${i + 1}`}
-                                />
+                                {i < thumbLimit ? (
+                                  <Img
+                                    src={imageURL + item.img}
+                                    alt={`${newData.title} ${i + 1}`}
+                                    onSettled={() =>
+                                      setThumbLimit((n) => Math.max(n, i + 3))
+                                    }
+                                  />
+                                ) : null}
                               </div>
                             </div>
                           ))}

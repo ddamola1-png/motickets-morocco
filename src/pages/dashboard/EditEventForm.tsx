@@ -7,7 +7,7 @@ import { useDispatch, useSelector } from "react-redux";
 import { RootState } from "../../redux/store";
 import { useParams } from "react-router-dom";
 import { customAlphabet } from "nanoid";
-import { cleanDescription } from "../../utils/functions";
+import { cleanDescription, compressImage } from "../../utils/functions";
 import { useGetHostEventByIdQuery } from "../../redux/api/eventApi";
 import { setUpdateStatus } from "../../features/eventSlice";
 import { Link } from "react-router-dom";
@@ -410,11 +410,12 @@ const EditEventForm: React.FC = () => {
 
           for (const image of selectedImages) {
             const elevenDigitName = nanoid();
-            const fileExtension = image.file.name.split(".").pop();
+            const smaller = await compressImage(image.file);
+            const fileExtension = smaller.name.split(".").pop();
             const renamedFile = new File(
-              [image.file],
+              [smaller],
               `${elevenDigitName}.${fileExtension}`,
-              { type: image.file.type }
+              { type: smaller.type }
             );
             // The server reads uploaded pictures from "banner[]" (same as the Add images button).
             imageFormData.append("banner[]", renamedFile);
