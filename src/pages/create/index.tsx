@@ -12,7 +12,7 @@ import { useSelector } from "react-redux";
 import { RootState } from "../../redux/store";
 import { useNavigate } from "react-router-dom";
 import { customAlphabet } from "nanoid";
-import { cleanDescription, compressImage } from "../../utils/functions";
+import { cleanDescription, compressImage, encodeAmp } from "../../utils/functions";
 
 interface User {
   id: string;
@@ -455,6 +455,13 @@ const CreateEventForm: React.FC<CreateEventFormProps> = ({ onCreated }) => {
       // Add all other form data
       const sanitizedEventData = {
         ...eventData,
+        // "&" is sent as "&amp;" (a raw "&" is rejected by the live server)
+        eventTitle: encodeAmp(eventData.eventTitle),
+        venue: encodeAmp(eventData.venue),
+        ticketCategories: eventData.ticketCategories.map((category: any) => ({
+          ...category,
+          name: encodeAmp(category.name),
+        })),
         description: cleanDescription(eventData.description)
           .replace(/'/g, "\\'") // Escape single quotes
           .replace(/"/g, '\\"'), // Escape double quotes

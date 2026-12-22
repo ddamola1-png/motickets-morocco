@@ -194,13 +194,7 @@ const Card = ({ data, loading, title }: Props) => {
           <>
             <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-8">
               {currentEvents
-                ?.slice()
-                .sort(
-                  (a: any, b: any) =>
-                    moment(b.from_date).valueOf() -
-                    moment(a.from_date).valueOf()
-                )
-                .map((item: any, i: number) => {
+                ?.map((item: any, i: number) => {
                   const posterUrls = eventImageUrls(item?.imgs, imageURL || "");
                 const posterUrl = posterUrls[0] || PosterFallback;
                 const posterFallbacks = posterUrls.slice(1);

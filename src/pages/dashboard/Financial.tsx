@@ -5,6 +5,7 @@ import autoTable from "jspdf-autotable";
 import { FaEye, FaTimes, FaArrowLeft } from "react-icons/fa";
 import moticketlogo from "../../assets/images/moticketlogo.png";
 import { useParams, useNavigate } from "react-router-dom";
+import { decodeEntities } from "../../utils/functions";
 
 interface TicketData {
   id: string;
@@ -74,7 +75,7 @@ const FinancialTable: React.FC<FinancialTableProps> = ({ eventid, onBack }) => {
       ticketData.map((ticket) => ({
         "Nom complet": `${ticket.fname} ${ticket.lname}`,
         "Référence de paiement": ticket.pay_reference,
-        Catégorie: ticket.ticket_class,
+        Catégorie: decodeEntities(ticket.ticket_class),
         Montant: `${parseFloat(ticket.amount).toFixed(2)} MAD`,
         Statut: ticket.used === "1" ? "Utilisé" : "Non utilisé",
         "Date d'achat": ticket.buy_date_time.split(" ")[0],
@@ -103,7 +104,7 @@ const FinancialTable: React.FC<FinancialTableProps> = ({ eventid, onBack }) => {
     const tableRows = ticketData.map((ticket) => [
       `${ticket.fname} ${ticket.lname}`,
       ticket.pay_reference,
-      ticket.ticket_class,
+      decodeEntities(ticket.ticket_class),
       parseFloat(ticket.amount).toFixed(2), // Keep raw number for better alignment
       ticket.used === "1" ? "Utilisé" : "Non utilisé",
       ticket.buy_date_time.split(" ")[0],
@@ -264,7 +265,7 @@ const FinancialTable: React.FC<FinancialTableProps> = ({ eventid, onBack }) => {
                       {selectedTicket.user_id}
                     </td>
                     <td className="px-6 py-4 whitespace-nowrap">
-                      {selectedTicket.ticket_class}
+                      {decodeEntities(selectedTicket.ticket_class)}
                     </td>
                     <td className="px-6 py-4 whitespace-nowrap">
                       {parseFloat(selectedTicket.amount).toFixed(2)} MAD
@@ -382,7 +383,7 @@ const FinancialTable: React.FC<FinancialTableProps> = ({ eventid, onBack }) => {
                       {ticket.pay_reference}
                     </td>
                     <td className="px-6 py-4 whitespace-nowrap">
-                      {ticket.ticket_class}
+                      {decodeEntities(ticket.ticket_class)}
                     </td>
                     <td className="px-6 py-4 whitespace-nowrap">
                       {parseFloat(ticket.amount).toFixed(2)} MAD
