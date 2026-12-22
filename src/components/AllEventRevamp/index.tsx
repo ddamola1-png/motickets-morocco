@@ -4,6 +4,7 @@ import Card from "../Card";
 import useFetch from "../../hooks/useFetch";
 import "./allEvents.scss";
 import ContentWrapper from "../ContentWrapper";
+import { sortEventsByDate } from "../../utils/functions";
 
 const AllEvents = () => {
   const currency = process.env.REACT_APP_CURRENCY;
@@ -33,11 +34,9 @@ const AllEvents = () => {
       typeLabel: "Past Event",
     }));
 
-    // Combine and sort by date (most recent first)
-    return [...trendingEvents, ...pastEvents].sort(
-      (a, b) =>
-        new Date(b.from_date).getTime() - new Date(a.from_date).getTime()
-    );
+    // Both lists arrive sorted by date (see useFetch): coming events soonest first,
+    // then events that have ended, most recent first
+    return [...sortEventsByDate(trendingEvents), ...sortEventsByDate(pastEvents)];
   }, [trendingData, pastData]);
 
   // Pagination logic

@@ -1,4 +1,5 @@
 import { createApi, fetchBaseQuery } from "@reduxjs/toolkit/query/react";
+import { decodeEventsResponse } from "../../utils/functions";
 
 interface TicketCategory {
   id: string;
@@ -80,11 +81,13 @@ export const eventApi = createApi({
 
     getAllHostEvents: builder.query({
       query: () => `host/allevents`,
+      transformResponse: (response: any) => decodeEventsResponse(response),
     }),
     getHostEventById: builder.query<EventResponse, string>({
       query: (id) => `/eventbyHostId/${id}`,
       // Hide events the host has removed when the server could not delete them
-      transformResponse: (response: any) => {
+      transformResponse: (rawResponse: any) => {
+        const response = decodeEventsResponse(rawResponse);
         try {
           const hidden: string[] = JSON.parse(
             localStorage.getItem("hiddenEvents") || "[]"

@@ -31,6 +31,86 @@ export const cleanDescription = (html: string) => {
     });
 };
 
+// Titles, venues and ticket names are stored with "&" written as "&amp;" (the live
+// server rejects a raw "&" in a form field). Encode on the way out, decode on display.
+export const encodeAmp = (value: any) =>
+  String(value === undefined || value === null ? "" : value).replace(/&/g, "&amp;");
+
+export const decodeEntities = (value: any) => {
+  if (typeof value !== "string" || value.indexOf("&") === -1) return value;
+  return value.replace(
+    /&(#x[0-9a-f]+|#\d+|amp|lt|gt|quot|apos|nbsp);/gi,
+    (match: string, entity: string) => {
+      const e = entity.toLowerCase();
+      if (e === "amp") return "&";
+      if (e === "lt") return "<";
+      if (e === "gt") return ">";
+      if (e === "quot") return '"';
+      if (e === "apos") return "'";
+      if (e === "nbsp") return " ";
+      const code = e.charAt(1) === "x" ? parseInt(e.slice(2), 16) : parseInt(e.slice(1), 10);
+      if (!isFinite(code) || code <= 0 || code > 0x10ffff) return match;
+      if (code > 0xffff) {
+        const c = code - 0x10000;
+        return String.fromCharCode(0xd800 + (c >> 10), 0xdc00 + (c & 0x3ff));
+      }
+      return String.fromCharCode(code);
+    }
+  );
+};
+
+// Decodes the text fields of one event (title, venue, ticket names).
+export const decodeEvent = (event: any) => {
+  if (!event || typeof event !== "object") return event;
+  const out: any = { ...event };
+  if (typeof out.title === "string") out.title = decodeEntities(out.title);
+  if (typeof out.venue === "string") out.venue = decodeEntities(out.venue);
+  if (Array.isArray(out.ticketCategories)) {
+    out.ticketCategories = out.ticketCategories.map((c: any) =>
+      c && typeof c.name === "string" ? { ...c, name: decodeEntities(c.name) } : c
+    );
+  }
+  return out;
+};
+
+// Decodes every event in an API reply of the form { data: [...] } or { data: {...} }.
+export const decodeEventsResponse = (res: any) => {
+  if (!res || typeof res !== "object") return res;
+  const d = res.data;
+  if (Array.isArray(d)) {
+    return { ...res, data: d.map((item: any) => decodeEvent(item)) };
+  }
+  if (d && typeof d === "object" && "title" in d) {
+    return { ...res, data: decodeEvent(d) };
+  }
+  return res;
+};
+
+const eventMoment = (date: any, time: any) => {
+  if (!date) return NaN;
+  const t = String(time || "00:00").slice(0, 5);
+  return new Date(`${String(date).slice(0, 10)}T${t}:00`).getTime();
+};
+
+// Events that are still to come (or running) first, soonest first; events that have
+// ended after them, most recent first.
+export const sortEventsByDate = (events: any[]) => {
+  if (!Array.isArray(events)) return events;
+  const now = Date.now();
+  const startOf = (e: any) => eventMoment(e?.from_date, e?.from_time);
+  const endOf = (e: any) => {
+    const start = startOf(e);
+    const end = eventMoment(e?.to_date || e?.from_date, e?.to_time || "23:59");
+    return isNaN(end) ? start : Math.max(start, end);
+  };
+  const key = (e: any) => (isNaN(startOf(e)) ? Number.MAX_SAFE_INTEGER : startOf(e));
+  const upcoming = events.filter((e) => !(endOf(e) < now));
+  const ended = events.filter((e) => endOf(e) < now);
+  upcoming.sort((a, b) => key(a) - key(b));
+  ended.sort((a, b) => key(b) - key(a));
+  return [...upcoming, ...ended];
+};
+
 // Picture addresses of an event, in order. Used so a broken first picture does not
 // hide the working ones behind it.
 export const eventImageUrls = (imgs: any[] | undefined, base: string) =>

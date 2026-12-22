@@ -1,5 +1,6 @@
 import { useEffect, useState } from "react";
 import { fetchDataFromApi } from "../utils/api";
+import { decodeEventsResponse, sortEventsByDate } from "../utils/functions";
 const useFetch = (url: string) => {
   const [data, setData] = useState<any>(null);
   const [loading, setLoading] = useState(false);
@@ -14,7 +15,23 @@ const useFetch = (url: string) => {
       .then((res: any) => {
         setTimeout(() => {
           setLoading(false);
-          setData(res?.name === "AxiosError" ? null : res);
+          if (res?.name === "AxiosError") {
+            setData(null);
+            return;
+          }
+          const decoded = decodeEventsResponse(res);
+          // Event lists: events still to come first, soonest first
+          if (
+            decoded &&
+            Array.isArray(decoded.data) &&
+            decoded.data.length > 0 &&
+            decoded.data[0] &&
+            decoded.data[0].from_date
+          ) {
+            setData({ ...decoded, data: sortEventsByDate(decoded.data) });
+          } else {
+            setData(decoded);
+          }
         }, 3000 * 1);
       })
       .catch((err: any) => {

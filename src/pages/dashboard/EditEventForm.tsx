@@ -8,7 +8,7 @@ import { useDispatch, useSelector } from "react-redux";
 import { RootState } from "../../redux/store";
 import { useParams } from "react-router-dom";
 import { customAlphabet } from "nanoid";
-import { cleanDescription, compressImage } from "../../utils/functions";
+import { cleanDescription, compressImage, encodeAmp } from "../../utils/functions";
 import { useGetHostEventByIdQuery } from "../../redux/api/eventApi";
 import { setUpdateStatus } from "../../features/eventSlice";
 import { Link } from "react-router-dom";
@@ -357,6 +357,13 @@ const EditEventForm: React.FC = () => {
       // Process other form data
       const payload: Record<string, any> = {
         ...eventData,
+        // "&" is sent as "&amp;" (a raw "&" is rejected by the live server)
+        eventTitle: encodeAmp(eventData.eventTitle),
+        venue: encodeAmp(eventData.venue),
+        ticketCategories: eventData.ticketCategories.map((category: any) => ({
+          ...category,
+          name: encodeAmp(category.name),
+        })),
         description: cleanDescription(eventData.description),
       };
       Object.entries(payload).forEach(([key, value]) => {
