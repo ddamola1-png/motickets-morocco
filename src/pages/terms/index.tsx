@@ -46,7 +46,7 @@ const TermsAndConditions = () => {
                 <div className="bg-indigo-100 p-5 px-10 w-full flex items-center">
                   <p className="text-gray-700 text-sm">
                     Pour demander un remboursement, veuillez envoyer un email à
-                    help@motickets.co.uk. Veuillez noter que les politiques de
+                    contact@motickets.ma. Veuillez noter que les politiques de
                     remboursement peuvent varier en fonction de chaque
                     événement, et la politique spécifique sera indiquée sur
                     votre billet. Votre demande de remboursement sera transmise
@@ -141,7 +141,7 @@ const TermsAndConditions = () => {
                     Bien qu'une application mobile soit en cours de
                     développement, pour le moment, vous pouvez trouver des
                     événements et gérer vos billets sur
-                    https://motickets.co.uk/events.
+                    https://motickets.ma/events.
                   </p>
                 </div>
                 <div
