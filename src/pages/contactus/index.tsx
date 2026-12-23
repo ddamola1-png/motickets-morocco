@@ -155,7 +155,7 @@ const ContactUs = () => {
               </div>
             </div>
             <ReCAPTCHA
-              sitekey="6Le-5L4pAAAAAJuOoXkgUGsBy1ZgQxj81Qxh6TzK"
+              sitekey="6LdHuk4uAAAAACvO9SIPSTfX-rA5TYv0shJWfO4G"
               onChange={handleCaptchaChange}
               className="mt-4"
             />
